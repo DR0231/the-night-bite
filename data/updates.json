@@ -2,6 +2,26 @@
   "about": "What's new on The Night Bite, newest first. Edit this file, then run: python3 tools/build-updates.py (see README, 'What's new'). Entries come from what actually shipped to nightbiteoh.com. An entry with \"draft\": true and \"date\": null is on the preview only: it shows on the preview, and is hidden on nightbiteoh.com until you set the date and remove the draft flag at promotion.",
   "entries": [
     {
+      "id": "2026-12-03-odnr-winter-drawdown-dates",
+      "date": "2026-12-03",
+      "tag": "Improved",
+      "title": "ODNR winter drawdown dates for 2026–27",
+      "bullets": [
+        "ODNR posted the 2026–27 winter drawdown list. The Dock season notes now quote those dates for Alum Creek, Buckeye Lake, Delaware, Deer Creek, Dillon, Lake Logan, Salt Fork and Dow Lake (Strouds Run).",
+        "Amounts are mostly the same as last winter. Strouds Run's listed reason is now to prevent damage to the walkway. The Corps of Engineers still sets the timing on the flood-control lakes."
+      ],
+      "links": [
+        {
+          "label": "Dock season",
+          "href": "water#docks"
+        },
+        {
+          "label": "Winter drawdowns",
+          "href": "drawdown"
+        }
+      ]
+    },
+    {
       "id": "2026-11-24-lake-numbers-and-berlin-ramp",
       "date": "2026-11-24",
       "tag": "Improved",
