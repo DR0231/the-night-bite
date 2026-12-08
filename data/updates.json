@@ -2,6 +2,28 @@
   "about": "What's new on The Night Bite, newest first. Edit this file, then run: python3 tools/build-updates.py (see README, 'What's new'). Entries come from what actually shipped to nightbiteoh.com. An entry with \"draft\": true and \"date\": null is on the preview only: it shows on the preview, and is hidden on nightbiteoh.com until you set the date and remove the draft flag at promotion.",
   "entries": [
     {
+      "id": "2026-12-08-drawdown-rows-weather-retry-translations",
+      "date": "2026-12-08",
+      "tag": "Improved",
+      "title": "East Fork, Cowan and Guilford drawdown rows, a steadier weather card, and more in your language",
+      "bullets": [
+        "East Fork, Cowan and Guilford now have a Winter drawdown row under Dock season, taken from ODNR's 2026-27 drawdown list. Cowan and Guilford both carry a note where ODNR's own sources don't agree, so you can see which number to trust.",
+        "If the weather card can't reach the National Weather Service, it now tries again a couple of times before giving up. When it does give up, it says \"No forecast right now\" and links straight to that lake's forecast on weather.gov.",
+        "More of each page now translates when you pick another language, including the Above and Below full pool label, the weekday on the pool trend, the outflow label and the footer links.",
+        "Better on a phone: the narrow-phone lake tabs stay inside the sticky header, the night-hours square sits beside its first line, and the moving wave on the Gear and Water pages is gone."
+      ],
+      "links": [
+        {
+          "label": "Dock season",
+          "href": "water#docks"
+        },
+        {
+          "label": "Winter drawdowns",
+          "href": "drawdown"
+        }
+      ]
+    },
+    {
       "id": "2026-12-03-odnr-winter-drawdown-dates",
       "date": "2026-12-03",
       "tag": "Improved",
