@@ -44,7 +44,7 @@ python3 tools/check-all.py --target local --all-lakes --group 3   # one group on
 * Start each run in the background and wait on it no more than about 5 minutes at a time. One lake group takes about 4 to 5 minutes.
 * `node tools/registry.cjs --changed [REF]` prints the changed lakes and files on their own.
 
-* Checks: check-meta, check-radius, check-docks (report only), check-hours, check-ramp-names, check-copy, check-lake-isolation, check-glance-bake, check-glance-bake-args, check-precache-refs, check-glance, check-glance-fallback, check-live-readings, check-sw-deploys, check-bait, check-waters (the lake scope above), check-picker-flow, check-a11y-settings, check-log-io, check-trip-queue, check-night-rules, check-i18n, check-manifest, check-i18n-browser and sweep.
+* Checks: check-meta, check-radius, check-docks (report only), check-hours, check-ramp-names, check-copy, check-lake-isolation, check-glance-bake, check-glance-bake-args, check-build-idempotent, check-precache-refs, check-glance, check-glance-fallback, check-live-readings, check-sw-deploys, check-bait, check-waters (the lake scope above), check-picker-flow, check-a11y-settings, check-log-io, check-trip-queue, check-night-rules, check-i18n, check-manifest, check-i18n-browser and sweep.
 * `--skip` leaves checks out.
 * A scoped run takes a few minutes. A full `--all-lakes` run takes over 30 minutes across 62 waters, which is why it is split into groups.
 * Known failures go in `tools/known-failures.json` as `{check, match, target?, why}`. Add an entry only for a failure you have looked at and accepted. Then remove it once the failure is fixed.
@@ -112,27 +112,9 @@ python3 tools/promote.py --live --confirm-push --whats-new entry.json --commit -
 * After a push it prints the IndexNow command, `python3 tools/indexnow.py --since HEAD~1 --send`, for you to run once nightbiteoh.com serves the new pages.
 * To rehearse, copy the live checkout and run against the copy: `--live --confirm-push --live-dir /tmp/live-copy`.
 
-## Builds (run by check-all, new-lake and promote, in this order)
+## Builds
 
-```
-python3 tools/build-lake-pages.py   # picker tile charts (build-tile-charts.py, below), lake homes from tools/lake-home.html
-                                    # + registry (title/description from data/quick-facts.json), the root picker tiles
-python3 tools/build-docks.py        # water.html#docks from data/docks.json; a date already past is baked as its after text
-python3 tools/build-summaries.py    # drawdown.html (data/drawdowns.json, MWCD's table) and night.html (Quick facts night lines), between nb:summary markers; --check in GitHub static checks
-python3 tools/build-meta.py         # share tags; og-<id>.png when it exists, else og-card.png
-python3 tools/stamp-version.py      # ?v=VERSION on CSS/JS links, then sw-precache.py
-python3 tools/build-updates.py      # What's new page from data/updates.json
-python3 tools/footer-social.py      # the Facebook, Instagram and X follow row in every footer (--check in GitHub static checks)
-python3 tools/wrap-dates.py         # written dates into <time datetime> so js/i18n.js shows them in the picked language
-python3 tools/sw-precache.py        # last: content hashes of the precached files into sw.js REVISIONS
-```
-
-check-all and new-lake also run `i18n-extract.py` after wrap-dates. On live it runs as its own step after promote.
-
-`python3 tools/sw-precache.py --check` changes nothing and exits 1 when sw.js `REVISIONS` is stale, the lake precache
-list is out of step with `js/lakes.js`, or a precached file is missing (GitHub static checks, and check-all as
-`check-sw-precache`). The lake list (every home plus its chart, map script and map images) is generated from the
-registry, so a new water is picked up automatically. See SERVICE-WORKER.md.
+The builds and their order are `BUILDS` in `tools/check-all.py`; check-all, new-lake and promote run them. Each build's docstring says what it writes and whether it has a `--check`.
 
 ## Picker tile charts (`build-tile-charts.py`)
 
@@ -214,6 +196,11 @@ python3 tools/build-tile-charts.py --check         # change nothing; exit 1 if a
   changes nothing. The only flags are `--check` and `--all`; any other flag, such as `--lakes`, is rejected with
   exit 2 and the usage. `tools/check-glance-bake-args.py` tests this in a temp copy (check-glance-bake-args in
   check-all and in the GitHub gate).
+* `tools/build-lake-pages.py` (run by check-all, new-lake and every promote) keeps the sunset date already stamped in
+  each lake home's sunset cell, and its sitemap `<lastmod>` compare ignores version and content-hash `?v=` stamps, so a
+  plain build never moves every lake home's dated sunset or lastmod to today. `tools/check-build-idempotent.py` runs the
+  build order on a temp copy with the clock 3 days ahead and fails if a sunset date or lastmod moved (check-all and the
+  GitHub gate).
 * `check-glance-fallback.cjs [BASE] [OUT] [--lakes a,b]` loads each lake home with USGS, the Corps and NWS blocked
   and again with JavaScript off, at 320 and 430 px, and fails on any "--", "Loading", "unavailable" or
   "NWS not available" in the strip, a gauge lake without a visible timestamp, a missing "No gauge" state, clipped
@@ -267,7 +254,7 @@ or across an update, and the kill switch leaves no `nb-` cache behind (SERVICE-W
 ## Log backup (`check-log-io.cjs`)
 
 - `node tools/check-log-io.cjs <base> [outDir]` (in check-all, about 10 s, phone width): with nothing saved the trip list is hidden, one line shows, Add a trip is open and Community is hidden (the JSON only has an Example trip); no Example card or dev notes (JSON file names, localStorage, mailto) in the page text. Then it saves two trips through the form plus one old-format trip (no `lake`, ramp "Redbank"), clicks Save a backup (file `night-bite-log-YYYY-MM-DD.json`), clears, opens the file and checks the same trips come back; the old trip shows as "Red Bank ramp" with its saved text kept. Opening it again adds nothing; non-JSON, foreign and bad entries are refused; a bare array merges. The status line is readable in red light and high contrast. It uses its own browser profile and clears it after, so it is safe against live.
-- Format and rules: README.md "Log page (dev notes)".
+- Format and rules: the backup code in `js/log.js` and the cases this check runs.
 
 ## ODNR contour maps (`build-odnr-contours.py`)
 
