@@ -751,7 +751,7 @@ var REVISIONS = {
   "assets/map/pin-shop.png": "b7beeb5fd6a9",
   "assets/moon/moon-phases.png": "88eb81447164",
   "assets/wind/wind-arrows.png": "320e354157c4",
-  "hoover/": "7cd9564607e8",
+  "hoover/": "fa2d7123eb3c",
   "assets/hoover-chart.png": "fe743cba0221",
   "js/biting/hoover.js": "7205a1f4077d",
   "assets/map/hoover-map-tall.png": "8ccedbbfb7ab",
