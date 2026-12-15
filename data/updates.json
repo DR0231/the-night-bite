@@ -2,6 +2,37 @@
   "about": "What's new on The Night Bite, newest first. Edit this file, then run: python3 tools/build-updates.py (see README, 'What's new'). Entries come from what actually shipped to nightbiteoh.com. An entry with \"draft\": true and \"date\": null is on the preview only: it shows on the preview, and is hidden on nightbiteoh.com until you set the date and remove the draft flag at promotion.",
   "entries": [
     {
+      "id": "2026-12-15-log-overhaul-pike-rock-bass-night-speed",
+      "date": "2026-12-15",
+      "tag": "Improved",
+      "title": "A safer Log with photos, pike and rock bass pages, night speed limits and wind gusts",
+      "bullets": [
+        "The Log guards your saved trips: nothing writes when the page loads, unreadable saved text is kept, removed trips go to a trash with Undo, and Test my backup checks your backup file.",
+        "Trips can hold up to 6 photos, and the photos stay on this phone. You can sort, filter and search your trips, the lake name reads bigger, the species picker shows this water's fish first, and length, weight and girth are optional.",
+        "New species pages for northern pike and rock bass. Night rules now open with the night speed limit, the wind cell shows tonight's highest gust from the National Weather Service, and when a lake's weather station stops reporting, the card tries the next nearest one.",
+        "ODNR's 2026-27 winter drawdown notes are on the Dock season list for 12 waters, and Pymatuning's Water page notes the road closure by Birches Landing.",
+        "Fixes from the site audit: East Fork's Corps temperature profile date now reads Nov. 20, 2026, Hoover's Share a trip list includes Yellow perch, the Log works on older phones, and text is easier to read in red light and high contrast modes."
+      ],
+      "links": [
+        {
+          "label": "Log",
+          "href": "log"
+        },
+        {
+          "label": "Northern pike",
+          "href": "species/northern-pike"
+        },
+        {
+          "label": "Rock bass",
+          "href": "species/rock-bass"
+        },
+        {
+          "label": "Dock season",
+          "href": "water#docks"
+        }
+      ]
+    },
+    {
       "id": "2026-12-08-drawdown-rows-weather-retry-translations",
       "date": "2026-12-08",
       "tag": "Improved",

@@ -1113,6 +1113,74 @@ a.sr-only:focus-visible {
 .log-io { margin-top: 0.5rem; }
 .log-io-status { margin: 0.75rem 0 0; padding: 0.5rem 0.75rem; border-inline-start: 3px solid var(--amber); color: var(--cream); }
 html[data-contrast="high"] .log-io-status { border-inline-start-color: currentColor; }
+/* Log: the note when saved trips can't be read (js/log.js). Only shown when something is wrong. */
+.log-guard { margin: 0.75rem 0; padding: 0.75rem 1rem; border: 1px solid var(--amber); border-inline-start-width: 3px; color: var(--cream); }
+.log-guard[hidden] { display: none; }
+.log-guard h3 { margin: 0 0 0.25rem; }
+.log-guard p { margin: 0.25rem 0 0.5rem; }
+.log-guard .form-actions { margin-top: 0.5rem; }
+#log-io-actions[hidden] { display: none; }
+.log-backup-state { margin: 0.75rem 0 0; }
+.log-backup-state p { margin: 0.25rem 0; }
+.log-toast { display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center; margin: 0.75rem 0; padding: 0.5rem 0.75rem; border-inline-start: 3px solid var(--amber); color: var(--cream); }
+.log-toast[hidden], #log-trash[hidden] { display: none; }
+html[data-contrast="high"] .log-toast { border-inline-start-color: currentColor; }
+#log-trash-list .paper-card { margin: 0.5rem 0; }
+#log-io-actions { margin-top: 0.5rem; }
+html[data-contrast="high"] .log-guard { border-color: currentColor; }
+/* Log photos (js/log-photos.js, js/log.js): the form's picker, the strip on a card and the larger view */
+.form-row .form-label { display: block; font-family: var(--font-display); font-variant-ligatures: none; font-size: 0.8125rem; letter-spacing: 0.04em; color: var(--cream-dark); margin-bottom: 0.4rem; }
+.log-photo-row .meta { margin: 0 0 0.5rem; }
+/* Add photos is a label tied to the file input (Safari on iPhone won't open the picker from a script click). */
+.form-row label.log-photo-pick { display: inline-flex; margin-bottom: 0; color: var(--amber); -webkit-tap-highlight-color: transparent; }
+.form-row label.log-photo-pick:hover { color: var(--cream); }
+.form-row label.log-photo-pick[aria-disabled="true"] { opacity: 0.55; cursor: default; pointer-events: none; }
+/* more specific than .form-row input, which sets width 100% and min-height 44px */
+.form-row input.log-photo-file { position: absolute; width: 1px; height: 1px; min-height: 0; margin: -1px; padding: 0; border: 0; overflow: hidden; clip: rect(0, 0, 0, 0); clip-path: inset(50%); white-space: nowrap; pointer-events: none; }
+.log-photo-pending { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0 0 0.75rem; }
+.log-photo-pending[hidden] { display: none; }
+.log-photo-pending figure { margin: 0; display: flex; flex-direction: column; align-items: center; gap: 0.25rem; }
+.log-photo-pending img, .trip-photo img { display: block; width: 72px; height: 72px; object-fit: cover; border-radius: var(--radius); background: var(--navy); }
+.log-photo-pending .btn { font-size: var(--text-label); padding: 0.3rem 0.6rem; min-height: 44px; }
+.trip-photos { display: flex; gap: 0.5rem; overflow-x: auto; margin: 0.5rem 0 0.75rem; padding-bottom: 0.25rem; }
+.trip-photo { flex: 0 0 auto; padding: 0; border: 1px solid rgb(var(--navy-rgb) / 0.35); border-radius: var(--radius); background: var(--navy); cursor: pointer; min-width: 44px; min-height: 44px; }
+.trip-photo.is-missing { width: 72px; height: 72px; display: grid; place-items: center; font-size: var(--text-label); line-height: 1.2; color: var(--cream-dark); padding: 0.25rem; text-align: center; cursor: default; }
+.log-viewer img { display: block; width: 100%; height: auto; max-height: 62vh; object-fit: contain; background: var(--navy); border-radius: var(--radius); }
+.log-viewer h2 { margin: 0 0 0.25rem; }
+.log-viewer .btn[hidden] { display: none; }
+.log-viewer .log-toast[hidden] { display: none; }
+.log-check { display: flex; align-items: center; gap: 0.6rem; min-height: 44px; margin: 0.5rem 0 0; color: var(--cream); cursor: pointer; }
+.log-check[hidden] { display: none; }
+/* Log trip card (js/log.js): date and water on top, the fish and its size, details, notes, photos */
+.trip-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.25rem 0.75rem; font-size: var(--text-sm); color: var(--navy-light); }
+.trip-card h3 { margin: 0.35rem 0 0; }
+.trip-size { margin: 0.2rem 0 0; font-family: var(--font-display); font-variant-ligatures: none; font-size: 0.9375rem; letter-spacing: 0.04em; color: var(--ink); }
+.trip-card .trip-dl { margin: 0.6rem 0 0.5rem; }
+.trip-notes { margin: 0.5rem 0; overflow-wrap: anywhere; }
+.form-pair { display: flex; flex-wrap: wrap; gap: 0 0.75rem; }
+.form-pair > .form-label { flex: 0 0 100%; }
+.form-pair-in { flex: 1 1 8rem; min-width: 0; }
+.form-pair-in label { font-size: var(--text-label); color: var(--muted); }
+/* Log: How to measure, a small toggle under the size boxes (native details, no script) */
+.log-measure { flex: 0 0 100%; margin-top: 0.25rem; }
+.log-measure summary { display: inline-flex; align-items: center; gap: 0.4rem; min-height: 44px; cursor: pointer; list-style: none; font-family: var(--font-display); font-variant-ligatures: none; font-size: 0.875rem; letter-spacing: 0.04em; color: var(--amber); }
+.log-measure summary::-webkit-details-marker { display: none; }
+.log-measure summary::before { content: ""; width: 6px; height: 8px; background: currentColor; clip-path: polygon(0 0, 50% 0, 50% 25%, 100% 25%, 100% 75%, 50% 75%, 50% 100%, 0 100%); }
+.log-measure[open] summary::before { transform: rotate(90deg); }
+.log-measure p { margin: 0 0 0.5rem; font-size: var(--text-sm); color: var(--cream-dark); }
+.log-measure a { color: var(--amber); }
+/* Log: sort, filter and search your trips (js/log.js) */
+.log-find { margin: 0 0 var(--space-md); }
+.log-find[hidden], .log-find .form-row[hidden], .log-find .btn[hidden], .log-more[hidden] { display: none; }
+.log-find-top, .log-find-grid { display: flex; flex-wrap: wrap; gap: 0 0.75rem; }
+.log-find-q { flex: 2 1 14rem; min-width: 0; margin-bottom: 0.5rem; }
+.log-find-sort { flex: 1 1 9rem; min-width: 0; margin-bottom: 0.5rem; }
+.log-find-grid > .form-row { flex: 1 1 9rem; min-width: 0; margin-bottom: 0.75rem; }
+.log-find-more { margin: 0 0 0.25rem; }
+.log-find-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.25rem 0.75rem; min-height: 44px; }
+.log-find-foot .meta { margin: 0; }
+.log-more { display: block; margin: var(--space-md) auto 0; }
+.log-check input { width: 1.25rem; height: 1.25rem; accent-color: var(--amber); }
 /* Share a trip (js/community-log.js): queue status line, other ways to send, and the honeypot kept off screen */
 .trip-send-status { margin: 0.75rem 0 0; padding: 0.5rem 0.75rem; border-inline-start: 3px solid var(--amber); color: var(--cream); }
 .trip-send-status[data-state="sending"] { border-inline-start-color: var(--muted); }
@@ -2350,7 +2418,7 @@ html.map-open { overflow: hidden; }
   border: 1px solid rgb(var(--amber-rgb) / 0.55);
   border-radius: var(--radius);
   font-family: var(--font-display); font-variant-ligatures: none;
-  font-size: var(--text-label);
+  font-size: var(--text-sm);
   color: var(--cream);
   cursor: pointer;
 }
@@ -2988,7 +3056,8 @@ html[data-motion="reduce"]::view-transition-new(*) { animation: none !important;
 .paper-card .lake-tag { color: var(--navy-light); }
 .paper-card .lake-tag::before { background: var(--amber-dim); }
 .lake-now { display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; font-family: var(--font-display); font-size: 0.75rem; color: var(--muted); margin: 0 0 var(--space-sm); }
-.lake-now strong { color: var(--cream); font-weight: 400; }
+.lake-now > span { min-width: 0; max-width: 100%; overflow-wrap: break-word; }
+.lake-now strong { color: var(--cream); font-size: 1.125rem; font-weight: 600; line-height: 1.3; }
 .lake-note { border-left: 2px solid var(--amber-dim); padding-left: var(--space-sm); color: var(--cream-dark); }
 
 /* ---- home pool card: each lake's chart at 2x (1x on the narrowest phones), same as Hoover's ---- */
@@ -4302,12 +4371,13 @@ html[data-motion="reduce"] *, html[data-motion="reduce"] *::before, html[data-mo
 html[data-contrast="more"] {
   --muted: #d9ccab;
   --cream-dark: #f5edd8;
-  --navy-light: #4a6690;
+  --navy-light: #2c466e;     /* selected and hover fill: amber 4.7:1, muted 6.0:1, cream 8.1:1 on it */
   --hairline: rgb(var(--cream-rgb) / 0.35);
   --amber-dim: #f0a830;
   --focus: #ffe08a;
 }
 html[data-contrast="more"] body::before { opacity: 0 !important; }
+html[data-contrast="more"] .form-row :is(input, select, textarea) { border-color: var(--muted); }
 html[data-contrast="more"] main a:not(.btn):not([class*="chip"]):not([class*="pill"]) { text-decoration: underline; text-underline-offset: 0.18em; }
 html[data-contrast="more"] :focus-visible { outline-width: 3px !important; outline-offset: 3px; }
 
@@ -4318,29 +4388,33 @@ html[data-light="red"] {
   color-scheme: dark;
   --navy: #000000;
   --navy-mid: #0d0302;
-  --navy-light: #3a0d08;
+  --navy-light: #200703;
   --amber: #ff4422;
   --amber-dim: #c8220e;
   --cream: #f0321e;
-  --cream-dark: #e42e1a;
+  --cream-dark: #ea301c;
   --paper: #120403;
   --ink: #f0321e;
-  --muted: #dc2c18;
+  --muted: #ec321e;
   --focus: #ff6a48;
   --hairline: rgb(240 50 30 / 0.32);
   --cream-rgb: 240 50 30;
-  --cream-dark-rgb: 228 46 26;
+  --cream-dark-rgb: 234 48 28;
   --amber-rgb: 255 68 34;
   --navy-rgb: 0 0 0;
   --navy-mid-rgb: 13 3 2;
-  --navy-light-rgb: 58 13 8;
-  --muted-rgb: 220 44 24;
+  --navy-light-rgb: 32 7 3;
+  --muted-rgb: 236 50 30;
   --red-filter: grayscale(1) sepia(1) saturate(9) hue-rotate(-38deg) brightness(0.62);
   background: #000;
 }
 html[data-light="red"] body { background: #000; }
 html[data-light="red"] body::before { opacity: 0 !important; }
 html[data-light="red"] .paper-card .meta { color: var(--muted); }
+/* on red paper, --ink and --cream are the same red: the danger mark and its hover use black on red, the tags use red */
+html[data-light="red"] .paper-card .btn-danger::before, html[data-light="red"] .paper-card .btn-danger:hover { color: var(--navy); }
+html[data-light="red"] .paper-card .btn-danger:hover::before { background: var(--navy); color: var(--ink); }
+html[data-light="red"] .paper-card :is(.lake-tag, .sample-badge) { color: var(--ink); border-color: var(--ink); }
 html[data-light="red"] :where(img, svg, canvas, video, picture, iframe):not(.logo img, .hero-horizon img, .lantern-glow, .wp-empty-lantern, [src*="lantern"], .tt-share-img, .a11y-panel svg) { filter: var(--red-filter); }
 html[data-light="red"] :is(.hero-horizon, .page-horizon, .wind-sprite, .moon-sprite, .install-tip-share, .get-app-dots) { filter: var(--red-filter); }
 html[data-light="red"] :is(.contour-key-shallow, .contour-key-deep) { filter: var(--red-filter); }
@@ -4650,3 +4724,74 @@ html[data-contrast="more"] .night-chip { border-color: var(--amber); background:
 .lake-links .lake-links-more { margin-top: var(--space-sm); }
 .lake-links-also { margin: var(--space-sm) 0 0; }
 .species-waters-region { margin-top: var(--space-sm); }
+
+/* Log: species picker on Add a trip (Slice 1b). This water's fish first, then all Ohio species with a search, Other last. */
+.species-pick { position: relative; }
+/* kept in the layout but unseen, so it still takes part in checks and the form; the picker button is the visible control */
+.species-native { position: absolute; inset: 0; width: 100%; height: 44px; opacity: 0; pointer-events: none; }
+.species-pick-btn {
+  display: flex; align-items: center; justify-content: space-between; gap: 0.5rem;
+  width: 100%; min-height: 44px; padding: 0.6rem 0.75rem; text-align: start;
+  font-family: var(--font-body); font-size: 1rem;
+  background: var(--navy); border: 1px solid var(--navy-light); color: var(--cream);
+  border-radius: var(--radius); cursor: pointer;
+}
+.species-pick-btn::after { content: ""; flex: none; width: 7px; height: 7px; margin-top: -4px; border-inline-end: 2px solid var(--cream-dark); border-bottom: 2px solid var(--cream-dark); transform: rotate(45deg); }
+.species-pick-btn[aria-expanded="true"]::after { margin-top: 4px; transform: rotate(-135deg); }
+.species-pick-btn.is-empty .species-pick-val { color: var(--muted); }
+.species-pick-btn:hover { border-color: var(--muted); }
+.species-pick-btn:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.species-pick-btn[aria-invalid="true"] { border-color: var(--amber); }
+.species-pick-panel { margin-top: 0.4rem; padding: 0.6rem; background: var(--navy-mid); border: 1px solid var(--navy-light); border-radius: var(--radius); }
+.species-pick-panel[hidden], .species-pick[hidden], .species-pick-list[hidden], .species-opt[hidden], .species-pick-h[hidden], .species-pick-none[hidden] { display: none; }
+.species-pick-h { display: block; margin: 0 0 0.4rem; font-family: var(--font-display); font-variant-ligatures: none; font-size: 0.8125rem; letter-spacing: 0.04em; color: var(--cream-dark); }
+.species-pick-list { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 0.75rem; }
+.species-pick-all { max-height: 14rem; overflow-y: auto; }
+.species-pick-other { margin-bottom: 0; padding-top: 0.6rem; border-top: 1px solid var(--navy-light); }
+.species-pick .species-pick-panel input[type="search"] { margin-bottom: 0.5rem; }
+.species-opt {
+  min-height: 44px; padding: 0.45rem 0.75rem; text-align: start;
+  font-family: var(--font-body); font-size: 1rem;
+  background: var(--navy); border: 1px solid var(--navy-light); color: var(--cream);
+  border-radius: var(--radius); cursor: pointer;
+}
+.species-opt:hover { border-color: var(--muted); }
+.species-opt:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.species-opt[aria-pressed="true"] { border-color: var(--amber); box-shadow: inset 0 0 0 1px var(--amber); }
+.species-pick-none { margin: 0 0 0.6rem; }
+.species-pick-none:empty, .species-pick-err:empty { margin: 0; }
+.species-pick-err { margin: 0.4rem 0 0; font-family: var(--font-display); font-variant-ligatures: none; font-size: 0.875rem; letter-spacing: 0.04em; color: var(--amber); }
+
+/* Print: navy ink on white, every mode. The palette tokens flip, so cards, tables and text follow; site chrome,
+   menus, dialogs, banners and the preview chip are left off the page. No new colors. */
+@media print {
+  :root, html[data-light="red"], html[data-contrast="more"] {
+    color-scheme: light;
+    --navy: #ffffff;
+    --navy-mid: #ffffff;
+    --navy-light: #f5edd8;
+    --cream: #0a1628;
+    --cream-dark: #0a1628;
+    --amber: #0a1628;
+    --amber-dim: #0a1628;
+    --muted: #0a1628;
+    --ink: #0a1628;
+    --paper: #ffffff;
+    --focus: #0a1628;
+    --hairline: rgb(10 22 40 / 0.35);
+    --cream-rgb: 10 22 40;
+    --cream-dark-rgb: 10 22 40;
+    --amber-rgb: 10 22 40;
+    --navy-rgb: 255 255 255;
+    --navy-mid-rgb: 255 255 255;
+    --navy-light-rgb: 245 237 216;
+    --muted-rgb: 10 22 40;
+    --red-filter: none;
+    background: #ffffff;
+  }
+  body { background: #ffffff; color: #0a1628; min-height: 0; }
+  body::before { display: none; }
+  .site-header, .site-footer, nav, dialog, .a11y-panel, .nws-alert, .install-tip, .log-toast, a.sr-only { display: none !important; }
+  main a { color: #0a1628; text-decoration: underline; }
+  * { box-shadow: none !important; text-shadow: none !important; }
+}

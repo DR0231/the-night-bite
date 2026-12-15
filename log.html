@@ -31,11 +31,11 @@
   <link rel="preload" href="assets/fonts/pixelify-sans-latin.woff2?v=9c367c6a9e26" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/night-bite-pixel-regular.woff2?v=1458fee0d42d" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/source-serif-4-latin.woff2?v=88c3215f1779" as="font" type="font/woff2" crossorigin>
-  <script src="js/clean-url.js?v=v55-2026-12-08"></script>
-  <script src="js/a11y-boot.js?v=v55-2026-12-08"></script>
-  <link rel="stylesheet" href="css/styles.css?v=v55-2026-12-08">
-  <script src="js/lakes-boot.js?v=v55-2026-12-08"></script>
-  <script src="js/lakes.js?v=v55-2026-12-08" defer></script>
+  <script src="js/clean-url.js?v=v56-2026-12-15"></script>
+  <script src="js/a11y-boot.js?v=v56-2026-12-15"></script>
+  <link rel="stylesheet" href="css/styles.css?v=v56-2026-12-15">
+  <script src="js/lakes-boot.js?v=v56-2026-12-15"></script>
+  <script src="js/lakes.js?v=v56-2026-12-15" defer></script>
 </head>
 <body>
   <a class="sr-only" href="#main">Skip to content</a>
@@ -56,14 +56,14 @@
           <li class="nav-extra nav-ww"><a href="whisperwood.html">Whisperwood Vale</a></li>
           <li class="nav-extra"><a href="log" aria-current="page">Log</a></li>
           <li class="nav-extra"><a href="about">About</a></li>
-          <li class="nav-extra"><a href="updates" data-updates="2026-12-08">What&rsquo;s new</a></li>
+          <li class="nav-extra"><a href="updates" data-updates="2026-12-15">What&rsquo;s new</a></li>
           <li class="nav-more-item nav-more-desk">
             <button type="button" class="nav-more-btn" aria-expanded="false" aria-controls="nav-more-panel">More</button>
             <div id="nav-more-panel" class="nav-more-panel" hidden>
               <a href="whisperwood.html">Whisperwood Vale</a>
               <a href="log">Log</a>
               <a href="about">About</a>
-              <a href="updates" data-updates="2026-12-08">What&rsquo;s new</a>
+              <a href="updates" data-updates="2026-12-15">What&rsquo;s new</a>
               <span class="nav-guides-label">Guides</span>
               <a class="nav-guide" href="drawdown">Winter drawdowns</a>
               <a class="nav-guide" href="night">Night access</a>
@@ -95,11 +95,78 @@
     <section class="log-mine" id="my-trips" aria-labelledby="my-trips-h">
       <h2 id="my-trips-h">Your trips</h2>
       <p class="meta" id="log-empty" hidden>No trips saved on this phone yet. Add your first one below.</p>
+      <div class="log-guard" id="log-guard" role="alert" hidden></div>
+      <div class="log-guard" id="log-ask-new-log" role="alert" hidden></div>
+      <p class="meta log-io-status" id="log-save-status" role="alert" hidden></p>
+      <div class="log-toast" id="log-toast" role="status" aria-live="polite" hidden>
+        <span id="log-toast-text"></span>
+        <button type="button" class="btn btn-ghost" id="log-toast-undo" hidden>Undo</button>
+      </div>
+      <div class="log-find" id="log-find" hidden>
+        <div class="log-find-top">
+          <div class="form-row log-find-q">
+            <label for="log-find-q">Search notes, spots and bait</label>
+            <input type="search" id="log-find-q" autocomplete="off" maxlength="80" placeholder="fog, full moon, cut shad…">
+          </div>
+          <div class="form-row log-find-sort">
+            <label for="log-find-sort">Order</label>
+            <select id="log-find-sort">
+              <option value="new">Newest first</option>
+              <option value="old">Oldest first</option>
+              <option value="big">Biggest first</option>
+            </select>
+          </div>
+        </div>
+        <details class="how-to-read log-find-more" id="log-find-more">
+          <summary>Filters</summary>
+          <div class="log-find-grid">
+            <div class="form-row" id="log-find-water-row" hidden>
+              <label for="log-find-water">Water</label>
+              <select id="log-find-water"><option value="">All waters</option></select>
+            </div>
+            <div class="form-row">
+              <label for="log-find-species">Species</label>
+              <select id="log-find-species"><option value="">Any species</option></select>
+            </div>
+            <div class="form-row">
+              <label for="log-find-from">From date</label>
+              <input type="date" id="log-find-from">
+            </div>
+            <div class="form-row">
+              <label for="log-find-to">To date</label>
+              <input type="date" id="log-find-to">
+            </div>
+          </div>
+          <label class="log-check"><input type="checkbox" id="log-find-photos"> Only trips with photos</label>
+        </details>
+        <div class="log-find-foot">
+          <p class="meta" id="log-find-count" role="status" aria-live="polite"></p>
+          <button type="button" class="btn btn-ghost" id="log-find-clear" hidden>Clear filters</button>
+        </div>
+      </div>
       <div id="log-list" aria-live="polite" data-user-entry>
         <noscript>
           <p class="meta">Turn on JavaScript to save trips on this phone.</p>
         </noscript>
       </div>
+      <button type="button" class="btn btn-ghost log-more" id="log-more" hidden>Show 20 more</button>
+
+      <dialog class="tt-dialog log-viewer" id="log-photo-viewer" aria-labelledby="log-viewer-h">
+        <h2 id="log-viewer-h">Photo</h2>
+        <p class="meta" id="log-viewer-count"></p>
+        <img id="log-viewer-img" alt="">
+        <div class="tt-actions">
+          <button type="button" class="btn btn-ghost" id="log-viewer-prev">Previous</button>
+          <button type="button" class="btn btn-ghost" id="log-viewer-next">Next</button>
+          <button type="button" class="btn btn-danger" id="log-viewer-remove">Remove this photo</button>
+          <button type="button" class="btn" id="log-viewer-close">Close</button>
+        </div>
+        <div class="log-guard" id="log-ask-photo" role="alert" hidden></div>
+        <div class="log-toast" id="log-viewer-toast" role="status" aria-live="polite" hidden>
+          <span id="log-viewer-toast-text"></span>
+          <button type="button" class="btn btn-ghost" id="log-viewer-toast-undo" hidden>Undo</button>
+        </div>
+      </dialog>
 
       <details class="how-to-read log-fold" id="add-private">
         <summary>Add a trip</summary>
@@ -132,22 +199,56 @@
                 <label for="species">Species</label>
                 <select id="species" name="species" required>
                   <option value="">Choose…</option>
-                  <option>Channel catfish</option>
-                  <option>Blue catfish</option>
-                  <option>Flathead catfish</option>
-                  <option>Largemouth bass</option>
-                  <option>Smallmouth bass</option>
-                  <option>Black crappie</option>
-                  <option>White crappie</option>
-                  <option>Bluegill / sunfish</option>
-                  <option>White bass</option>
-                  <option>Hybrid striped bass</option>
-                  <option>Saugeye</option>
-                  <option>Walleye</option>
-                  <option>Common carp</option>
-                  <option>Longnose gar</option>
-                  <option>Other</option>
+                  <option value="Channel catfish">Channel catfish</option>
+                  <option value="Blue catfish">Blue catfish</option>
+                  <option value="Flathead catfish">Flathead catfish</option>
+                  <option value="Largemouth bass">Largemouth bass</option>
+                  <option value="Smallmouth bass">Smallmouth bass</option>
+                  <option value="Black crappie">Black crappie</option>
+                  <option value="White crappie">White crappie</option>
+                  <option value="Bluegill / sunfish">Bluegill / sunfish</option>
+                  <option value="White bass">White bass</option>
+                  <option value="Hybrid striped bass">Hybrid striped bass</option>
+                  <option value="Saugeye">Saugeye</option>
+                  <option value="Walleye">Walleye</option>
+                  <option value="Common carp">Common carp</option>
+                  <option value="Longnose gar">Longnose gar</option>
+                  <option value="Other">Other</option>
                 </select>
+                <div class="species-pick" id="species-pick" hidden>
+                  <button type="button" class="species-pick-btn" id="species-pick-btn" aria-expanded="false" aria-controls="species-pick-panel"><span class="species-pick-val" id="species-pick-val">Choose…</span></button>
+                  <div class="species-pick-panel" id="species-pick-panel" hidden>
+                    <p class="species-pick-h" id="species-lake-h">Fish listed for this water</p>
+                    <div class="species-pick-list" id="species-lake-list" role="group" aria-labelledby="species-lake-h"></div>
+                    <label class="species-pick-h" for="species-search" id="species-search-label">Search all Ohio species</label>
+                    <input type="search" id="species-search" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" aria-controls="species-all-list">
+                    <div class="species-pick-list species-pick-all" id="species-all-list" role="group" aria-labelledby="species-search-label"></div>
+                    <p class="meta species-pick-none" id="species-none" role="status" aria-live="polite"></p>
+                    <div class="species-pick-list species-pick-other" id="species-other-list"></div>
+                  </div>
+                  <p class="species-pick-err" id="species-err" role="alert"></p>
+                </div>
+              </div>
+              <div class="form-row form-pair" role="group" aria-labelledby="size-label">
+                <span class="form-label" id="size-label">Fish size, if you measured it</span>
+                <div class="form-pair-in">
+                  <label for="length">Length, inches</label>
+                  <input type="number" id="length" name="length" inputmode="decimal" min="0.25" max="99" step="0.25">
+                </div>
+                <div class="form-pair-in">
+                  <label for="weight">Weight, pounds</label>
+                  <input type="number" id="weight" name="weight" inputmode="decimal" min="0.01" max="200" step="0.01">
+                </div>
+                <div class="form-pair-in">
+                  <label for="girth">Girth, inches</label>
+                  <input type="number" id="girth" name="girth" inputmode="decimal" min="0.25" max="99" step="0.25">
+                </div>
+                <details class="log-measure">
+                  <summary>How to measure</summary>
+                  <p>Length: measure total length the way ODNR does, in a straight line from the tip of the snout with the mouth closed to the end of the tail fin, with the tail fin pressed together so the upper and lower lobes touch or overlap.</p>
+                  <p>Girth: ODNR does not give a way to measure girth, so write down how you took it in your notes if it matters to you.</p>
+                  <p><a href="https://ohiodnr.gov/discover-and-learn/education-training/wild-ohio-harvest-community/getting-started-fishing" target="_blank" rel="noopener">ODNR, How To Measure a Fish</a></p>
+                </details>
               </div>
               <div class="form-row">
                 <label for="disposition">Keep / release</label>
@@ -164,9 +265,18 @@
                 <label for="notes">Notes</label>
                 <textarea id="notes" name="notes" maxlength="500" placeholder="Weather, moon, what worked…"></textarea>
               </div>
+              <div class="form-row log-photo-row" role="group" aria-labelledby="log-photo-label">
+                <span class="form-label" id="log-photo-label">Photos</span>
+                <p class="meta" id="log-photo-help">Up to 6. They stay on this phone, made smaller, without the camera&rsquo;s location.</p>
+                <div class="log-photo-pending" id="log-photo-pending" hidden></div>
+                <label class="btn btn-ghost log-photo-pick" id="log-photo-btn" for="log-photo-input" role="button" tabindex="0">Add photos</label>
+                <input type="file" id="log-photo-input" class="log-photo-file" accept="image/*" multiple tabindex="-1">
+                <p class="meta log-io-status" id="log-photo-status" role="status" aria-live="polite" hidden></p>
+              </div>
               <div class="form-actions">
                 <button type="submit" class="btn">Save trip</button>
               </div>
+              <p class="meta log-io-status" id="log-saved-status" role="status" aria-live="polite" hidden></p>
             </form>
         </div>
       </details>
@@ -175,16 +285,42 @@
         <summary>Back up or move your trips</summary>
         <div class="how-to-read-body">
           <p>Save a backup file, then open it on a new phone or browser. Trips in the file are added to the ones here; nothing is replaced.</p>
+          <p class="meta">Your trips and photos stay only on this device. A backup file includes the trips in the trash, and the photos unless you leave them out. Asking the browser to keep your trips is a request, not a guarantee.</p>
           <div class="form-actions log-io">
             <button type="button" class="btn" id="log-export">Save a backup</button>
             <button type="button" class="btn btn-ghost" id="log-import-btn">Open a backup</button>
             <input type="file" id="log-import" accept=".json,application/json" hidden>
           </div>
+          <label class="log-check" id="log-export-photos-row" hidden><input type="checkbox" id="log-export-photos" checked> Put the photos in the backup</label>
           <p class="meta log-io-status" id="log-io-status" role="status" aria-live="polite" hidden></p>
+          <div class="form-actions" id="log-io-actions" hidden></div>
+          <div class="log-backup-state" id="log-backup-status"></div>
+          <div class="form-actions">
+            <button type="button" class="btn btn-ghost" id="log-test-btn">Test my backup</button>
+            <input type="file" id="log-test-input" accept=".json,application/json" hidden>
+          </div>
+          <p class="meta log-io-status" id="log-test-status" role="status" aria-live="polite" hidden></p>
+          <p class="meta" id="log-persist" role="status" aria-live="polite" hidden></p>
+          <div class="form-actions">
+            <button type="button" class="btn btn-ghost" id="log-persist-btn">Ask the browser to keep my trips</button>
+          </div>
           <div class="form-actions">
             <button type="button" class="btn btn-ghost btn-danger" id="clear-user-entries">Clear my trips</button>
           </div>
-          <p class="meta">Clear removes only the trips saved on this phone. Save a backup first if you want to keep them.</p>
+          <div class="log-guard" id="log-ask-clear" role="alert" hidden></div>
+          <p class="meta">Clear covers every water. The trips go to the trash, so you can bring them back.</p>
+        </div>
+      </details>
+
+      <details class="how-to-read log-fold" id="log-trash" hidden>
+        <summary id="log-trash-sum">Trash</summary>
+        <div class="how-to-read-body">
+          <p class="meta">Removed trips wait here until you empty the trash.</p>
+          <p class="meta" id="log-trash-note" hidden></p>
+          <div id="log-trash-list"></div>
+          <div class="form-actions" id="log-trash-actions"></div>
+          <div class="log-guard" id="log-ask-trash" role="alert" hidden></div>
+          <div class="log-guard" id="log-ask-new-trash" role="alert" hidden></div>
         </div>
       </details>
     </section>
@@ -208,21 +344,22 @@
             <label for="c-species">Species</label>
             <select id="c-species" name="species" required>
               <option value="">Choose…</option>
-              <option>Channel catfish</option>
-              <option>Blue catfish</option>
-              <option>Flathead catfish</option>
-              <option>Largemouth bass</option>
-              <option>Smallmouth bass</option>
-              <option>Black crappie</option>
-              <option>White crappie</option>
-              <option>Bluegill / sunfish</option>
-              <option>White bass</option>
-              <option>Hybrid striped bass</option>
-              <option>Saugeye</option>
-              <option>Walleye</option>
-              <option>Common carp</option>
-              <option>Longnose gar</option>
-              <option>Other</option>
+              <option value="Channel catfish">Channel catfish</option>
+              <option value="Blue catfish">Blue catfish</option>
+              <option value="Flathead catfish">Flathead catfish</option>
+              <option value="Largemouth bass">Largemouth bass</option>
+              <option value="Smallmouth bass">Smallmouth bass</option>
+              <option value="Black crappie">Black crappie</option>
+              <option value="White crappie">White crappie</option>
+              <option value="Bluegill / sunfish">Bluegill / sunfish</option>
+              <option value="White bass">White bass</option>
+              <option value="Hybrid striped bass">Hybrid striped bass</option>
+              <option value="Saugeye">Saugeye</option>
+              <option value="Walleye">Walleye</option>
+              <option value="Common carp">Common carp</option>
+              <option value="Longnose gar">Longnose gar</option>
+              <option value="Yellow perch">Yellow perch</option>
+              <option value="Other">Other</option>
             </select>
           </div>
           <div class="form-row">
@@ -356,7 +493,7 @@
         <a href="whisperwood.html">Whisperwood Vale</a>
         <a href="log">Log</a>
         <a href="about">About</a>
-        <a href="updates" data-updates="2026-12-08">What&rsquo;s new</a>
+        <a href="updates" data-updates="2026-12-15">What&rsquo;s new</a>
         <a href="privacy">Privacy</a>
         <a href="mailto:contact@nightbiteoh.com?subject=Correction">Contact / send a correction</a>
         <button type="button" class="a11y-open" data-a11y-open hidden>Display</button>
@@ -378,17 +515,18 @@
       <p class="disclaimer-short">The Night Bite is unofficial and personal. Not affiliated with ODNR, the City of Columbus, USGS, or the US&nbsp;Army Corps of Engineers.</p>
     </div>
   </footer>
-  <script src="js/refresh.js?v=v55-2026-12-08" defer></script>
-  <script src="js/sw-update.js?v=v55-2026-12-08" defer></script>
-  <script src="js/alerts.js?v=v55-2026-12-08" defer></script>
-  <script src="js/nav.js?v=v55-2026-12-08" defer></script>
-  <script src="js/visits.js?v=v55-2026-12-08" defer></script>
-  <script src="js/lake-picker.js?v=v55-2026-12-08" defer></script>
-  <script src="js/log.js?v=v55-2026-12-08" defer></script>
-  <script src="js/community-log.js?v=v55-2026-12-08" defer></script>
-  <script src="js/tournaments.js?v=v55-2026-12-08" defer></script>
-  <script src="js/fold-anchors.js?v=v55-2026-12-08" defer></script>
-  <script src="js/a11y.js?v=v55-2026-12-08" defer></script>
+  <script src="js/refresh.js?v=v56-2026-12-15" defer></script>
+  <script src="js/sw-update.js?v=v56-2026-12-15" defer></script>
+  <script src="js/alerts.js?v=v56-2026-12-15" defer></script>
+  <script src="js/nav.js?v=v56-2026-12-15" defer></script>
+  <script src="js/visits.js?v=v56-2026-12-15" defer></script>
+  <script src="js/lake-picker.js?v=v56-2026-12-15" defer></script>
+  <script src="js/log-photos.js?v=v56-2026-12-15" defer></script>
+  <script src="js/log.js?v=v56-2026-12-15" defer></script>
+  <script src="js/community-log.js?v=v56-2026-12-15" defer></script>
+  <script src="js/tournaments.js?v=v56-2026-12-15" defer></script>
+  <script src="js/fold-anchors.js?v=v56-2026-12-15" defer></script>
+  <script src="js/a11y.js?v=v56-2026-12-15" defer></script>
 <!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "145e7409a0914c4cb3ccff3fffe4f1f4"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>

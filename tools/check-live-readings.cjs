@@ -376,6 +376,120 @@ async function scenario(browser, name, opts, fn) {
     check('wx-failed-stale: status names the last good reading', /Weather update failed/.test(r.wxStatus) && /Showing the /.test(r.wxStatus), r.wxStatus);
   });
 
+  // pressure-steps: the 3 hour trend on whole-Pa readings. An exact 0.02 inHg step is steady (float error used to
+  // make it rising or falling), 0.7 hPa (about 0.0207 inHg) is a change, 0.6 hPa (about 0.0177 inHg) is steady,
+  // and an exact 0.06 inHg step counts as fast.
+  const paObs = (latestPa, olderPa) => ({ features: [
+    { properties: { timestamp: iso(now - 0.5 * H), seaLevelPressure: { value: latestPa } } },
+    { properties: { timestamp: iso(now - 3.5 * H), seaLevelPressure: { value: olderPa } } } ] });
+  const inPa = v => v * PA;   // 0.01 inHg steps as Pa, the way NWS posts them (e.g. 99695.28 Pa)
+  const steps = [
+    ['0.01 inHg steps, up exactly 0.02 (28.00 to 28.02)', inPa(28.02), inPa(28.00), 'steady', /rising slowly/],
+    ['0.01 inHg steps, down exactly 0.02 (29.95 to 29.93)', inPa(29.93), inPa(29.95), 'steady', /falling slowly/],
+    ['0.1 hPa steps, up 0.7 hPa (about 0.0207 inHg)', 101700, 101630, 'rising', /pressure rising/i],
+    ['0.1 hPa steps, down 0.7 hPa (about 0.0207 inHg)', 101630, 101700, 'falling', /pressure falling slowly/i],
+    ['0.1 hPa steps, up 0.6 hPa (about 0.0177 inHg)', 101700, 101640, 'steady', /steady pressure/i],
+    ['0.0207 inHg up', inPa(30.00) + 0.0207 * PA, inPa(30.00), 'rising', /pressure rising/i],
+    ['0.01 inHg steps, up exactly 0.06 (28.00 to 28.06)', inPa(28.06), inPa(28.00), 'rising', /pressure rising fast/i],
+  ];
+  for (const [label, lp, op, want, why] of steps) {
+    await scenario(browser, 'pressure-steps', { wait: 4000, latest: () => latest({ t: now - 0.5 * H, v: 890.21 }, { t: now - 0.5 * H, c: 14.8 }), series: () => series(now - 0.5 * H), nws: nwsWeather(hours, paObs(lp, op)) }, async page => {
+      const r = await read(page);
+      const t = await page.evaluate(() => { const c = document.getElementById('conditions'); const s = document.querySelector('[data-cond="pressure"] .cond-sub'); return { trend: c && c.getAttribute('data-pressure-trend'), sub: s ? s.textContent.trim() : '' }; });
+      check('pressure-steps: ' + label + ' reads ' + want, t.trend === want, JSON.stringify(t));
+      if (want !== 'steady') check('pressure-steps: ' + label + ' reaches the bite as ' + why.toString(), why.test(r.biteWhy), JSON.stringify([r.biteWhy, r.condLine]));
+    });
+  }
+
+  // grid-gust: the raw gridpoint windGust (km/h) over tonight's hours. Highest value in the window, km/h / 1.609344,
+  // whole mph, only when above the sustained wind. The observed gust is only the fallback, and no NWS gust means no gust.
+  const gustGrid = (vals, uom) => r => {
+    const u = r.request().url();
+    if (/\/forecast\/hourly/.test(u) || /forecastHourly/.test(u)) return r.fulfill(json(hours));
+    if (/\/stations\/KCMH\/observations/.test(u)) return r.fulfill(json(gustObs));
+    if (/\/gridpoints\/ILN\/89,88(?:\?|$)/.test(u)) return r.fulfill(json({ properties: vals ? { windGust: { uom: uom || 'wmoUnit:km_h-1', values: vals } } : {} }));
+    return r.abort('failed');
+  };
+  const span = (a, b, v) => ({ validTime: iso(a) + '/PT' + Math.round((b - a) / H) + 'H', value: v });
+  let gustObs = { features: [{ properties: { timestamp: iso(now - 0.3 * H), windGust: { unitCode: 'wmoUnit:km_h-1', value: 30 } } }] };   // 18.6 mph, rounds to 19
+  const noGustObs = { features: [{ properties: { timestamp: iso(now - 0.3 * H) } }] };
+  const gustCases = [
+    ['grid gust 32.1869 km/h in tonight window reads gusts 20', [[now - 2 * H, now + 30 * H, 32.1869]], null, gustObs, /gusts 20\b/],
+    ['grid gust in tonight window (29.632 km/h, gusts 18) wins over a higher one after tonight (48 km/h from +40 h)', [[now - 2 * H, now + 30 * H, 29.632], [now + 40 * H, now + 44 * H, 48]], null, noGustObs, /gusts 18\b/],
+    ['grid gust only outside tonight (40 km/h from +40 h) is not used, observed gust fallback', [[now + 40 * H, now + 44 * H, 40]], null, gustObs, /gusts 19\b/],
+    ['no grid gust series, observed gust fallback reads gusts 19', null, null, gustObs, /gusts 19\b/],
+    ['no grid gust and no observed gust shows no gust', null, null, noGustObs, null],
+    ['grid gust not above the 6 mph sustained wind is not shown', [[now - 2 * H, now + 30 * H, 8]], null, noGustObs, null],
+    ['grid gust in an unknown unit is not guessed', [[now - 2 * H, now + 30 * H, 32.1869]], 'wmoUnit:furlong', noGustObs, null],
+  ];
+  for (const [label, spans, uom, obs, want] of gustCases) {
+    gustObs = obs;
+    await scenario(browser, 'grid-gust', { wait: 5000, nws: gustGrid(spans && spans.map(x => span(x[0], x[1], x[2])), uom) }, async page => {
+      const r = await read(page);
+      const wind = await page.evaluate(() => { const c = document.querySelector('#conditions [data-cond="wind"]'); return c ? c.textContent.replace(/\s+/g, ' ').trim() : ''; });
+      const ok = want ? want.test(wind) : !/gusts \d/.test(wind);
+      check('grid-gust: ' + label, ok, JSON.stringify([wind, r.windSub]));
+    });
+  }
+  // offline copy keeps the gust series: save it online, then load with NWS blocked
+  {
+    const ctxSaved = {};
+    gustObs = noGustObs;
+    await scenario(browser, 'grid-gust-saved', { wait: 5000, nws: gustGrid([span(now - 2 * H, now + 30 * H, 32.1869)]) }, async page => {
+      ctxSaved.v = await page.evaluate(() => localStorage.getItem('nb-cond-last'));
+      const wind = await page.evaluate(() => document.querySelector('#conditions [data-cond="wind"]').textContent.replace(/\s+/g, ' ').trim());
+      check('grid-gust-saved: online gusts 20 before saving', /gusts 20\b/.test(wind), wind);
+      check('grid-gust-saved: offline copy keeps the gust series', /"gusts":\[\[/.test(ctxSaved.v || ''), String(ctxSaved.v).slice(0, 200));
+    });
+  }
+
+  // stale-station: when KCMH has no pressure reading from the last 6 hours, the card uses the next nearest fresh station
+  // from the NWS list for the point and names that station. If every candidate is stale, the old "reading too old" stays.
+  const stObs = (latestMs, pa) => ({ features: [0, 1, 3].map(h => ({ properties: { timestamp: iso(latestMs - h * H), barometricPressure: { value: pa + h * 30 } } })) });
+  const staleNws = (byStation, calls) => r => {
+    const u = r.request().url();
+    if (/\/forecast\/hourly/.test(u) || /forecastHourly/.test(u)) return r.fulfill(json(hours));
+    if (/\/points\/40\.11,-82\.88/.test(u)) { calls.points++; return r.fulfill(json({ properties: { observationStations: 'https://api.weather.gov/gridpoints/ILN/89,88/stations' } })); }
+    if (/\/gridpoints\/ILN\/89,88\/stations/.test(u)) { calls.list++; return r.fulfill(json({ features: [
+      ['KCMH', 'John Glenn Columbus International Airport'], ['KOSU', 'Columbus, Ohio State University Airport'], ['KDLZ', 'Delaware Municipal Airport'], ['KTZR', 'Columbus, Bolton Field Airport']
+    ].map(([id, name]) => ({ properties: { stationIdentifier: id, name } })) })); }
+    const m = /\/stations\/(\w+)\/observations/.exec(u);
+    if (m) { calls[m[1]] = (calls[m[1]] || 0) + 1; return r.fulfill(json(byStation[m[1]] || { features: [] })); }
+    if (/\/gridpoints\/ILN\/89,88(?:\?|$)/.test(u)) return r.fulfill(json({ properties: {} }));
+    return r.abort('failed');
+  };
+  const readStation = page => page.evaluate(() => {
+    const t = s => { const e = document.querySelector(s); return e ? e.textContent.replace(/\s+/g, ' ').trim() : ''; };
+    return { p: t('#conditions [data-cond="pressure"]'), st: t('#conditions .cond-status'), src: t('[data-bite-src="station"]'),
+      list: localStorage.getItem('nb-nws-stations-40.11,-82.88') };
+  });
+  {
+    let calls = { points: 0, list: 0 };
+    await scenario(browser, 'stale-station', { wait: 5000, nws: staleNws({ KCMH: stObs(now - 0.5 * H, 100000) }, calls) }, async page => {
+      const r = await readStation(page);
+      check('stale-station: fresh KCMH stays named Columbus airport (KCMH)', /barometer from Columbus airport \(KCMH\)/.test(r.st) && calls.points === 0 && calls.list === 0, JSON.stringify([r.st, calls]));
+    });
+    calls = { points: 0, list: 0 };
+    await scenario(browser, 'stale-station', { wait: 6000, nws: staleNws({ KCMH: stObs(now - 8 * H, 100000), KOSU: stObs(now - 0.4 * H, 100200) }, calls) }, async page => {
+      const r = await readStation(page);
+      check('stale-station: KCMH 8 h old, KOSU fresh: barometer shown from Ohio State airport (KOSU)', /inHg/.test(r.p) && !/No reading/.test(r.p) && /barometer from Ohio State airport \(KOSU\)/.test(r.st) && r.src === 'Ohio State airport (KOSU)', JSON.stringify(r));
+      check('stale-station: station list saved on the phone', /KOSU/.test(r.list || ''), String(r.list).slice(0, 120));
+      await page.reload({ waitUntil: 'load' }); await sleep(6000);
+      const r2 = await readStation(page);
+      check('stale-station: reload uses the saved station list, no second list fetch', calls.list === 1 && /Ohio State airport \(KOSU\)/.test(r2.st), JSON.stringify([calls, r2.st]));
+    });
+    calls = { points: 0, list: 0 };
+    await scenario(browser, 'stale-station', { wait: 7000, nws: staleNws({ KCMH: { features: [] }, KOSU: stObs(now - 9 * H, 100100), KDLZ: stObs(now - 0.5 * H, 100300) }, calls) }, async page => {
+      const r = await readStation(page);
+      check('stale-station: KCMH sends nothing, KOSU stale, next fresh KDLZ used and named', /barometer from Delaware airport \(KDLZ\)/.test(r.st) && !/No reading/.test(r.p), JSON.stringify([r.p, r.st, calls]));
+    });
+    calls = { points: 0, list: 0 };
+    await scenario(browser, 'stale-station', { wait: 8000, nws: staleNws({ KCMH: stObs(now - 8 * H, 100000), KOSU: stObs(now - 9 * H, 100100), KDLZ: { features: [] }, KTZR: stObs(now - 7 * H, 100100) }, calls) }, async page => {
+      const r = await readStation(page);
+      check('stale-station: every candidate stale keeps KCMH reading too old', /No reading/.test(r.p) && /KCMH reading too old/.test(r.p) && !/KOSU|KDLZ|KTZR/.test(r.st), JSON.stringify([r.p, r.st]));
+    });
+  }
+
   await scenario(browser, 'wind-failed', { wait: 9000, nws: r => nwsUp ? r.continue() : r.abort('failed') }, async page => {
     const ok = await page.evaluate(() => { const c = document.getElementById('conditions'); return c && c.getAttribute('data-state') === 'ok' && !c.hasAttribute('data-saved'); });
     if (!ok) { lines.push('INFO wind-failed: weather.gov not reachable from here, skipped'); return; }

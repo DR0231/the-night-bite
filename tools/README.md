@@ -44,7 +44,7 @@ python3 tools/check-all.py --target local --all-lakes --group 3   # one group on
 * Start each run in the background and wait on it no more than about 5 minutes at a time. One lake group takes about 4 to 5 minutes.
 * `node tools/registry.cjs --changed [REF]` prints the changed lakes and files on their own.
 
-* Checks: check-meta, check-radius, check-docks (report only), check-hours, check-ramp-names, check-copy, check-lake-isolation, check-glance-bake, check-glance-bake-args, check-build-idempotent, check-precache-refs, check-glance, check-glance-fallback, check-live-readings, check-sw-deploys, check-bait, check-waters (the lake scope above), check-picker-flow, check-a11y-settings, check-log-io, check-trip-queue, check-night-rules, check-i18n, check-manifest, check-i18n-browser and sweep.
+* Checks: check-meta, check-radius, check-docks (report only), check-hours, check-ramp-names, check-copy, check-lake-isolation, check-glance-bake, check-glance-bake-args, check-build-idempotent, check-precache-refs, check-glance, check-glance-fallback, check-live-readings, check-sw-deploys, check-bait, check-waters (the lake scope above), check-picker-flow, check-a11y-settings, check-log-io, check-log-store, check-log-import, check-log-trash, check-log-tabs, check-log-backup, check-trip-queue, check-night-rules, check-i18n, check-manifest, check-i18n-browser and sweep.
 * `--skip` leaves checks out.
 * A scoped run takes a few minutes. A full `--all-lakes` run takes over 30 minutes across 62 waters, which is why it is split into groups.
 * Known failures go in `tools/known-failures.json` as `{check, match, target?, why}`. Add an entry only for a failure you have looked at and accepted. Then remove it once the failure is fixed.
@@ -251,9 +251,60 @@ or across an update, and the kill switch leaves no `nb-` cache behind (SERVICE-W
 - `python3 tools/trip-queue.py list` shows pending trips; `approve ID [--write]` marks one approved (and with `--write` adds it to `data/community-log.json`, not committed); `reject ID` deletes it. The admin token is read from `/home/box/.nightbite/trip-queue-admin-token` (chmod 600) and never printed.
 - `node tools/check-trip-queue.cjs <base> [outDir]` (in check-all, about 5 s): CSP allows the Worker, the honeypot is off screen, a blocked queue shows the email/GitHub fallback, then one real trip marked `check: true` with notes "[nb-check] automated test trip" is sent, found pending through the admin list, rejected and confirmed gone. Red light and high contrast keep the status readable. From a local base it sends with the preview's Origin, since the Worker only answers nightbiteoh.com and dr0231.github.io.
 
+## Log storage guard (`check-log-store.cjs`)
+
+- `node tools/check-log-store.cjs <base> [outDir]` (in check-all, about 60 s, phone width, one fresh browser context per case). A spy on `localStorage` records every write.
+- Loading the Log writes nothing and leaves the saved text byte for byte the same, for no log, a good log (with an old trip that has no lake and an Example trip), text that isn't JSON, JSON that isn't a list, a list with a junk item, and a broken Example.
+- With unreadable text: the note shows, the list and "No trips saved" line are hidden, Add a trip is refused and keeps the form, Clear my trips and Open a backup are refused, nothing is written, and "Save the unreadable text" downloads the exact bytes. "Start a new log" copies the bytes to a `nightbite-log-unreadable-` key first (and changes nothing if that copy fails), then a new trip saves and the copy downloads unchanged.
+- Storage full on add and on remove is reported and nothing changes. Blocked storage shows its own note. A good empty phone still saves a trip.
+- It was written first and fails against the old `js/log.js`; it passes on the guarded layer.
+
+## Log backup status (`check-log-backup.cjs`)
+
+- `node tools/check-log-backup.cjs <base> [outDir]` (in check-all, about 60 s, phone width).
+- "Save a backup" says "Backup file created", never "Saved": the page can't know the file reached the disk. It records `created` in `nightbite-log-backup-v1`, its own small key.
+- The status counts trips (log and trash, a trip in both counted once) not in a checked backup, not days. Only a passing "Test my backup" (pick a file; every current trip, trash included, is in it, copies counted one for one; saves no trips) records `checked`.
+- An unreadable status key is never written over and is reported; the trips are not affected.
+- persist(): not on page load. After the first saved trip, or a tap on "Ask the browser to keep my trips", it asks and shows the browser's answer plainly, saying it is not a backup. Whether a browser grants it is up to the browser (unverified here).
+- It was written first and fails on the step 4 code; it passes now.
+
+
+## Old Log formats (`check-log-oldformats.cjs`)
+
+- `node tools/check-log-oldformats.cjs <base> [outDir]` (in check-all, about 30 s, phone width). Fixtures in `tools/fixtures/log-old/` copy every stored-log shape and backup file shape found in the git history of `js/log.js`. Each stored shape is loaded and must show every real trip, not be rewritten on load, and keep every old trip after a new trip is saved. Each backup file is opened with Open a backup, and every real trip in it (list and trash) must be on the phone.
+
+## Log with several tabs (`check-log-tabs.cjs`)
+
+- `node tools/check-log-tabs.cjs <base> [outDir]` (in check-all, about 60 s, phone width). Two pages of one browser context are two tabs that share `localStorage`. A hook on `localStorage.getItem` can play "the other tab" just before this page's compare-and-swap read.
+- Another tab's change to the log or the trash redraws this tab and shows a short note. An open Clear question, Empty the trash question, import dry run or undo toast is closed.
+- Every write checks, right before writing, that the saved text is still the text the change was worked out from. If another tab wrote in between, this tab refuses and says so, and the other tab's trip stays. For Remove and Clear the trash copy is written first; if the list then changed, the trash copy is taken back only if it still holds what we wrote, otherwise the trip is in both places (never in neither).
+- Store-moved marker `nightbite-log-store-moved` (for the later IndexedDB move): when it is set, every write is refused and a note says to reload. Nothing sets it yet.
+- Review fixes (Claude, read-only, model claude-opus-5-5): "Start a new log" and "Start a new trash" now ask in an in-page panel instead of `window.confirm` (a native dialog can hide another tab's change from this tab's reads), and the reset goes through the compare-and-swap write. Two trash copies of one trip are restored once. The Add button of an import dry run writes the plan the dry run showed, so a change since the preview (this tab or another) refuses it; a change in this tab also closes the dry run. A page restored from the back/forward cache is treated like a change in another tab.
+- What localStorage can't close: the compare-and-swap check and the write are two steps. Another tab can write between them, and that write is then overwritten. The window is a few microseconds of synchronous code with no other tab able to run in between in the same process, but two tabs are two processes, so it is not impossible. Closing it fully needs Web Locks (`navigator.locks`), which is async. Also an old cached page without these checks can still write the old way.
+- It was written first and fails on the step 3 code; it passes now.
+
+## Log trash and undo (`check-log-trash.cjs`)
+
+- `node tools/check-log-trash.cjs <base> [outDir]` (in check-all, about 60 s, phone width, one fresh browser context per case, a spy on `localStorage` records the order of writes and can fail writes to one key).
+- Remove, Clear and Undo this import copy the trips to `nightbite-log-trash-v1` first (written and read back), then take them out of `nightbite-log-v1`. If the trash write fails nothing is removed; if the list write fails the trash goes back as it was. The trash stays until the user empties it. `nightbite-log-v1` stays a plain list.
+- Undo toast: outside `#log-list`, survives a redraw. Clear asks first, says it covers every water, offers a backup first, and moves every trip on every water to the trash.
+- Trash view: count, Restore one, Restore all (list written first, trash second; a failure between leaves the trip in both places, never in neither; an id clash keeps both), Empty the trash asks first and offers a backup. Trash text that can't be read is kept, offered as a download and blocks removing until "Start a new trash" (copies it first).
+- Backups carry the trash as a top-level `trash` list (file version stays 1); Save a backup works when only the trash has trips; opening a file never puts a trip in both lists.
+- Date and ids: the form's default date is the local date (11:30 PM in New York is still that day); new ids are `user-<time>-<random>`.
+- It was written first and fails on the step 2 code; it passes now.
+
+## Log backup files (`check-log-import.cjs`)
+
+- `node tools/check-log-import.cjs <base> [outDir]` (in check-all, about 70 s, phone width, one fresh browser context per case).
+- Opening a backup skips a trip only when a trip here has the same id and the same content (each trip here matches one file trip, so copies in a file are kept). A look-alike with another id is kept and noted. Two different trips with one id are both kept; the incoming one gets its old id plus a mark made from its content, so opening the same file again adds nothing. A trip with no id gets an id made from its content, the same in every browser.
+- Waters the page doesn't list are kept and shown under their own name (never Hoover); a trip with no lake is a Hoover trip (old format). Extra fields are kept and exported. A leading BOM is ignored, fields with `|` aren't mixed up, long text is shortened and counted.
+- One limit both ways (`NightBiteLogIO.limits`): a 6000-trip log over 2 MB exports and opens again; too many trips or too many characters are refused. A backup with `version` above 1 is refused with its own message; a bad version is refused.
+- In the page: opening a file shows a dry run and saves nothing until Add; Cancel saves nothing; Add saves and offers "Undo this import", which removes only those trips and survives a redraw. Backup names are `night-bite-log-YYYY-MM-DD-HHMMSS.json`.
+- It was written first and fails on the step 1 code; it passes now.
+
 ## Log backup (`check-log-io.cjs`)
 
-- `node tools/check-log-io.cjs <base> [outDir]` (in check-all, about 10 s, phone width): with nothing saved the trip list is hidden, one line shows, Add a trip is open and Community is hidden (the JSON only has an Example trip); no Example card or dev notes (JSON file names, localStorage, mailto) in the page text. Then it saves two trips through the form plus one old-format trip (no `lake`, ramp "Redbank"), clicks Save a backup (file `night-bite-log-YYYY-MM-DD.json`), clears, opens the file and checks the same trips come back; the old trip shows as "Red Bank ramp" with its saved text kept. Opening it again adds nothing; non-JSON, foreign and bad entries are refused; a bare array merges. The status line is readable in red light and high contrast. It uses its own browser profile and clears it after, so it is safe against live.
+- `node tools/check-log-io.cjs <base> [outDir]` (in check-all, about 10 s, phone width): with nothing saved the trip list is hidden, one line shows, Add a trip is open and Community is hidden (the JSON only has an Example trip); no Example card or dev notes (JSON file names, localStorage, mailto) in the page text. Then it saves two trips through the form plus one old-format trip (no `lake`, ramp "Redbank"), clicks Save a backup (file `night-bite-log-YYYY-MM-DD-HHMMSS.json`), clears, opens the file (dry run, then Add) and checks the same trips come back; the old trip shows as "Red Bank ramp" with its saved text kept. Opening it again adds nothing; non-JSON, foreign and bad entries are refused; a bare array merges. The status line is readable in red light and high contrast. It uses its own browser profile and clears it after, so it is safe against live.
 - Format and rules: the backup code in `js/log.js` and the cases this check runs.
 
 ## ODNR contour maps (`build-odnr-contours.py`)
@@ -268,3 +319,17 @@ or across an update, and the kill switch leaves no `nb-` cache behind (SERVICE-W
 - `python3 tools/check-i18n.py` (static, in check-all): missing keys per language (listed), extra keys, placeholder mismatches, protected words (agencies, weather.gov) dropped, draft flag, files vs `LANGS`, and no lake or ramp names in en.json.
 - `.github/build-inputs/i18n-tm/<lang>.json` is the translation memory (about 14 MB for all languages). Only `tools/i18n-extract.py` (and `i18n-numcheck.py`) read it, to write the small per page files in `data/i18n/pages/`; no browser code fetches it and it is not precached. It sits under `.github/` because GitHub Pages never publishes that folder, so it stays in the repo but out of the deployed site (moved from `data/i18n/tm/` on Nov 16, 2026). `promote.py` carries `.github/build-inputs/` to live so live's builds can read it. `i18n-extract.py` stops if the folder is missing rather than write empty page files.
 - `node tools/check-i18n.cjs <base> [outDir]` (check-all name `check-i18n-browser`, about 20 s, phone width): Spanish applies from the footer Language button, persists over a reload, keeps lake name, rule chip and numbers, Log labels swap while species and ramps stay English, a missing key falls back to English, the marker reads in red light and high contrast, English restores everything.
+
+## Log photos (`check-log-photos.cjs`)
+
+- `node tools/check-log-photos.cjs <base> [outDir] [--only store|form|trash|backup]` (in check-all, phone width). Photos live only on this device, in IndexedDB (`nightbite-log-photos`, store `photos`), never in localStorage and never uploaded. `js/log-photos.js` keeps them.
+- store: loading the Log, reading photos and listing them never creates the photo database (an upgrade from nothing is cancelled). A picked photo is drawn on a canvas and saved again as a JPEG, longest side at most 1600 px plus a 400 px thumbnail, turned upright by its EXIF orientation, with no EXIF (and so no GPS) left. A text file or a broken picture is refused with a reason. A save reads back; a full storage refuses the whole save. A photo in a backup file must match its sum.
+- form: Add photos on the Add a trip form (up to 6 a trip). Save trip stores the photos first, then writes the trip with their ids; if the trip can't be written, the photos just saved are deleted. Storage full keeps the form as it was. The card shows thumbnails; a tap opens the larger view; Remove this photo takes it off the trip first, then deletes it, and Undo puts it back.
+- trash: a removed trip keeps its photos in the trash; Empty the trash deletes the photos no other trip, trash entry or kept copy names (photos saved in the last 10 minutes are left alone).
+- backup: Save a backup includes the photos unless unticked; Test my backup counts them; Open a backup brings them back byte for byte, gives a new id to a photo that clashes with a different one here, skips a damaged one, and adds nothing if storage is full. Old backups without photos still open.
+- card: date and water on top, species, then the size line only when a length or weight was typed (optional fields on the form, saved as numbers in `length` and `weight`), then spot, bait, keep or release, notes, photos.
+
+## Log sort, filter and search (`check-log-find.cjs`)
+
+- `node tools/check-log-find.cjs <base> [outDir]` (in check-all, phone width). Newest, oldest or biggest first; filters for water (with All lakes), species, only trips with photos and a date range; a search over notes, spots and bait; a count of matching trips; 20 cards at a time with Show more.
+- The choices are kept in `nightbite-log-view-v1` on this device, written only when the user changes one (never on load). The search text is not kept. Sorting and filtering never rewrite the trips.

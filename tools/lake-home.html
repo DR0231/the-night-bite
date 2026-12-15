@@ -115,12 +115,12 @@
       <div class="glance-grid">
         <a class="glance-cell" href="https://waterdata.usgs.gov/monitoring-location/USGS-03228400/" target="_blank" rel="noopener" data-cell="pool">
           <span class="glance-label">Lake level</span>
-          <span class="glance-value" data-glance="pool">891.34<span class="glance-unit"> ft</span></span>
-          <span class="glance-sub" data-glance="pool-sub">~2.7 ft below full</span>
+          <span class="glance-value" data-glance="pool">894.07<span class="glance-unit"> ft</span></span>
+          <span class="glance-sub" data-glance="pool-sub">~0.1 ft above full</span>
         </a>
         <a class="glance-cell" href="https://waterdata.usgs.gov/monitoring-location/USGS-03228400/" target="_blank" rel="noopener" data-cell="temp">
           <span class="glance-label">Water temp</span>
-          <span class="glance-value" data-glance="temp">50<span class="glance-unit"> °F</span></span>
+          <span class="glance-value" data-glance="temp">47<span class="glance-unit"> °F</span></span>
           <span class="glance-sub" data-glance="temp-sub">USGS gauge</span>
         </a>
         <a class="glance-cell" href="#conditions" data-cell="sunset" data-sunset-for="2026-12-03">
@@ -134,7 +134,7 @@
           <span class="glance-sub" data-glance="wind-sub">At weather.gov</span>
         </a>
       </div>
-      <p class="glance-stamp" data-glance="stamp">Level and temp last checked <time datetime="2026-11-30T08:45:00.000-05:00">Nov. 30, 8:45 AM ET</time>, USGS gauge.</p>
+      <p class="glance-stamp" data-glance="stamp">Level and temp last checked <time datetime="2026-12-14T08:00:00.000-05:00">Dec. 14, 8 AM ET</time>, USGS gauge.</p>
     </section>
     <div class="glance-actions" id="glance-actions">
       <button type="button" class="glance-btn" data-act="share" aria-haspopup="dialog" aria-controls="tt-share" aria-describedby="glance-share-note">Share tonight</button>
@@ -441,8 +441,12 @@
       <div class="bento-stack bento-stack-upper">
         <div class="bento-col bento-col-main">
 <section class="bento-card bento-pool" id="pool-snapshot" aria-labelledby="snapshot-title">
-        <h2 id="snapshot-title">Today’s pool &amp; temp</h2>
-        <p class="pool-lead" id="correction-line">891.34 ft · 50°F · ~2.7 ft below full pool</p>
+        <h2 id="snapshot-title">Pool &amp; temp</h2>
+        <p class="pool-lead" id="correction-line">894.07 ft · 47°F · ~0.1 ft above full pool</p>
+        <p class="meta" id="correction-checked">
+          Checked: <time datetime="2026-12-14T08:00:00.000-05:00">2026-12-14 08:00 ET</time>.
+          <a href="https://waterdata.usgs.gov/monitoring-location/USGS-03228400/" target="_blank" rel="noopener">Live USGS gauge</a>.
+        </p>
         <script src="js/pool-readout.js" defer></script>
         <figure class="pool-chart">
           <button type="button" class="pool-chart-open" id="map-open" aria-haspopup="dialog" aria-controls="hoover-map">
@@ -515,14 +519,10 @@
         <details class="how-to-read pool-more" id="pool-more" open>
           <summary>Pool details</summary>
           <div class="how-to-read-body">
-        <p class="meta" id="correction-checked">
-          Checked: <time datetime="2026-11-30T08:45:00.000-05:00">2026-11-30 08:45 ET</time>.
-          <a href="https://waterdata.usgs.gov/monitoring-location/USGS-03228400/" target="_blank" rel="noopener">Live USGS gauge</a>.
-        </p>
         <div class="water-stat" style="display:none">
           <span class="label" data-for="hoover buckeye oshaughnessy griggs indian delaware madison knox clearfork seneca dillon logan saltfork burroak dow mosquito berlin westbranch pymatuning milton leesville grandlakestmarys caesarcreek cjbrown rockyfork ladue portagelakes mogadore loramie nimisila cowan acton tappan piedmont clendening atwood charlesmill pleasanthill beachcity wingfoot eastbranch guilford highlandtown punderson wellington">Water temp</span>
           <span class="label" data-for="alum deercreek eastfork paintcreek">Outflow temp</span>
-          <span class="value" id="water-temp"><strong>49.8 °F</strong> (9.9 °C)</span>
+          <span class="value" id="water-temp"><strong>46.9 °F</strong> (8.3 °C)</span>
         </div>
         <p class="meta" id="usgs-live-status" style="margin-bottom:0.5rem;margin-top:0.5rem;">
           Provisional snapshot; your browser may refresh it from USGS. Never invented.
@@ -710,8 +710,8 @@
             <ul data-for="eastfork">
               <li><strong>Pool</strong> is lake surface elevation in feet as USGS posts it, not the depth of any hole or channel.</li>
               <li>The ODNR fishing map&rsquo;s depths are based on the <strong>733 ft</strong> summer pool (10 ft contours, surveyed 2003, revised 2018). Contours are off by about <strong>(733 − pool)</strong>. ODNR lists a 729 ft winter pool: the level is usually lowered around September and refilled from around March.</li>
-              <li><strong>Outflow temp is the Corps outflow reading</strong>, labelled outflow. USACE posts it every 15 minutes. It is not lake surface temperature, and the bite rating does not use it. <a href="https://cwms-data.usace.army.mil/cwms-data/timeseries?office=LRL&name=WHHarshaTW.Temp-Water.Inst.15Minutes.0.USGS-raw" target="_blank" rel="noopener">USACE William H. Harsha Lake tailwater temperature feed</a>.</li>
-              <li>The Corps also posts a temperature profile; the latest is dated <time datetime="2026-10-16">Oct. 16, 2026</time>. <a href="https://www.lrl-wc.usace.army.mil/reports/wq/EFR.html" target="_blank" rel="noopener">USACE East Fork Lake temperature profile</a>.</li>
+              <li><strong>Outflow temp is the Corps outflow reading</strong>, labelled outflow. USACE posts it every 15 minutes. It is not lake surface temperature, and the bite rating does not use it. <a href="https://www.lrl-wc.usace.army.mil/reports/wq/EFR.html" target="_blank" rel="noopener">USACE Harsha Lake temperature report</a>.</li>
+              <li>The Corps also posts a temperature profile; the latest is dated <time datetime="2026-11-20">Nov. 20, 2026</time>. <a href="https://www.lrl-wc.usace.army.mil/reports/wq/EFR.html" target="_blank" rel="noopener">USACE East Fork Lake temperature profile</a>.</li>
               <li>Lake level comes from USGS gauge 03247040 near Bantam. It is <strong>provisional</strong> and can be revised. <a href="https://waterdata.usgs.gov/monitoring-location/USGS-03247040/" target="_blank" rel="noopener">USGS-03247040</a>.</li>
               <li><strong>No horsepower limit</strong> (ODNR). No paddlefish may be taken in the lake or within 2,000 ft of it and the dam (2026–27 rules).</li>
             </ul>
@@ -766,7 +766,7 @@
               <li><strong>No public lake level gauge.</strong> No USGS or Corps gauge posts Nimisila Reservoir&rsquo;s level, so the pool line says so instead of a number.</li>
               <li>The <a href="https://dam.assets.ohio.gov/image/upload/ohiodnr.gov/documents/wildlife/maps/nimisilalake2.pdf" target="_blank" rel="noopener">ODNR fishing map</a> is drawn at <strong>871 ft</strong>. Without a gauge there is no live contour correction.</li>
               <li><strong>No public temperature gauge on this water</strong>, so the temp slot says n/a. Nothing is estimated.</li>
-              <li><strong>Being lowered.</strong> ODNR posted on Nov. 3, 2026 that Nimisila Reservoir is being temporarily lowered while engineers study the dams. No target level is given, so map depths read deeper than the water now.</li>
+              <li><strong>Drawdown.</strong> ODNR: Nimisila Reservoir is being temporarily drawn down from November 2026 through Spring 2027 to facilitate investigations and inspections of the earthen embankments. ODNR&rsquo;s dam study page lists a maximum drawdown of approximately 10 to 11 feet below normal pool in winter 2027, so map depths read deeper than the water now.</li>
               <li><strong>Electric motors only</strong> (ODNR).</li>
             </ul>
             <ul data-for="cowan">
@@ -1005,7 +1005,7 @@
         <p class="card-text" data-for="portagelakes">ODNR fishing map of the chain, four state ramps.</p>
         <p class="card-text" data-for="mogadore">ODNR fishing map @ 1090, the boat house and ramps.</p>
         <p class="card-text" data-for="loramie">ODNR fishing map @ 955, six ramps, USGS lake level, pool correction.</p>
-        <p class="card-text" data-for="nimisila">ODNR fishing map @ 871, four electric only ramps. Lake being lowered.</p>
+        <p class="card-text" data-for="nimisila">ODNR fishing map @ 871, four electric only ramps. Lake drawn down November 2026 through Spring 2027.</p>
         <p class="card-text" data-for="cowan">ODNR fishing map @ 960, ramps and the marina. 13.5 ft drawdown through 2028.</p>
         <p class="card-text" data-for="acton">ODNR fishing map @ 863, the five lane ramp and the marina.</p>
         <p class="card-text" data-for="tappan">ODNR fishing map @ 899.3, MWCD ramps, USGS lake level, pool correction.</p>
@@ -1347,7 +1347,7 @@
         <p data-for="portagelakes">Portage Lakes State Park hours are 6 a.m. to 11 p.m.; ODNR allows legitimate recreation, like fishing, outside those hours. 400 hp limit, no wake everywhere except parts of Turkeyfoot Lake and East Reservoir on the posted schedule. Four state ramps are pinned; the park lists eight. Shoreline traced from OpenStreetMap, not for navigation.</p>
         <p data-for="mogadore">City of Akron reservoir managed for fishing by ODNR Wildlife: electric motors only, no external fuel tanks. No bank fishing within 500 ft of the dam, on the bridges or in the Ranfield Rd, Congress Lake Rd and SR 43 rights of way. Shoreline traced from OpenStreetMap, not for navigation.</p>
         <p data-for="loramie">Lake Loramie State Park hours are 6 a.m. to 11 p.m.; ODNR allows legitimate recreation, like fishing, outside those hours. No horsepower limit, but no wake except the speed zone at the west end; no skiing or tubing. Ramps and access sites from ODNR&rsquo;s boating list are pinned. Shoreline traced from OpenStreetMap, not for navigation.</p>
-        <p data-for="nimisila">ODNR, Nov. 3, 2026: Nimisila Reservoir is being temporarily lowered while engineers study the dams, so depths on the map read deeper than the water now. Electric motors only. The four ramps in ODNR&rsquo;s boating list are pinned. Shoreline traced from OpenStreetMap, not for navigation.</p>
+        <p data-for="nimisila">ODNR: Nimisila Reservoir is being temporarily drawn down from November 2026 through Spring 2027 to facilitate investigations and inspections of the earthen embankments, so depths on the map read deeper than the water now. ODNR says boat ramps are being rendered unusable. Electric motors only. The four ramps in ODNR&rsquo;s boating list are pinned. Shoreline traced from OpenStreetMap, not for navigation.</p>
         <p data-for="cowan">DRAWDOWN: ODNR is lowering Cowan Lake 13.5 ft from Nov. 1, 2026 for dam work, through spring 2028; map depths read deeper than the water, and ramps close when the water is too low. Cowan Lake State Park hours are 6 a.m. to 11 p.m.; ODNR allows legitimate recreation, like fishing, outside those hours. 10 hp limit. Shoreline traced from OpenStreetMap, not for navigation.</p>
         <p data-for="acton">Any motor size, but boats over 10 hp must stay at no wake speed (ODNR). One five lane ramp; the marina is on the west side. ODNR&rsquo;s Hueston Woods page posts no park hours. Shoreline traced from OpenStreetMap, not for navigation.</p>
         <p data-for="tappan">Muskingum Watershed Conservancy District lake: MWCD areas close 11 p.m. to 6 a.m. except to people fishing, hunting or boating (rule 1.13). 399 hp limit. MWCD lists two public launch ramps, two kayak launches and two accessible fishing piers; the ramps in ODNR&rsquo;s boating list and the marina are pinned. Shoreline traced from OpenStreetMap, not for navigation.</p>

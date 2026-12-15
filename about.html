@@ -31,11 +31,11 @@
   <link rel="preload" href="assets/fonts/pixelify-sans-latin.woff2?v=9c367c6a9e26" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/night-bite-pixel-regular.woff2?v=1458fee0d42d" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/source-serif-4-latin.woff2?v=88c3215f1779" as="font" type="font/woff2" crossorigin>
-  <script src="js/clean-url.js?v=v55-2026-12-08"></script>
-  <script src="js/a11y-boot.js?v=v55-2026-12-08"></script>
-  <link rel="stylesheet" href="css/styles.css?v=v55-2026-12-08">
-  <script src="js/lakes-boot.js?v=v55-2026-12-08"></script>
-  <script src="js/lakes.js?v=v55-2026-12-08" defer></script>
+  <script src="js/clean-url.js?v=v56-2026-12-15"></script>
+  <script src="js/a11y-boot.js?v=v56-2026-12-15"></script>
+  <link rel="stylesheet" href="css/styles.css?v=v56-2026-12-15">
+  <script src="js/lakes-boot.js?v=v56-2026-12-15"></script>
+  <script src="js/lakes.js?v=v56-2026-12-15" defer></script>
 </head>
 <body>
   <a class="sr-only" href="#main">Skip to content</a>
@@ -56,14 +56,14 @@
           <li class="nav-extra nav-ww"><a href="whisperwood.html">Whisperwood Vale</a></li>
           <li class="nav-extra"><a href="log">Log</a></li>
           <li class="nav-extra"><a href="about" aria-current="page">About</a></li>
-          <li class="nav-extra"><a href="updates" data-updates="2026-12-08">What&rsquo;s new</a></li>
+          <li class="nav-extra"><a href="updates" data-updates="2026-12-15">What&rsquo;s new</a></li>
           <li class="nav-more-item nav-more-desk">
             <button type="button" class="nav-more-btn" aria-expanded="false" aria-controls="nav-more-panel">More</button>
             <div id="nav-more-panel" class="nav-more-panel" hidden>
               <a href="whisperwood.html">Whisperwood Vale</a>
               <a href="log">Log</a>
               <a href="about">About</a>
-              <a href="updates" data-updates="2026-12-08">What&rsquo;s new</a>
+              <a href="updates" data-updates="2026-12-15">What&rsquo;s new</a>
               <span class="nav-guides-label">Guides</span>
               <a class="nav-guide" href="drawdown">Winter drawdowns</a>
               <a class="nav-guide" href="night">Night access</a>
@@ -174,7 +174,7 @@
       <li><strong>C.J. Brown Reservoir:</strong> USGS lake gauge 03268090 for level. No live water temperature; the Corps posts a temperature profile, named with its date (latest <time datetime="2026-10-07">Oct. 7, 2026</time>) and never shown as live.</li>
       <li><strong>Paint Creek Lake:</strong> US Army Corps of Engineers lake level gauge, and the Corps&rsquo; hourly outflow water temperature, labelled outflow. No lake surface temperature is posted, and the outflow reading never counts toward the bite rating.</li>
       <li><strong>Lake Loramie:</strong> USGS lake gauge 03261800 for level only (NAVD88; the ODNR map names no datum, so the pool difference is approximate). No public temperature gauge on this water, so none is shown.</li>
-      <li><strong>Rocky Fork Lake, LaDue Reservoir, the Portage Lakes, Mogadore Reservoir, Nimisila Reservoir, Cowan Lake and Acton Lake:</strong> no public USGS or Corps lake level or water temperature gauge, so neither is shown. ODNR says Nimisila Reservoir is being lowered for a dam study (<time datetime="2026-11-03">Nov. 3, 2026</time>) and Cowan Lake is drawn down 13.5 ft for dam work from <time datetime="2026-11-01">Nov. 1, 2026</time>.</li>
+      <li><strong>Rocky Fork Lake, LaDue Reservoir, the Portage Lakes, Mogadore Reservoir, Nimisila Reservoir, Cowan Lake and Acton Lake:</strong> no public USGS or Corps lake level or water temperature gauge, so neither is shown. ODNR says Nimisila Reservoir is being temporarily drawn down from November 2026 through Spring 2027 and Cowan Lake is drawn down 13.5 ft for dam work from <time datetime="2026-11-01">Nov. 1, 2026</time>.</li>
       <li><strong>Tappan, Piedmont, Clendening and Atwood lakes:</strong> USGS lake gauges 03128000, 03125500, 03126500 and 03121000 for level only. No public temperature gauge on these waters, so none is shown.</li>
       <li><strong>Charles Mill, Pleasant Hill and Beach City lakes:</strong> US Army Corps of Engineers lake level gauges (the old USGS gauges post no data). No public temperature gauge on these waters, so none is shown. MWCD&rsquo;s winter drawdown dates and levels (schedule of <time datetime="2026-10-29">Oct. 29, 2026</time>) are on each page; Beach City is not on the schedule.</li>
       <li><strong>Wingfoot Lake, East Branch Reservoir, Guilford Lake, Highlandtown Lake, Punderson Lake and Wellington Upground Reservoir:</strong> no public USGS or Corps lake level or water temperature gauge, so neither is shown. East Branch is a City of Akron reservoir, not an Army Corps lake. ODNR has Guilford Lake about 20 ft below normal pool for dam work (update of <time datetime="2026-11-03">Nov. 3, 2026</time>).</li>
@@ -239,8 +239,14 @@
 
     <h2>Privacy on The Log</h2>
     <p>
-      Personal trip entries you add are stored in your browser’s <code>localStorage</code> only.
+      Personal trip entries you add are stored in your browser&rsquo;s <code>localStorage</code>, only on this device.
+      Removed trips wait in a trash on this device until you empty it. If saved text can&rsquo;t be read, the Log keeps a copy of it instead of writing over it.
+      The Log also notes when a backup file was made and when one was checked. Backups include the trash.
+      &ldquo;Ask the browser to keep my trips&rdquo; is a request to the browser, not a guarantee, so keep a backup file.
       Do not type secrets, card numbers, SSNs, or home addresses into notes.
+    </p>
+    <p>
+      Photos you add to a trip stay on this device too, in the browser&rsquo;s IndexedDB storage. They are made smaller and saved again without the camera&rsquo;s details, so the place a photo was taken is not kept, and they are never uploaded. Backups include the photos unless you leave them out. The Log also remembers how you last sorted and filtered your trips.
     </p>
 
     <h2>Whisperwood Vale</h2>
@@ -260,8 +266,8 @@
       <div class="how-to-read-body">
         <ul>
           <li>Community list reads <code>data/community-log.json</code>; submit by mailto or GitHub issue. No account needed to read.</li>
-          <li>Text trip notes only for now: no photos, likes, Instagram, or logins.</li>
-          <li>Private log key: <code>nightbite-log-v1</code> in this browser only.</li>
+          <li>Shared trips are text only: no photos, likes, Instagram, or logins. Photos on your own trips stay on your device.</li>
+          <li>Private log keys, all in this browser only: <code>nightbite-log-v1</code> (trips), <code>nightbite-log-trash-v1</code> (trash), <code>nightbite-log-unreadable-</code>, <code>nightbite-log-trash-unreadable-</code> (kept copies of unreadable text), <code>nightbite-log-backup-v1</code> (backup status), <code>nightbite-log-store-moved</code> (marker for a later storage move), <code>nightbite-log-view-v1</code> (how you sort and filter your trips). Trip photos: IndexedDB <code>nightbite-log-photos</code>, made only when the first photo is saved.</li>
         </ul>
       </div>
     </details>
@@ -277,7 +283,7 @@
         <a href="whisperwood.html">Whisperwood Vale</a>
         <a href="log">Log</a>
         <a href="about">About</a>
-        <a href="updates" data-updates="2026-12-08">What&rsquo;s new</a>
+        <a href="updates" data-updates="2026-12-15">What&rsquo;s new</a>
         <a href="privacy">Privacy</a>
         <a href="mailto:contact@nightbiteoh.com?subject=Correction">Contact / send a correction</a>
         <button type="button" class="a11y-open" data-a11y-open hidden>Display</button>
@@ -299,14 +305,14 @@
       <p class="disclaimer-short">The Night Bite is unofficial and personal. Not affiliated with ODNR, the City of Columbus, USGS, or the US&nbsp;Army Corps of Engineers.</p>
     </div>
   </footer>
-  <script src="js/refresh.js?v=v55-2026-12-08" defer></script>
-  <script src="js/sw-update.js?v=v55-2026-12-08" defer></script>
-  <script src="js/alerts.js?v=v55-2026-12-08" defer></script>
-  <script src="js/nav.js?v=v55-2026-12-08" defer></script>
-  <script src="js/visits.js?v=v55-2026-12-08" defer></script>
-  <script src="js/lake-picker.js?v=v55-2026-12-08" defer></script>
+  <script src="js/refresh.js?v=v56-2026-12-15" defer></script>
+  <script src="js/sw-update.js?v=v56-2026-12-15" defer></script>
+  <script src="js/alerts.js?v=v56-2026-12-15" defer></script>
+  <script src="js/nav.js?v=v56-2026-12-15" defer></script>
+  <script src="js/visits.js?v=v56-2026-12-15" defer></script>
+  <script src="js/lake-picker.js?v=v56-2026-12-15" defer></script>
 
-  <script src="js/a11y.js?v=v55-2026-12-08" defer></script>
+  <script src="js/a11y.js?v=v56-2026-12-15" defer></script>
 <!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "145e7409a0914c4cb3ccff3fffe4f1f4"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>

@@ -556,7 +556,7 @@
       push: null,
       map: { data: "NightBiteMapDataMosquito", chart: "assets/mosquito-chart.png?v=fbcd2e567bbb" },
       spots: ["SR 305 main ramp", "Causeway ramp (SR 88)", "Marina ramp", "Bank (other)", "Kayak launch"],
-      species: ["walleye", "black-crappie", "white-crappie", "yellow-perch", "largemouth-bass", "channel-catfish", "bluegill"]
+      species: ["walleye", "black-crappie", "white-crappie", "yellow-perch", "largemouth-bass", "channel-catfish", "bluegill", "northern-pike"]
     },
     berlin: {
       id: "berlin",
@@ -614,7 +614,7 @@
       push: null,
       map: { data: "NightBiteMapDataWestbranch", chart: "assets/westbranch-chart.png?v=882121f583eb" },
       spots: ["East ramp", "West ramp", "Knapp Road ramp", "Marina fishing pier", "Bank (other)", "Kayak launch"],
-      species: ["muskellunge", "walleye", "blue-catfish", "channel-catfish", "largemouth-bass", "smallmouth-bass", "white-bass", "black-crappie", "white-crappie", "yellow-perch", "bluegill", "bullhead"]
+      species: ["muskellunge", "walleye", "blue-catfish", "channel-catfish", "largemouth-bass", "smallmouth-bass", "white-bass", "black-crappie", "white-crappie", "yellow-perch", "bluegill", "bullhead", "northern-pike"]
     },
     pymatuning: {
       id: "pymatuning",
@@ -634,8 +634,8 @@
         hourly: "https://api.weather.gov/gridpoints/CLE/123,73/forecast/hourly",
         point: "https://api.weather.gov/points/41.58,-80.525",
         grid: "https://api.weather.gov/gridpoints/CLE/123,73",
-        station: "KGKJ",
-        stationName: "Port Meadville Airport (KGKJ)",
+        station: "KHZY",
+        stationName: "Ashtabula airport (KHZY)",
         page: "https://forecast.weather.gov/MapClick.php?lat=41.58&lon=-80.525"
       },
       alerts: { zones: "OHC007,OHZ014", counties: "the Pymatuning area" },
@@ -777,8 +777,8 @@
         site: "03247040", param: "62614", temp: null,   // USGS 03247040 East Fork Lake near Bantam: lake elevation (62614), no water temp
         // USACE outflow water temperature: the William H. Harsha Lake tailwater series, every 15 minutes (CWMS LRL, checked Nov. 9, 2026).
         // Labelled "outflow" everywhere, never lake surface temperature, never fed to the bite rating. The Corps also posts a dated
-        // temperature profile (latest Oct. 16, 2026, https://www.lrl-wc.usace.army.mil/reports/wq/EFR.html), named on the pool card.
-        outflow: { office: "LRL", ts: "WHHarshaTW.Temp-Water.Inst.15Minutes.0.USGS-raw", url: "https://cwms-data.usace.army.mil/cwms-data/timeseries?office=LRL&name=WHHarshaTW.Temp-Water.Inst.15Minutes.0.USGS-raw" },
+        // temperature profile (latest Nov. 20, 2026, https://www.lrl-wc.usace.army.mil/reports/wq/EFR.html), named on the pool card.
+        outflow: { office: "LRL", ts: "WHHarshaTW.Temp-Water.Inst.15Minutes.0.USGS-raw", url: "https://www.lrl-wc.usace.army.mil/reports/wq/EFR.html" },
         fullPool: 733,     // ODNR fishing map summer pool; ODNR winter pool 729 ft
         gaugeUrl: "https://waterdata.usgs.gov/monitoring-location/USGS-03247040/",
         snapshot: { line: "730.31 ft · 66°F outflow · ~2.7 ft below full pool", at: "2026-11-09T15:30:00-05:00", when: "2026-11-09 15:30 ET" }
@@ -1017,10 +1017,10 @@
       region: "northeast", owner: "ODNR Division of Wildlife (fishery); Summit Metro Parks manages the park land",
       aliases: ["Nimisila", "Nimisila Lake", "Lake Nimisila", "Nimisila Reservoir Fishing Area", "New Franklin"],
       pool: {
-        // no public lake level or temperature gauge (USGS 03116400 Nimisila Reservoir near Barberton posts no data); ODNR says the lake is being lowered for a dam study (Nov. 3, 2026)
+        // no public lake level or temperature gauge (USGS 03116400 Nimisila Reservoir near Barberton posts no data); ODNR says the lake is being temporarily drawn down from November 2026 through Spring 2027
         src: null, srcName: null,
         temp: null,
-        fullPool: 871,    // ODNR fishing map summer pool (5 ft contours); the lake is being lowered (ODNR, Nov. 3, 2026)
+        fullPool: 871,    // ODNR fishing map summer pool (5 ft contours); the lake is drawn down November 2026 through Spring 2027 (ODNR)
         gaugeUrl: null
       },
       nws: {
@@ -1271,7 +1271,7 @@
       push: null,
       map: { data: "NightBiteMapDataPleasanthill", chart: "assets/pleasanthill-chart.png?v=28092b8e4ce5" },
       spots: ["Pleasant Hill Marina ramp", "Beach area", "Fishing piers", "Bank (other)", "Kayak launch"],
-      species: ["saugeye", "largemouth-bass", "smallmouth-bass", "white-bass", "white-crappie", "black-crappie", "bluegill", "channel-catfish", "bullhead", "yellow-perch"]
+      species: ["saugeye", "largemouth-bass", "smallmouth-bass", "white-bass", "white-crappie", "black-crappie", "bluegill", "channel-catfish", "bullhead", "yellow-perch", "northern-pike", "rock-bass"]
     },
     beachcity: {
       id: "beachcity",
@@ -1302,7 +1302,7 @@
       push: null,
       map: { data: "NightBiteMapDataBeachcity", chart: "assets/beachcity-chart.png?v=7116c969b477" },
       spots: ["Dam day use area", "Below the dam", "Bank (other)"],
-      species: ["saugeye", "largemouth-bass", "white-crappie", "black-crappie", "bluegill", "bullhead", "common-carp"]
+      species: ["saugeye", "largemouth-bass", "white-crappie", "black-crappie", "bluegill", "bullhead", "common-carp", "northern-pike"]
     },
     wingfoot: {
       id: "wingfoot",
@@ -1873,7 +1873,7 @@
     "largemouth-bass": "Largemouth bass", "smallmouth-bass": "Smallmouth bass", "black-crappie": "Black crappie",
     "white-crappie": "White crappie", "bluegill": "Bluegill / sunfish", "white-bass": "White bass",
     "hybrid-striped-bass": "Hybrid striped bass", "saugeye": "Saugeye", "walleye": "Walleye", "common-carp": "Common carp",
-    "longnose-gar": "Longnose gar", "muskellunge": "Muskellunge", "yellow-perch": "Yellow perch", "bullhead": "Bullhead"
+    "longnose-gar": "Longnose gar", "muskellunge": "Muskellunge", "yellow-perch": "Yellow perch", "bullhead": "Bullhead", "northern-pike": "Northern pike", "rock-bass": "Rock bass"
   };
   var KEY = "nb-lake";
 
