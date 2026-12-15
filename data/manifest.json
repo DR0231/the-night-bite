@@ -1,10 +1,10 @@
 {
   "count": 92,
   "format": 1,
-  "generated": "2026-12-15T14:16:39Z",
+  "generated": "2026-12-15T14:51:03Z",
   "sw_version": "v56-2026-12-15",
   "total_bytes": 2237103,
-  "version": 2026121505,
+  "version": 2026121506,
   "files": {
     "data/advisor-rules.json": {"bytes": 17903, "sha256": "ce7e0e2fc4afbc2ff41ed77e24344daac3bf7ba3421773feb54208ff45a4f9ac"},
     "data/bait-shops.json": {"bytes": 22780, "sha256": "2a13412f388323ba46481f6810c7fa4f2547d047c0b1463114ed39b1fd92111e"},
@@ -29,7 +29,7 @@
     "data/i18n/ur.json": {"bytes": 76032, "sha256": "46bfdd2f3340fd7e6431a25ef30d8809c17ac1d855fd799f9e857c400eee126f"},
     "data/i18n/vi.json": {"bytes": 65870, "sha256": "2849cd6848ff928322f698caa0024b5c281106b6e099cf3b65be83ebbbcc0043"},
     "data/i18n/zh.json": {"bytes": 54652, "sha256": "26a4c5f281e2c328e539bc376c54da1d8120d205504207275da0bb808fc8cfa3"},
-    "data/manifest-pages.json": {"bytes": 248831, "sha256": "2a92233501fb8e829b314d27c7da882c3c19c02fe2636907fb0eab8476805638"},
+    "data/manifest-pages.json": {"bytes": 248831, "sha256": "7c17dd4577396f903358557a051ecb08413119c454a2966aa2ab4da054c77fce"},
     "data/quick-facts.json": {"bytes": 116636, "sha256": "e5e35a817e38f3e6b828de8a2d347351a718aba40bf43ebb048768a05755e984"},
     "data/tournaments.json": {"bytes": 328, "sha256": "d843f370ad4668a9a1b1f28b3b0fa3bf8787376f01a46dadf9f9a338717f2f72"},
     "data/updates.json": {"bytes": 40826, "sha256": "84ab1d48153e0e8da570cd34cc1bfd482d8ec6812185e6b242a734269627da4b"},
