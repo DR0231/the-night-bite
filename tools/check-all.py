@@ -53,6 +53,12 @@ checkout (--live-dir, default /workspace/the-night-bite) through NB_ROOT, and no
 
 Known failures live in tools/known-failures.json. A FAIL or ERROR line that matches one is listed as known; anything
 else is NEW. Exit code 1 only when there is a new failure (or a check crashed), 0 otherwise.
+
+Stop early: the static checks run first. check-night-rules drives a browser, so it runs with the browser suite.
+If any static check has a NEW failure (not one matched by
+known-failures.json, or a crash), the browser suite is not started: the log says which checks were skipped, the last line
+starts with FAILED and the exit code is 1. A KNOWN static failure never stops the browser suite. A stopped run is a failed
+run, not a pass: the full suite (static and browser, no skips) must still pass before any preview push or push request.
 Log: one file at --log (default /workspace/nb-checks/<target>-<time>/check-all.log) with every check's full output;
 each check's own files (glance shots, sweep.log, ...) sit next to it.
 """
@@ -65,7 +71,7 @@ ROOT = TOOLS.parent
 BASES = {"preview": "https://dr0231.github.io/night-bite-preview/", "live": "https://nightbiteoh.com/"}
 BUILDS = ["build-lakes-boot.py", "build-lake-pages.py", "build-docks.py", "build-summaries.py", "build-meta.py", "clean-url-script.py", "stamp-version.py", "build-updates.py", "footer-social.py", "footer-contact.py", "wrap-dates.py", "stamp-water-count.py", "stamp-assets.py", "i18n-extract.py", "sw-precache.py"]
 CHECKS = ["check-meta", "check-clean-urls", "check-radius", "check-hours", "check-ramp-names", "check-copy", "check-docks", "check-lake-isolation", "check-glance-bake", "check-glance-bake-args", "check-build-idempotent", "check-precache-refs", "check-glance", "check-glance-fallback", "check-live-readings", "check-corps-live", "check-lakes-js-fallback", "check-sw-deploys", "check-bait", "check-waters", "check-picker-flow", "check-a11y-settings", "check-tap-targets", "check-min-font", "check-log-io", "check-log-store", "check-log-import", "check-log-trash", "check-log-tabs", "check-log-backup", "check-log-oldformats", "check-log-photos", "check-log-find", "check-trip-queue", "check-night-rules", "check-i18n", "check-manifest", "check-biting-split", "check-sw-precache", "check-promote", "check-asset-revs", "check-i18n-browser", "sweep"]
-BROWSER = {"check-glance", "check-glance-fallback", "check-live-readings", "check-corps-live", "check-lakes-js-fallback", "check-sw-deploys", "check-bait", "check-waters", "check-picker-flow", "check-a11y-settings", "check-tap-targets", "check-min-font", "check-log-io", "check-log-store", "check-log-import", "check-log-trash", "check-log-tabs", "check-log-backup", "check-log-oldformats", "check-log-photos", "check-log-find", "check-trip-queue", "check-i18n-browser", "sweep"}
+BROWSER = {"check-night-rules", "check-glance", "check-glance-fallback", "check-live-readings", "check-corps-live", "check-lakes-js-fallback", "check-sw-deploys", "check-bait", "check-waters", "check-picker-flow", "check-a11y-settings", "check-tap-targets", "check-min-font", "check-log-io", "check-log-store", "check-log-import", "check-log-trash", "check-log-tabs", "check-log-backup", "check-log-oldformats", "check-log-photos", "check-log-find", "check-trip-queue", "check-i18n-browser", "sweep"}
 
 ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
 ap.add_argument("--target", choices=["preview", "live", "local"], default="preview")
@@ -317,15 +323,39 @@ def one(name):
     return name, code, out, secs
 
 
-results = {}
+def classify(name, code, out):
+    """-> (summary line, new failure lines, known failure lines) for one finished check."""
+    fl = fail_lines(name, out)
+    kn = [l for l in fl if is_known(name, l)]
+    nw = [l for l in fl if not is_known(name, l)]
+    if name == "check-docks":
+        res = next((l for l in out.splitlines() if l.startswith("RESULT:")), "no RESULT line")
+        line = f"{name:13} {res[len('RESULT: '):] if res.startswith('RESULT:') else res} (report only)"
+        if not res.startswith("RESULT:"):
+            nw.append(f"check-docks crashed (exit {code})")
+    else:
+        if code and not fl:
+            nw.append(f"{name} exited {code} with no FAIL lines (crashed?): {out.strip().splitlines()[-1] if out.strip() else ''}")
+        last = [l for l in out.strip().splitlines() if l.strip()][-1:] or [""]
+        line = f"{name:13} {len(nw)} new, {len(kn)} known   [{last[0][:110]}]"
+    return line, nw, kn
+
+
+results, skipped = {}, []
 try:
     order = [c for c in CHECKS if c in only]
     with ThreadPoolExecutor(max_workers=max(1, a.jobs)) as ex:
         quick = [ex.submit(one, c) for c in order if c not in BROWSER]
         for f in quick:
             n, code, out, secs = f.result(); results[n] = (code, out, secs)
-        for f in [ex.submit(one, c) for c in order if c in BROWSER]:
-            n, code, out, secs = f.result(); results[n] = (code, out, secs)
+        # a NEW static failure (not a known one) ends the run before the browser suite starts
+        static_new = [f"{n}: {l}" for n in order if n in results and n not in BROWSER for l in classify(n, results[n][0], results[n][1])[1]]
+        if static_new:
+            skipped = [c for c in order if c in BROWSER]
+            print(f"new static failure, browser suite not started ({len(skipped)} checks skipped): {static_new[0][:200]}")
+        else:
+            for f in [ex.submit(one, c) for c in order if c in BROWSER]:
+                n, code, out, secs = f.result(); results[n] = (code, out, secs)
 finally:
     if server:
         server.terminate()
@@ -335,22 +365,14 @@ new, old, summary = [], [], []
 for name in [c for c in CHECKS if c in results]:
     code, out, secs = results[name]
     log(f"## {name} (exit {code}, {secs:.0f}s)\n$ {' '.join(cmd_for(name)[0])}\n{out.strip()}\n")
-    fl = fail_lines(name, out)
-    kn = [l for l in fl if is_known(name, l)]
-    nw = [l for l in fl if not is_known(name, l)]
-    if name == "check-docks":
-        res = next((l for l in out.splitlines() if l.startswith("RESULT:")), "no RESULT line")
-        summary.append(f"{name:13} {res[len('RESULT: '):] if res.startswith('RESULT:') else res} (report only)")
-        if not res.startswith("RESULT:"):
-            nw.append(f"check-docks crashed (exit {code})")
-    else:
-        if code and not fl:
-            nw.append(f"{name} exited {code} with no FAIL lines (crashed?): {out.strip().splitlines()[-1] if out.strip() else ''}")
-        last = [l for l in out.strip().splitlines() if l.strip()][-1:] or [""]
-        summary.append(f"{name:13} {len(nw)} new, {len(kn)} known   [{last[0][:110]}]")
+    line, nw, kn = classify(name, code, out)
+    summary.append(line)
     new += [f"{name}: {l}" for l in nw]
     old += [f"{name}: {l}" for l in kn]
 
+if skipped:
+    summary += [f"{c:13} SKIPPED (new static failure; browser suite not started)" for c in skipped]
+    notes.append(f"stopped before the browser suite: a new static failure. {len(skipped)} browser checks did not run, so this run is not a pass: " + ", ".join(skipped))
 log("## summary\n" + "\n".join(summary))
 log("## new failures\n" + ("\n".join(new) or "none"))
 log("## known failures (tools/known-failures.json)\n" + ("\n".join(old) or "none"))
@@ -371,5 +393,6 @@ if new:
         print("  " + l[:300])
     if len(new) > 40:
         print(f"  ... {len(new) - 40} more in the log")
-print(f"{'FAILED' if new else 'OK'}: {len(new)} new, {len(old)} known. Log: {log_path}")
+stopped = f" Browser suite not started ({len(skipped)} checks skipped) after a new static failure." if skipped else ""
+print(f"{'FAILED' if new else 'OK'}: {len(new)} new, {len(old)} known.{stopped} Log: {log_path}")
 sys.exit(1 if new else 0)
