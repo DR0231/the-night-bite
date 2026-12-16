@@ -2,6 +2,22 @@
   "about": "What's new on The Night Bite, newest first. Edit this file, then run: python3 tools/build-updates.py (see README, 'What's new'). Entries come from what actually shipped to nightbiteoh.com. An entry with \"draft\": true and \"date\": null is on the preview only: it shows on the preview, and is hidden on nightbiteoh.com until you set the date and remove the draft flag at promotion.",
   "entries": [
     {
+      "id": "2026-12-16-drawdown-typo-notes",
+      "date": "2026-12-16",
+      "tag": "Improved",
+      "title": "Typo notes on three ODNR drawdown lines",
+      "bullets": [
+        "The winter drawdown notes for Pymatuning, Lake Loramie and Mosquito Creek Lake on the Dock season list now say that ODNR's list shows it this way, and it looks like a typo.",
+        "ODNR's wording stays exactly as printed. Pymatuning's end date still reads 01/01/26, Lake Loramie's drawdown dates still read Mar. 1 to Apr. 15, 2026, and Mosquito still says 1.5 ft where its pool numbers differ by 1.7."
+      ],
+      "links": [
+        {
+          "label": "Dock season",
+          "href": "water#docks"
+        }
+      ]
+    },
+    {
       "id": "2026-12-15-log-overhaul-pike-rock-bass-night-speed",
       "date": "2026-12-15",
       "tag": "Improved",
