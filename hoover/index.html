@@ -34,12 +34,12 @@
   <link rel="preload" href="assets/fonts/pixelify-sans-latin.woff2?v=9c367c6a9e26" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/night-bite-pixel-regular.woff2?v=1458fee0d42d" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/source-serif-4-latin.woff2?v=88c3215f1779" as="font" type="font/woff2" crossorigin>
-  <script src="js/clean-url.js?v=v58-2026-12-16"></script>
-  <script src="js/a11y-boot.js?v=v58-2026-12-16"></script>
-  <link rel="stylesheet" href="css/styles.css?v=v58-2026-12-16">
+  <script src="js/clean-url.js?v=v59-2026-12-22"></script>
+  <script src="js/a11y-boot.js?v=v59-2026-12-22"></script>
+  <link rel="stylesheet" href="css/styles.css?v=v59-2026-12-22">
   <noscript><style>.glance-actions{display:none}.pool-trend[data-pending]{display:none!important}</style></noscript>
-  <script src="js/lakes-boot.js?v=v58-2026-12-16"></script>
-  <script src="js/lakes.js?v=v58-2026-12-16" defer></script>
+  <script src="js/lakes-boot.js?v=v59-2026-12-22"></script>
+  <script src="js/lakes.js?v=v59-2026-12-22" defer></script>
   <!-- nb:jsonld (tools/build-lake-pages.py) -->
   <script type="application/ld+json">
   [{"@context": "https://schema.org", "@type": "WebPage", "@id": "https://nightbiteoh.com/hoover/#webpage", "url": "https://nightbiteoh.com/hoover/", "name": "Hoover Reservoir Fishing: Level, Rules | The Night Bite", "isPartOf": {"@id": "https://nightbiteoh.com/#website"}, "about": {"@type": "Reservoir", "name": "Hoover Reservoir"}, "dateModified": "2026-10-31", "inLanguage": "en-US", "breadcrumb": {"@id": "https://nightbiteoh.com/hoover/#breadcrumb"}}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "@id": "https://nightbiteoh.com/hoover/#breadcrumb", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://nightbiteoh.com/"}, {"@type": "ListItem", "position": 2, "name": "Hoover Reservoir", "item": "https://nightbiteoh.com/hoover/"}]}]
@@ -65,14 +65,14 @@
           <li class="nav-extra nav-ww"><a href="whisperwood.html">Whisperwood Vale</a></li>
           <li class="nav-extra"><a href="log">Log</a></li>
           <li class="nav-extra"><a href="about">About</a></li>
-          <li class="nav-extra"><a href="updates" data-updates="2026-12-16">What&rsquo;s new</a></li>
+          <li class="nav-extra"><a href="updates" data-updates="2026-12-22">What&rsquo;s new</a></li>
           <li class="nav-more-item nav-more-desk">
             <button type="button" class="nav-more-btn" aria-expanded="false" aria-controls="nav-more-panel">More</button>
             <div id="nav-more-panel" class="nav-more-panel" hidden>
               <a href="whisperwood.html">Whisperwood Vale</a>
               <a href="log">Log</a>
               <a href="about">About</a>
-              <a href="updates" data-updates="2026-12-16">What&rsquo;s new</a>
+              <a href="updates" data-updates="2026-12-22">What&rsquo;s new</a>
               <span class="nav-guides-label">Guides</span>
               <a class="nav-guide" href="drawdown">Winter drawdowns</a>
               <a class="nav-guide" href="night">Night access</a>
@@ -203,13 +203,13 @@
           Checked: <time datetime="2026-12-14T08:00:00.000-05:00">2026-12-14 08:00 ET</time>.
           <a href="https://waterdata.usgs.gov/monitoring-location/USGS-03228400/" target="_blank" rel="noopener">Live USGS gauge</a>.
         </p>
-        <script src="js/pool-readout.js?v=v58-2026-12-16" defer></script>
+        <script src="js/pool-readout.js?v=v59-2026-12-22" defer></script>
         <figure class="pool-chart">
           <button type="button" class="pool-chart-open" id="map-open" aria-haspopup="dialog" aria-controls="hoover-map">
-            <img src="assets/hoover-chart.png?v=fe743cba0221" alt="" width="143" height="48" data-for="hoover" loading="lazy" decoding="async">
+            <img src="assets/hoover-pool-chart.png?v=3114af2d29e6" alt="" width="44" height="96" data-for="hoover" loading="lazy" decoding="async">
             <span class="sr-only">Open the <span data-lk="short">Hoover</span> map with boat ramps<span data-for="hoover"> and bait shops</span></span>
           </button>
-          <figcaption><span class="pool-chart-name" data-lk="name">Hoover Reservoir</span><span class="pool-chart-key"><span data-for="hoover">&larr; North</span><span class="pool-chart-legend"><span class="pool-chart-dot" aria-hidden="true"></span><span data-for="hoover">Dam park &amp; dock</span></span></span><span class="pool-chart-cue" aria-hidden="true">Tap the map for ramps &amp; <span data-for="hoover">bait</span></span></figcaption>
+          <figcaption><span class="pool-chart-name" data-lk="name">Hoover Reservoir</span><span class="pool-chart-key"><span data-for="hoover">&uarr; North</span><span class="pool-chart-legend"><span class="pool-chart-dot" aria-hidden="true"></span><span data-for="hoover">Dam park &amp; dock</span></span></span><span class="pool-chart-cue" aria-hidden="true">Tap the map for ramps &amp; <span data-for="hoover">bait</span></span></figcaption>
         </figure>
         <details class="how-to-read pool-more" id="pool-more" open>
           <summary>Pool details</summary>
@@ -221,7 +221,7 @@
         <p class="meta" id="usgs-live-status" style="margin-bottom:0.5rem;margin-top:0.5rem;">
           Provisional snapshot; your browser may refresh it from USGS. Never invented.
         </p>
-        <script src="js/lake-snapshot.js?v=v58-2026-12-16" defer></script>
+        <script src="js/lake-snapshot.js?v=v59-2026-12-22" defer></script>
         <div class="pool-trend" id="pool-trend" hidden data-pending>
           <div class="pool-trend-head">
             <span class="pool-trend-label">Pool, last 7 days</span>
@@ -342,10 +342,10 @@
       </section>
         </div>
       </div>
-      <script src="js/bait-nearby.js?v=v58-2026-12-16" defer></script>
+      <script src="js/bait-nearby.js?v=v59-2026-12-22" defer></script>
 
     </div>
-    <script src="js/glance.js?v=v58-2026-12-16" defer></script>
+    <script src="js/glance.js?v=v59-2026-12-22" defer></script>
 
 
     <details class="how-to-read contour-map" id="depth-contours" data-for="hoover">
@@ -376,6 +376,7 @@
       <h2 id="more-waters-title">Species and more waters</h2>
       <h3 class="lake-links-label">Species pages for this water</h3>
       <ul class="lake-chips"><li><a class="lake-chip" href="species/channel-catfish">Channel catfish</a></li><li><a class="lake-chip" href="species/blue-catfish">Blue catfish</a></li><li><a class="lake-chip" href="species/flathead-catfish">Flathead catfish</a></li><li><a class="lake-chip" href="species/largemouth-bass">Largemouth bass</a></li><li><a class="lake-chip" href="species/smallmouth-bass">Smallmouth bass</a></li><li><a class="lake-chip" href="species/black-crappie">Black crappie</a></li><li><a class="lake-chip" href="species/white-crappie">White crappie</a></li><li><a class="lake-chip" href="species/bluegill">Bluegill / sunfish</a></li><li><a class="lake-chip" href="species/white-bass">White bass</a></li><li><a class="lake-chip" href="species/hybrid-striped-bass">Hybrid striped bass</a></li><li><a class="lake-chip" href="species/saugeye">Saugeye</a></li><li><a class="lake-chip" href="species/walleye">Walleye</a></li><li><a class="lake-chip" href="species/common-carp">Common carp</a></li><li><a class="lake-chip" href="species/longnose-gar">Longnose gar</a></li><li><a class="lake-chip" href="species/yellow-perch">Yellow perch</a></li></ul>
+      <p class="meta lake-links-note">Bowfin aren&rsquo;t listed on ODNR&rsquo;s Hoover page, but a 2005 museum specimen from Hoover Reservoir&rsquo;s Galena backwaters is in the USGS Nonindigenous Aquatic Species database (Ohio State University Museum OSUM 103663). <a href="https://nas.er.usgs.gov/Queries/SpecimenViewer.aspx?SpecimenID=1340417" target="_blank" rel="noopener">USGS bowfin record</a></p>
       <details class="how-to-read lake-links-more">
         <summary>More waters in Central Ohio</summary>
         <div class="how-to-read-body"><ul class="lake-chips"><li><a class="lake-chip" href="alum/">Alum Creek Lake</a></li><li><a class="lake-chip" href="buckeye/">Buckeye Lake</a></li><li><a class="lake-chip" href="oshaughnessy/">O'Shaughnessy Reservoir</a></li><li><a class="lake-chip" href="griggs/">Griggs Reservoir</a></li><li><a class="lake-chip" href="indian/">Indian Lake</a></li><li><a class="lake-chip" href="delaware/">Delaware Lake</a></li><li><a class="lake-chip" href="deercreek/">Deer Creek Lake</a></li><li><a class="lake-chip" href="madison/">Madison Lake</a></li><li><a class="lake-chip" href="knox/">Knox Lake</a></li><li><a class="lake-chip" href="clearfork/">Clear Fork Reservoir</a></li><li><a class="lake-chip" href="charlesmill/">Charles Mill Lake</a></li><li><a class="lake-chip" href="pleasanthill/">Pleasant Hill Lake</a></li><li><a class="lake-chip" href="kiser/">Kiser Lake</a></li><li><a class="lake-chip" href="hargus/">Hargus Creek Lake</a></li></ul></div>
@@ -418,7 +419,7 @@
         </details>
       </div>
     </section>
-    <script src="js/get-app.js?v=v58-2026-12-16" defer></script>
+    <script src="js/get-app.js?v=v59-2026-12-22" defer></script>
 
     <hr class="divider">
 
@@ -472,7 +473,7 @@
         <a href="whisperwood.html">Whisperwood Vale</a>
         <a href="log">Log</a>
         <a href="about">About</a>
-        <a href="updates" data-updates="2026-12-16">What&rsquo;s new</a>
+        <a href="updates" data-updates="2026-12-22">What&rsquo;s new</a>
         <a href="privacy">Privacy</a>
         <a href="mailto:contact@nightbiteoh.com?subject=Correction">Contact / send a correction</a>
         <button type="button" class="a11y-open" data-a11y-open hidden>Display</button>
@@ -494,24 +495,24 @@
       <p class="disclaimer-short">The Night Bite is unofficial and personal. Not affiliated with ODNR, the City of Columbus, USGS, or the US&nbsp;Army Corps of Engineers.</p>
     </div>
   </footer>
-  <script src="js/refresh.js?v=v58-2026-12-16" defer></script>
-  <script src="js/sw-update.js?v=v58-2026-12-16" defer></script>
-  <script src="js/alerts.js?v=v58-2026-12-16" defer></script>
-  <script src="js/nav.js?v=v58-2026-12-16" defer></script>
-  <script src="js/visits.js?v=v58-2026-12-16" defer></script>
-  <script src="js/lake-picker.js?v=v58-2026-12-16" defer></script>
-  <script src="js/usgs.js?v=v58-2026-12-16" defer></script>
-  <script src="js/home-log.js?v=v58-2026-12-16" defer></script>
-  <script src="js/astro.js?v=v58-2026-12-16" defer></script>
-  <script src="js/night-rules.js?v=v58-2026-12-16" defer></script>
-  <script src="js/conditions.js?v=v58-2026-12-16" defer></script>
-  <script src="js/fold-anchors.js?v=v58-2026-12-16" defer></script>
-  <script src="js/pool-trend.js?v=v58-2026-12-16" defer></script>
-  <script src="js/hoover-map-data.js?v=v58-2026-12-16" defer></script>
-  <script src="js/hoover-map.js?v=v58-2026-12-16" defer></script>
-  <script src="js/install-tip.js?v=v58-2026-12-16" defer></script>
-  <script src="js/tonight-tools.js?v=v58-2026-12-16" defer></script>
-  <script src="js/a11y.js?v=v58-2026-12-16" defer></script>
+  <script src="js/refresh.js?v=v59-2026-12-22" defer></script>
+  <script src="js/sw-update.js?v=v59-2026-12-22" defer></script>
+  <script src="js/alerts.js?v=v59-2026-12-22" defer></script>
+  <script src="js/nav.js?v=v59-2026-12-22" defer></script>
+  <script src="js/visits.js?v=v59-2026-12-22" defer></script>
+  <script src="js/lake-picker.js?v=v59-2026-12-22" defer></script>
+  <script src="js/usgs.js?v=v59-2026-12-22" defer></script>
+  <script src="js/home-log.js?v=v59-2026-12-22" defer></script>
+  <script src="js/astro.js?v=v59-2026-12-22" defer></script>
+  <script src="js/night-rules.js?v=v59-2026-12-22" defer></script>
+  <script src="js/conditions.js?v=v59-2026-12-22" defer></script>
+  <script src="js/fold-anchors.js?v=v59-2026-12-22" defer></script>
+  <script src="js/pool-trend.js?v=v59-2026-12-22" defer></script>
+  <script src="js/hoover-map-data.js?v=v59-2026-12-22" defer></script>
+  <script src="js/hoover-map.js?v=v59-2026-12-22" defer></script>
+  <script src="js/install-tip.js?v=v59-2026-12-22" defer></script>
+  <script src="js/tonight-tools.js?v=v59-2026-12-22" defer></script>
+  <script src="js/a11y.js?v=v59-2026-12-22" defer></script>
 <!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "145e7409a0914c4cb3ccff3fffe4f1f4"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>

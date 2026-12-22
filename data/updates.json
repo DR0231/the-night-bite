@@ -2,6 +2,36 @@
   "about": "What's new on The Night Bite, newest first. Edit this file, then run: python3 tools/build-updates.py (see README, 'What's new'). Entries come from what actually shipped to nightbiteoh.com. An entry with \"draft\": true and \"date\": null is on the preview only: it shows on the preview, and is hidden on nightbiteoh.com until you set the date and remove the draft flag at promotion.",
   "entries": [
     {
+      "id": "2026-12-22-pool-card-maps",
+      "date": "2026-12-22",
+      "tag": "Improved",
+      "title": "Clearer pool card maps on every water, and a cleaner card on three",
+      "bullets": [
+        "The small map on each water's Pool and Temp card is redrawn on all 62 waters, and the north mark now sits clear of the shoreline. Returning phones pick up the new map sizes on the first load.",
+        "East Branch, Salt Fork and Mogadore are trying a cleaner card. The dotted chart panel runs edge to edge with no box around the map, on a wide screen the name and key sit beside the map, and Pool details starts closed so the no gauge note isn't repeated.",
+        "Salt Fork's Quick facts now name the 8 launches on ODNR's park page, and the Morning Glory line names the two marinas. Pymatuning's ramp line says the campground ramp sits inside the state park campground.",
+        "Hoover has a short note under its species list: bowfin aren't on ODNR's Hoover page, but a 2005 museum specimen from the Galena backwaters is in the USGS Nonindigenous Aquatic Species database."
+      ],
+      "links": [
+        {
+          "label": "East Branch Reservoir",
+          "href": "eastbranch/"
+        },
+        {
+          "label": "Salt Fork Lake",
+          "href": "saltfork/"
+        },
+        {
+          "label": "Mogadore Reservoir",
+          "href": "mogadore/"
+        },
+        {
+          "label": "Hoover Reservoir",
+          "href": "hoover/"
+        }
+      ]
+    },
+    {
       "id": "2026-12-16-drawdown-typo-notes",
       "date": "2026-12-16",
       "tag": "Improved",

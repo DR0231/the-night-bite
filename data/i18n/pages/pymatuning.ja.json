@@ -21,6 +21,7 @@
   "pymatuning.143fa4c4": "Walleye",
   "pymatuning.1928f95c": "Android",
   "pymatuning.19d18626": "リマインダーの時刻",
+  "pymatuning.1b95a586": "↑ 北",
   "pymatuning.1dfc3c40": "地図をタップしてスロープと",
   "pymatuning.1e54690b": "地図を開く",
   "pymatuning.1f0bf7b9": "共有カード：今夜の湖水位と釣れ具合",
@@ -34,7 +35,6 @@
   "pymatuning.2d7eeba9": "次を開く：",
   "pymatuning.33c7faee": "Smallmouth bass",
   "pymatuning.3496f721": "種とその他の水域",
-  "pymatuning.35cdf550": "← 北",
   "pymatuning.362e4a2c": "Channel catfish",
   "pymatuning.37b80ed5": "Safari で次をタップ：",
   "pymatuning.39ba5e3c": "または次より高い場合：",
@@ -94,6 +94,7 @@
   "pymatuning.a8d4cf97": "。安定は",
   "pymatuning.a9f3ee46": "ボートスロープの地図",
   "pymatuning.aa77ebe3": "20 hp 制限 · Pennsylvania側の岸ではPennsylvaniaの免許 · 免許は16歳以上。",
+  "pymatuning.b05b5b34": "Ohio州立公園のスロープ5か所：Padanaram、Birches Landing、Cabin Beach、New Bowers、州立公園のキャンプ場内にあるキャンプ場スロープ。Cabin Beach から Birches Marina への道路は恒久的に閉鎖されています。",
   "pymatuning.b2f53719": "inHg 以上です。",
   "pymatuning.b4a355bf": "日没から日の出までは 10 mph（州規則）。州立公園の開園時間は 6:00 から 23:00 までです。ODNR は時間外の釣りなど正当なレクリエーションを認めています。出典：",
   "pymatuning.b83bf8c4": "魚種を見る",
@@ -125,7 +126,6 @@
   "pymatuning.f82eb2f1": "午前または午後",
   "pymatuning.f8aa7552": "Bluegill / sunfish",
   "pymatuning.f9bb7357": "リマインダーを取り消す",
-  "pymatuning.ff4d932c": "Ohio州立公園のスロープ5か所：Padanaram、Birches Landing、Cabin Beach、New Bowers、キャンプ利用者専用のキャンプ場スロープ。Cabin Beach から Birches Marina への道路は恒久的に閉鎖されています。",
   "pymatuning.ffb898cc": "Pymatuning State Park の開園時間は 6:00 から 23:00 までです。ODNR は時間外の釣りなど正当なレクリエーションを認めています。20 hp 制限。Cabin Beach から Birches Marina への道路は恒久的に閉鎖。Cabin Beach と New Bowers のスロープはピンなし。東岸はPennsylvania州で、独自の規則があります。湖岸線は OpenStreetMap からのトレースで、航行用ではありません。"
  }
 }

@@ -21,6 +21,7 @@
   "pymatuning.143fa4c4": "Walleye",
   "pymatuning.1928f95c": "Android",
   "pymatuning.19d18626": "Godzina przypomnienia",
+  "pymatuning.1b95a586": "↑ Północ",
   "pymatuning.1dfc3c40": "Stuknij mapę, by zobaczyć slipy i",
   "pymatuning.1e54690b": "Otwórz mapy",
   "pymatuning.1f0bf7b9": "Karta do udostępnienia: dzisiejszy poziom jeziora i ocena brania",
@@ -34,7 +35,6 @@
   "pymatuning.2d7eeba9": "Otwórz",
   "pymatuning.33c7faee": "Smallmouth bass",
   "pymatuning.3496f721": "Gatunki i więcej wód",
-  "pymatuning.35cdf550": "← Północ",
   "pymatuning.362e4a2c": "Channel catfish",
   "pymatuning.37b80ed5": "W Safari stuknij",
   "pymatuning.39ba5e3c": "lub cieplej niż",
@@ -94,6 +94,7 @@
   "pymatuning.a8d4cf97": ". Stałe oznacza w granicach",
   "pymatuning.a9f3ee46": "mapę ze slipami",
   "pymatuning.aa77ebe3": "Limit 20 hp · licencja Pensylwanii na brzegu w Pensylwanii · licencja od 16 lat.",
+  "pymatuning.b05b5b34": "Pięć slipów parków stanowych Ohio: Padanaram, Birches Landing, Cabin Beach, New Bowers i slip na polu namiotowym wewnątrz pola namiotowego parku stanowego. Droga z Cabin Beach do Birches Marina jest zamknięta na stałe.",
   "pymatuning.b2f53719": "inHg lub więcej.",
   "pymatuning.b4a355bf": "10 mph od zachodu do wschodu słońca (przepis stanowy). Park stanowy jest otwarty od 6:00 do 23:00; ODNR pozwala na zwykłą rekreację, np. wędkowanie, poza tymi godzinami. Źródło:",
   "pymatuning.b83bf8c4": "Przeglądaj gatunki",
@@ -125,7 +126,6 @@
   "pymatuning.f82eb2f1": "AM lub PM",
   "pymatuning.f8aa7552": "Bluegill / sunfish",
   "pymatuning.f9bb7357": "Anuluj przypomnienie",
-  "pymatuning.ff4d932c": "Pięć slipów parków stanowych Ohio: Padanaram, Birches Landing, Cabin Beach, New Bowers i slip na polu namiotowym tylko dla obozowiczów. Droga z Cabin Beach do Birches Marina jest zamknięta na stałe.",
   "pymatuning.ffb898cc": "Pymatuning State Park jest otwarty od 6:00 do 23:00; ODNR pozwala na zwykłą rekreację, np. wędkowanie, poza tymi godzinami. Limit 20 hp. Droga z Cabin Beach do Birches Marina jest zamknięta na stałe. Slipy Cabin Beach i New Bowers nie są zaznaczone. Wschodni brzeg to Pensylwania, z własnymi przepisami. Linia brzegu z OpenStreetMap, nie do nawigacji."
  }
 }
