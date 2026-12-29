@@ -5,6 +5,7 @@
   "review": "draft"
  },
  "strings": {
+  "griggs.04da4bbd": "Última leitura salva: 755.64 ft em",
   "griggs.072dc887": ", subindo rápido",
   "griggs.07f6d49b": "pontos ou mais é Bom,",
   "griggs.09ca55ca": "Compartilhar",
@@ -28,7 +29,6 @@
   "griggs.23a72ab2": "Ou toque no botão Instalar quando aparecer.",
   "griggs.243b5959": "Hybrid striped bass: temporada, onde, limites, equipamento.",
   "griggs.2465d080": "é o medidor do reservatório do USGS (°F em destaque). Não é a temperatura do ar, e não vale para toda enseada.",
-  "griggs.27e90dfa": "às",
   "griggs.28f3d446": "White bass",
   "griggs.2a7afc2f": "Saugeye",
   "griggs.2d7eeba9": "Abra o",
@@ -47,6 +47,7 @@
   "griggs.4374aaee": "a",
   "griggs.44100b3c": "Os valores do USGS são",
   "griggs.44267471": "Abrindo o caderno…",
+  "griggs.4472978d": "Velocidade mínima dos cabos de segurança da barragem até a boia 1, na metade leste da boia 1 até a boia 2, da boia 2 até a boia 3, da boia 5 até a boia 6, e da boia 7 para o norte até 200 ft ao sul da Rt. 161 (código municipal). Verificado",
   "griggs.45f81cbc": "Toque em “Adicionar à Tela de Início”. Role o menu se não encontrar.",
   "griggs.4f05cd64": "Adicionar ao calendário",
   "griggs.4fd92b42": "O parque municipal abre das 7h às 23h (Columbus Rec and Parks); confira as placas antes de pescar à noite. 40 mph de dia, 10 mph do pôr ao nascer do sol (código municipal), marcha lenta a menos de 100 ft da margem e das pontes. Margem traçada do OpenStreetMap, não serve para navegação.",
@@ -71,10 +72,10 @@
   "griggs.7e750628": ", barcos de até 22 ft, sem jet ski, boia ou natação, e velocidade mínima a menos de 100 ft da margem e das pontes (Cidade de Columbus).",
   "griggs.7f9dad89": "Sem conta, sem servidor de notificações. O arquivo de calendário funciona em qualquer celular. Um lembrete no celular precisa de permissão e, na maioria dos celulares, do app aberto.",
   "griggs.812b4fb5": "ou 3 é Regular, menos é Difícil. Uma leitura ausente conta 0, e sem tendência do barômetro nem vento não há nota.",
-  "griggs.846b9026": "Lua",
   "griggs.8550f8b5": "Conhece uma loja? Conte para nós",
   "griggs.8640f7f7": "(757 − cota)",
   "griggs.86df14bd": ", acima de 18 mph",
+  "griggs.8925a1c4": "O aviso de consumo de peixe de Ohio de 2025 lista common carp nesta água.",
   "griggs.8ae9ad38": "Vento ainda não carregado",
   "griggs.90468774": "Rampa pública para barcos",
   "griggs.90471ca5": "provisórios",
@@ -96,9 +97,11 @@
   "griggs.a8d4cf97": ". Estável significa dentro de",
   "griggs.a9f3ee46": "mapa com rampas para barcos",
   "griggs.afd68ce0": "Píeres para barcos, acesso pela margem",
+  "griggs.b01c5932": "Aviso de consumo de peixe de Ohio",
   "griggs.b2f53719": "inHg ou mais.",
   "griggs.b39d3468": "Hybrid striped bass",
   "griggs.b83bf8c4": "Ver espécies",
+  "griggs.b866bec5": "Veja o medidor ao vivo",
   "griggs.bcb46c37": "Mapa de pesca do ODNR @ 757, rampa municipal, medidor USGS, correção de cota.",
   "griggs.bfa17ff0": "Páginas de espécies com lembretes de limites das regras ODNR 2026–27",
   "griggs.c0908888": "Um exemplo de registro, marcado",
@@ -120,6 +123,7 @@
   "griggs.dab56284": "Mapa do contorno de Griggs Reservoir com marcadores de rampas públicas e lojas de isca. Cada marcador é um botão abaixo.",
   "griggs.df406055": "inHg; rápido significa",
   "griggs.e13f20bc": "iluminada)",
+  "griggs.e211ba05": "Registros de estocagem",
   "griggs.e3e9f874": "Esta noite às",
   "griggs.e5f79aa1": "Instalar app",
   "griggs.ed4ec706": "No Chrome, toque no menu",
@@ -130,6 +134,7 @@
   "griggs.f82eb2f1": "AM ou PM",
   "griggs.f8aa7552": "Bluegill / sunfish",
   "griggs.f9bb7357": "Cancelar lembrete",
+  "griggs.fcb04c68": "Columbus City Code, capítulo 921, decreto 0698-2024 (PDF)",
   "griggs.fff94a00": "10 mph do pôr ao nascer do sol (código municipal). O parque municipal abre das 7h às 23h; confira as placas antes de pescar à noite. Fonte:"
  }
 }

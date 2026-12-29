@@ -4,6 +4,7 @@
   "source": "griggs/index.html"
  },
  "strings": {
+  "griggs.04da4bbd": "Last saved reading: 755.64 ft on",
   "griggs.072dc887": ", rising fast",
   "griggs.07f6d49b": "points or more is Good,",
   "griggs.09ca55ca": "Share",
@@ -27,7 +28,6 @@
   "griggs.23a72ab2": "Or tap the Install button when it shows.",
   "griggs.243b5959": "Hybrid striped bass: season, where, limits, gear.",
   "griggs.2465d080": "is the USGS reservoir gauge (°F in the lead). It isn’t air temp, and not every cove.",
-  "griggs.27e90dfa": "at",
   "griggs.28f3d446": "White bass",
   "griggs.2a7afc2f": "Saugeye",
   "griggs.2d7eeba9": "Open the",
@@ -46,6 +46,7 @@
   "griggs.4374aaee": "to",
   "griggs.44100b3c": "USGS values are",
   "griggs.44267471": "Opening the notebook…",
+  "griggs.4472978d": "Idle speed from the dam safety cables to buoy 1, on the eastern half from buoy 1 to buoy 2, from buoy 2 to buoy 3, from buoy 5 to buoy 6, and from buoy 7 north to 200 ft south of Rt. 161 (City code). Checked",
   "griggs.45f81cbc": "Tap “Add to Home Screen”. Scroll the menu if you don’t see it.",
   "griggs.4f05cd64": "Add to calendar",
   "griggs.4fd92b42": "City park hours are 7 a.m. to 11 p.m. (Columbus Rec and Parks); check posted signs before a night trip. 40 mph by day, 10 mph from sunset to sunrise (City code), idle within 100 ft of shore and bridges. Shoreline traced from OpenStreetMap, not for navigation.",
@@ -70,10 +71,10 @@
   "griggs.7e750628": ", boats 22 ft or shorter, no personal watercraft, tubing or swimming, and idle speed within 100 ft of shore and bridges (City of Columbus).",
   "griggs.7f9dad89": "No account, no push server. The calendar file works on any phone. A phone reminder needs permission and, on most phones, the app open.",
   "griggs.812b4fb5": "or 3 is Fair, less is Tough. A missing reading counts 0, and with no barometer trend and no wind there is no rating.",
-  "griggs.846b9026": "Moon",
   "griggs.8550f8b5": "Know a shop? Tell us",
   "griggs.8640f7f7": "(757 − pool)",
   "griggs.86df14bd": ", over 18 mph",
+  "griggs.8925a1c4": "Ohio’s 2025 fish consumption advisory lists common carp at this water.",
   "griggs.8ae9ad38": "Wind not loaded yet",
   "griggs.90468774": "Public boat ramp",
   "griggs.90471ca5": "provisional",
@@ -95,9 +96,11 @@
   "griggs.a8d4cf97": ". Steady means within",
   "griggs.a9f3ee46": "map with boat ramps",
   "griggs.afd68ce0": "Boat docks, shore access",
+  "griggs.b01c5932": "Ohio fish consumption advisory",
   "griggs.b2f53719": "inHg or more.",
   "griggs.b39d3468": "Hybrid striped bass",
   "griggs.b83bf8c4": "Browse species",
+  "griggs.b866bec5": "Check the live gauge",
   "griggs.bcb46c37": "ODNR fishing map @ 757, city ramp, USGS gauge, pool correction.",
   "griggs.bfa17ff0": "Species pages with limit reminders from the ODNR 2026–27 rules",
   "griggs.c0908888": "One example log entry, marked",
@@ -119,6 +122,7 @@
   "griggs.dab56284": "Outline map of Griggs Reservoir with pins for public boat ramps and bait shops. Each pin is a button below.",
   "griggs.df406055": "inHg; fast means",
   "griggs.e13f20bc": "lit)",
+  "griggs.e211ba05": "Stocking records",
   "griggs.e3e9f874": "Tonight at",
   "griggs.e5f79aa1": "Install app",
   "griggs.ed4ec706": "In Chrome, tap the menu",
@@ -129,6 +133,7 @@
   "griggs.f82eb2f1": "AM or PM",
   "griggs.f8aa7552": "Bluegill / sunfish",
   "griggs.f9bb7357": "Cancel reminder",
+  "griggs.fcb04c68": "Columbus City Code Chapter 921, ordinance 0698-2024 (PDF)",
   "griggs.fff94a00": "10 mph from sunset to sunrise (City code). City park hours are 7 a.m. to 11 p.m.; check posted signs before a night trip. Source:"
  }
 }

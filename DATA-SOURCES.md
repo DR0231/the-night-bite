@@ -326,7 +326,7 @@ Map pins (`js/lake-map-data-mosquito.js`, `-berlin.js`, `-westbranch.js`, `-pyma
 | Leesville Lake | South Fork Marina ramp (ramp) | 4131 Deer Rd SW, Bowerston | MWCD Leesville Lake page (10 hp, two public ramps, 4131 Deer Road SW, Bowerston); MWCD South Fork Marina listing (boating and fishing supplies); OpenStreetMap way 1423647133 (coordinates) |
 | Leesville Lake | North Fork Marina (ramp) | 2126 Azalea Rd SW, Carrollton | MWCD Leesville Lake page (two public ramps, marinas); MWCD North Fork Marina listing (fishing supplies); Google listing (address, coordinates) |
 
-Bait nearby (`data/bait-shops.json`): each shop's Google Maps listing was open with recent reviews on Nov. 3, 2026. No confirmed open bait shop near West Branch; Leesville's nearest confirmed shop is about 50 minutes away.
+Bait nearby (`data/bait-shops.json`): each shop's Google Maps listing was open with recent reviews on Nov. 3, 2026. West Branch now lists Dan's West Branch Bait & Tackle, JS mart-Convenience, bait-Tackle Store, and Les's Bait & Marina. Leesville Lake South Fork Marina is listed at about 5 minutes; Last Stop Tackle Shop stays at about 50 minutes. Checked Dec. 29, 2026.
 
 Gaps (said on the site, never filled in):
 - No public water temperature at any of the six. Pymatuning's level gauge is stale since June 4, 2026.
@@ -416,11 +416,11 @@ ODNR Fish Stocking dashboard (read Nov. 9, 2026), 2016 to 2025: Tappan saugeye e
 
 Map pins: ramp names, roads and coordinates from the ODNR Watercraft boating facilities layer (gis.ohiodnr.gov), checked against MWCD lake pages. Beach City has one pin, the dam day use area (USACE). Shorelines traced from OpenStreetMap, not for navigation.
 
-Bait nearby (`data/bait-shops.json`): each shop's Google Maps listing was open with recent reviews on Nov. 9, 2026. No shop confirmed near Beach City.
+Bait nearby (`data/bait-shops.json`): each shop's Google Maps listing was open with recent reviews on Nov. 9, 2026. Beach City now lists TownHouse Drive Thru & General Store, about 30 minutes away. Checked Dec. 29, 2026.
 
 Gaps (said on the site, never filled in):
 - No lake surface water temperature at any of the seven.
-- Beach City: no ODNR fishing page, no contour map, no ramp, no stocking rows, no bait shop confirmed.
+- Beach City: no ODNR fishing page, no contour map, no ramp, no stocking rows. TownHouse Drive Thru & General Store is listed for bait, about 30 minutes away.
 - ODNR's Tappan, Clendening, Atwood and Charles Mill pages post no species list; the Waterbody Report and stocking are used instead.
 - No ODNR ice reports, and no community trips logged at these lakes yet.
 
@@ -673,3 +673,115 @@ Quick facts always has a Night rules row now (tools/build-lake-pages.py stops if
 | Highlandtown Lake | No hours on either ODNR page; absence line. | ODNR Highlandtown Lake Fishing Area and Highlandtown Wildlife Area pages |
 | LaDue Reservoir | No access hours; absence line. The City of Akron page gives only boathouse hours (about sunrise to sunset, April to Labor Day), not access hours. | ODNR LaDue Reservoir Fishing Area; City of Akron, Watershed Division (https://www.akronohio.gov/departments/service/water_supply_bureau/watershed_division.php) |
 | Mogadore Reservoir | No access hours; absence line. Same City of Akron page, boathouse hours only. | ODNR Mogadore Reservoir Fishing Area; City of Akron, Watershed Division |
+
+## Dam outflow and at-dam or below-dam temperature
+
+Separate line on the pool card, not the pool snapshot and not the bite rating. USGS Water Data API, parameter 00060 (discharge, cfs) and 00010 (water temperature, °C, shown in °F). Checked Dec. 29, 2026.
+
+| Water | Sensor | What it is |
+|---|---|---|
+| Hoover Reservoir | USGS 03228500 | Dam outflow, about 0.4 mile below the dam |
+| Alum Creek Lake | USGS 03228805 | Dam outflow, about 0.5 mile below the dam |
+| O'Shaughnessy Reservoir | USGS 03221000 | Dam outflow, below the dam |
+| O'Shaughnessy Reservoir | USGS 03220510 | Water temperature at the dam. USGS does not say which side of the dam |
+| Delaware Lake | USGS 03225500 | Dam outflow, about 0.3 mile below the lake gauge |
+| Seneca Lake | USGS 03141500 | Dam outflow, below Senecaville Dam |
+| Mosquito Creek Lake | USGS 03095500 | Dam outflow and water temperature below the dam |
+| Berlin Lake | USGS 03090500 | Dam outflow and water temperature below the dam |
+| West Branch Reservoir | USGS 03092460 | Dam outflow and water temperature below the dam |
+| Pymatuning Lake | USGS 03101500 | Outflow at the dam, on the river below it |
+| Lake Milton | USGS 03091500 | Dam outflow and water temperature below the dam |
+| Leesville Lake | USGS 03120500 | Dam outflow, about 0.2 mile below the dam |
+| Grand Lake St. Marys | USGS 03322485 | West outlet outflow. The lake also drains east |
+| Caesar Creek Lake | USGS 03242350 | Water temperature below the dam |
+| C.J. Brown Reservoir | USGS 03268100 | Water temperature below the dam |
+| Portage Lakes | USGS 410121081330300 | Long Lake feeder gate, where water leaves Long Lake for the canal |
+| Tappan Lake | USGS 03128500 | Dam outflow, below the dam |
+| Piedmont Lake | USGS 03126000 | Dam outflow, about 0.5 mile below the dam. Boggs Fork joins nearby |
+| Clendening Lake | USGS 03126910 | Dam outflow, about 0.4 mile below the dam |
+| Atwood Lake | USGS 03121500 | Dam outflow, below the dam |
+
+Gauge pages: https://waterdata.usgs.gov/monitoring-location/USGS-<id>/
+
+## Added species notes (Dec. 29, 2026)
+
+Lake-home notes under Species and more waters, built by `tools/build-lake-pages.py`, for fish people fish for that are in the lake and dated 1990 or later, when ODNR's list for that water does not name them. The Hoover bowfin note stays. Its USGS link opened on Dec. 29, 2026 and shows bowfin, Hoover Reservoir near Galena backwaters, Aug. 21, 2005, so the USGS citation stays.
+
+Museum records were reopened through the GBIF API. USGS records were reopened on the NAS specimen pages. MWCD rows were read from the fish chart on page 124 of the 2017 Annual Report of Operations, and the notes say "MWCD lists".
+
+- Alum Creek Lake: brown bullhead, rock bass, warmouth (Ohio State University Museum, 1996).
+- Buckeye Lake: common carp, redear sunfish, smallmouth bass (Ohio State University Museum, 2004).
+- Seneca Lake: flathead catfish, bullheads, channel catfish (MWCD lists, 2017).
+- Dillon Lake: common carp, grass carp (USGS NAS, 2008).
+- Salt Fork Lake: redear sunfish (USGS NAS, 2008).
+- Pymatuning Lake: common carp (USGS NAS, 2012). The 2009 record was not repeated.
+- Leesville Lake: northern pike, bullheads (MWCD lists, 2017).
+- East Fork Lake: white perch (Ohio State University Museum, 2007).
+- Rocky Fork Lake: white perch (1997), black bullhead (1999), Ohio State University Museum.
+- Portage Lakes: grass carp in North Reservoir (USGS NAS, 2012); redear sunfish (2012) and warmouth (1992) in Turkeyfoot Lake (Ohio State University Museum).
+- Mogadore Reservoir: redear sunfish (USGS NAS, 2001).
+- Tappan Lake: flathead catfish, bullheads (MWCD lists, 2017).
+- Piedmont Lake: common carp (USGS NAS, 2008); flathead catfish, bullheads, channel catfish, yellow perch (MWCD lists, 2017).
+- Clendening Lake: flathead catfish, bullheads, smallmouth bass (MWCD lists, 2017).
+- Atwood Lake: northern pike, bullheads (MWCD lists, 2017).
+- Charles Mill Lake: common carp (USGS NAS, 2009); flathead catfish, bullheads (MWCD lists, 2017).
+- Beach City Lake: channel catfish (MWCD lists, 2017).
+- Punderson Lake: common carp (USGS NAS, 2012); warmouth (Ohio State University Museum, 2011).
+- Hargus Creek Lake: warmouth (Ohio State University Museum, 1996).
+- Jackson Lake: redear sunfish (USGS NAS, 2012).
+
+Pleasant Hill Lake: ODNR's Pleasant Hill Reservoir Fishing Area page lists common carp, flathead catfish and muskellunge, added to the regular species list, and freshwater drum, which has no species page, so the lake home says ODNR lists it.
+
+Left off: tributary records, records before 1990, held-back.csv, the older Pymatuning carp record, and Seneca striped bass and Lake Rupert grass carp where the only ODNR mention is a stocking file title.
+
+## Fish consumption advisory notes (Dec. 29, 2026)
+
+Ohio Department of Health, 2026 Ohio Sport Fish Consumption Advisory, updated May 2026. The booklet says its table is the complete list of fish consumption advisories in Ohio for 2025. The notes name that 2025 advisory list. They do not treat 2025 as a survey year.
+
+Source: https://odh.ohio.gov/wps/wcm/connect/gov/cd619fce-6bcb-4e15-9bf4-8d4d50e4155f/BEHRP-FC-Advisory-Booklet-2026-12042026-ADA.pdf?MOD=AJPERES&CONVERT_TO=url&CACHEID=ROOTWORKSPACE.Z18_JQGCH4S04P41206HNUKVF31000-cd619fce-6bcb-4e15-9bf4-8d4d50e4155f-q9m3o4v
+
+The booklet page is https://odh.ohio.gov/know-our-programs/ohio-sport-fish-consumption-advisory/publications/oh-fish-advisory and names the 2026 PDF. Each row below was read in that booklet. The note sits under Species and more waters and links the PDF.
+
+Added, 22 notes:
+
+- O'Shaughnessy Reservoir: common carp.
+- Griggs Reservoir: common carp.
+- Indian Lake: common carp.
+- Delaware Lake: common carp. A 1987 museum record for carp in the lake was not added earlier because it is before 1990, and the lake home did not already list or note common carp.
+- Deer Creek Lake: common carp.
+- Madison Lake: common carp.
+- Knox Lake: common carp.
+- Lake Logan: common carp.
+- Berlin Lake: common carp.
+- Lake Milton: common carp.
+- Leesville Lake: common carp.
+- C.J. Brown Reservoir: common carp.
+- LaDue Reservoir: brown bullhead.
+- Paint Creek Lake: common carp.
+- Cowan Lake: common carp.
+- Acton Lake: channel catfish and common carp.
+- Atwood Lake: common carp.
+- Guilford Lake: common carp.
+- Lake White: common carp.
+- Wolf Run Lake: common carp.
+- Findlay Reservoirs: channel catfish, named in the booklet for Findlay Reservoir #2.
+
+Skipped, 5 rows, because that fish is already noted on the lake home:
+
+- Dillon Lake: common carp, already a 2008 USGS note.
+- Pymatuning Lake: common carp, already a 2012 USGS note.
+- Portage Lakes: redear sunfish at Turkeyfoot Lake, already a 2012 museum note.
+- Piedmont Lake: channel catfish, already an MWCD 2017 note.
+- Piedmont Lake: common carp, already a 2008 USGS note.
+
+No lake went over 3 notes, so none of these were folded under More fish records.
+
+## Seasonal marina bait shops (Dec. 29, 2026)
+
+Added to `data/bait-shops.json`, with a short seasonal note on the bait card. No dated closed-until note.
+
+- Pleasant Hill Marina, 3431 OH-95, Perrysville, OH 44864. Destination Mansfield says it is open seasonally from April to October and sells live bait. Note: Seasonal, April through October. Drive time about 15 minutes, OSRM from the lake point, which matches Mohican Hardware and Outdoors at about 25 minutes. https://destinationmansfield.com/partner/pleasant-hill-marina/
+- Lake Logan Marina, 30443 Lake Logan Rd, Logan, OH 43138. The marina site says Closed for season. Its FAQ says operations start on weekends in mid-April, daily from Memorial Day weekend through Sep 30, and April, May and October hours are weather permitting. It sells nightcrawlers and wax worms. Note: Seasonal, mid-April through October. Drive time about 5 minutes, OSRM. https://www.lakeloganmarina.com/ and https://www.lakeloganmarina.com/faq
+- Leesville North Fork Marina & Campground, 2126 Azalea Rd SW, Carrollton, OH 44615. The official camping page says the North Fork marina / camp store is stocked with bait and tackle. The contact page says North Fork is closed for the winter, with no dates. Note: Seasonal. Drive time about 35 minutes, OSRM from the South Fork Marina ramp, the origin that gives Leesville Lake South Fork Marina its listed 5 minutes. https://www.leesvillelake.com/camping and https://www.leesvillelake.com/contact
+
+Left unchanged: Caesar Creek State Park Marina. The official marina page gives docks from Apr 1 to Oct 15 and lists live bait, but it does not say the bait shop itself is seasonal. Long Lake Bait & Tackle stays as it was; its listing says temporarily closed, not seasonal.

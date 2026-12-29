@@ -34,12 +34,12 @@
   <link rel="preload" href="assets/fonts/pixelify-sans-latin.woff2?v=9c367c6a9e26" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/night-bite-pixel-regular.woff2?v=1458fee0d42d" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/source-serif-4-latin.woff2?v=88c3215f1779" as="font" type="font/woff2" crossorigin>
-  <script src="js/clean-url.js?v=v61-2026-12-22"></script>
-  <script src="js/a11y-boot.js?v=v61-2026-12-22"></script>
-  <link rel="stylesheet" href="css/styles.css?v=v61-2026-12-22">
-  <noscript><style>.glance-actions{display:none}.pool-trend[data-pending]{display:none!important}</style></noscript>
-  <script src="js/lakes-boot.js?v=v61-2026-12-22"></script>
-  <script src="js/lakes.js?v=v61-2026-12-22" defer></script>
+  <script src="js/clean-url.js?v=v62-2026-12-29"></script>
+  <script src="js/a11y-boot.js?v=v62-2026-12-29"></script>
+  <link rel="stylesheet" href="css/styles.css?v=v62-2026-12-29">
+  <noscript><style>.glance-actions{display:none}.pool-trend[data-pending]{display:none!important}.dam-outflow{display:none!important}</style></noscript>
+  <script src="js/lakes-boot.js?v=v62-2026-12-29"></script>
+  <script src="js/lakes.js?v=v62-2026-12-29" defer></script>
   <!-- nb:jsonld (tools/build-lake-pages.py) -->
   <script type="application/ld+json">
   [{"@context": "https://schema.org", "@type": "WebPage", "@id": "https://nightbiteoh.com/piedmont/#webpage", "url": "https://nightbiteoh.com/piedmont/", "name": "Piedmont Lake Fishing: Level, Ramps, Rules | The Night Bite", "isPartOf": {"@id": "https://nightbiteoh.com/#website"}, "about": {"@type": "LakeBodyOfWater", "name": "Piedmont Lake"}, "dateModified": "2026-11-09", "inLanguage": "en-US", "breadcrumb": {"@id": "https://nightbiteoh.com/piedmont/#breadcrumb"}}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "@id": "https://nightbiteoh.com/piedmont/#breadcrumb", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://nightbiteoh.com/"}, {"@type": "ListItem", "position": 2, "name": "Piedmont Lake", "item": "https://nightbiteoh.com/piedmont/"}]}]
@@ -65,14 +65,14 @@
           <li class="nav-extra nav-ww"><a href="whisperwood.html">Whisperwood Vale</a></li>
           <li class="nav-extra"><a href="log">Log</a></li>
           <li class="nav-extra"><a href="about">About</a></li>
-          <li class="nav-extra"><a href="updates" data-updates="2026-12-22">What&rsquo;s new</a></li>
+          <li class="nav-extra"><a href="updates" data-updates="2026-12-29">What&rsquo;s new</a></li>
           <li class="nav-more-item nav-more-desk">
             <button type="button" class="nav-more-btn" aria-expanded="false" aria-controls="nav-more-panel">More</button>
             <div id="nav-more-panel" class="nav-more-panel" hidden>
               <a href="whisperwood.html">Whisperwood Vale</a>
               <a href="log">Log</a>
               <a href="about">About</a>
-              <a href="updates" data-updates="2026-12-22">What&rsquo;s new</a>
+              <a href="updates" data-updates="2026-12-29">What&rsquo;s new</a>
               <span class="nav-guides-label">Guides</span>
               <a class="nav-guide" href="drawdown">Winter drawdowns</a>
               <a class="nav-guide" href="night">Night access</a>
@@ -103,7 +103,7 @@
     <!-- /nb:night-rules -->
     </section>
 
-    <section class="glance" id="glance" aria-labelledby="glance-title" data-baked="snapshot">
+    <section class="glance" id="glance" aria-labelledby="glance-title" data-baked="nosnap">
       <!-- baked by tools/glance_bake.py from this page's pool card; js/glance.js keeps it current -->
       <div class="glance-head">
         <h2 class="glance-title" id="glance-title">Tonight at a glance</h2>
@@ -113,10 +113,10 @@
         </a>
       </div>
       <div class="glance-grid">
-        <a class="glance-cell" href="https://waterdata.usgs.gov/monitoring-location/USGS-03125500/" target="_blank" rel="noopener" data-cell="pool">
+        <a class="glance-cell" href="https://waterdata.usgs.gov/monitoring-location/USGS-03125500/" target="_blank" rel="noopener" data-cell="pool" data-empty>
           <span class="glance-label">Lake level</span>
-          <span class="glance-value" data-glance="pool">912.19<span class="glance-unit"> ft</span></span>
-          <span class="glance-sub" data-glance="pool-sub">~0.8 ft below full</span>
+          <span class="glance-value glance-state" data-glance="pool">Check gauge</span>
+          <span class="glance-sub" data-glance="pool-sub">USGS gauge</span>
         </a>
         <a class="glance-cell" href="piedmont/#pool-snapshot" data-cell="temp" data-empty>
           <span class="glance-label">Water temp</span>
@@ -134,12 +134,16 @@
           <span class="glance-sub" data-glance="wind-sub">At weather.gov</span>
         </a>
       </div>
-      <p class="glance-stamp" data-glance="stamp">Level last checked <time datetime="2026-11-09T20:15:00-05:00">Nov. 9, 8:15 PM ET</time>, USGS gauge.</p>
+      <p class="glance-stamp" data-glance="stamp">Last saved <time datetime="2026-11-09T20:15:00-05:00">Nov. 9, 8:15 PM ET</time>, too old to show as current. Tap Lake level for the live USGS gauge.</p>
     </section>
     <div class="glance-actions" id="glance-actions">
       <button type="button" class="glance-btn" data-act="share" aria-haspopup="dialog" aria-controls="tt-share" aria-describedby="glance-share-note">Share tonight</button>
       <button type="button" class="glance-btn" data-act="remind" aria-haspopup="dialog" aria-controls="tt-remind">Remind me</button>
       <p class="glance-note" id="glance-share-note">Share tonight’s wind, weather, sunset and what’s biting</p>
+    </div>
+    <div class="nb-history" id="nb-history">
+      <div class="nb-history-body" hidden></div>
+      <p class="nb-history-actions"><a class="btn btn-ghost nb-history-log" href="log#catch" data-nb-log>Log a catch here</a></p>
     </div>
     <dialog class="tt-dialog" id="tt-share" aria-labelledby="tt-share-title">
       <h2 id="tt-share-title">Share tonight</h2>
@@ -182,7 +186,7 @@
       <summary><h2 class="qf-title">Quick facts</h2><span class="qf-checked">Facts checked <time datetime="2026-11-09">Nov. 9, 2026</time></span></summary>
       <div class="how-to-read-body">
         <dl class="qf-list">
-          <div><dt>Motors and speed</dt><dd data-nb-rule>10 hp limit (MWCD).</dd></div>
+          <div><dt>Motors and speed</dt><dd data-nb-rule>10 hp limit (MWCD).<br><span class="qf-wake">Idle or no wake speed in the shore zone (within 300 ft of shore, or between shore and the buoys) and in buoyed no wake zones, at any time. Checked <time datetime="2026-12-29">Dec. 29, 2026</time>. Source: <a href="https://codes.ohio.gov/ohio-administrative-code/rule-1501:47-9-02" target="_blank" rel="noopener">OAC 1501:47-9-02, speed limitations on MWCD waters</a>; <a href="https://www.mwcd.org/wp-content/uploads/2023/11/rules_and_regulations_for_web.pdf" target="_blank" rel="noopener">MWCD Rules and Regulations, shore zone definition</a>.</span></dd></div>
           <div><dt>Ramps and access</dt><dd>MWCD lists two public launch ramps, two kayak launches and a fishing pier at the Reynolds Rd ramp, plus Piedmont Marina.</dd></div>
           <div><dt>Normal pool</dt><dd>Summer pool is 913 ft, the level the ODNR fishing map is drawn at. Live level: <a href="https://waterdata.usgs.gov/monitoring-location/USGS-03125500/" target="_blank" rel="noopener">USGS gauge 03125500</a>.</dd></div>
           <div><dt>Night rules</dt><dd data-nb-rule>6 mph and no towing from sunset to sunrise (MWCD rule). MWCD areas close from 11 p.m. to 6 a.m. except to people fishing, hunting or boating. Source: <a href="https://www.mwcd.org/wp-content/uploads/2023/11/rules_and_regulations_for_web.pdf" target="_blank" rel="noopener">MWCD Rules and Regulations, rule 1.13</a>.</dd></div>
@@ -198,11 +202,11 @@
         <div class="bento-col bento-col-main">
 <section class="bento-card bento-pool" id="pool-snapshot" aria-labelledby="snapshot-title">
         <h2 id="snapshot-title">Pool &amp; temp</h2>
-        <p class="pool-lead" id="correction-line">912.19 ft · no temp · ~0.8 ft below full pool</p>
+        <p class="pool-lead" id="correction-line">Check the live gauge</p>
         <p class="meta" id="correction-checked">
-          Checked: <time datetime="2026-11-09T20:15:00-05:00">2026-11-09 20:15 ET</time>. <a href="https://waterdata.usgs.gov/monitoring-location/USGS-03125500/" target="_blank" rel="noopener">Live USGS gauge</a>.
+          Last saved reading: 912.19 ft on <time datetime="2026-11-09T20:15:00-05:00">Nov. 9, 8:15 PM ET</time>. <a href="https://waterdata.usgs.gov/monitoring-location/USGS-03125500/" target="_blank" rel="noopener">Live USGS gauge</a>.
         </p>
-        <script src="js/pool-readout.js?v=v61-2026-12-22" defer></script>
+        <script src="js/pool-readout.js?v=v62-2026-12-29" defer></script>
         <figure class="pool-chart pool-chart-1x">
           <button type="button" class="pool-chart-open" id="map-open" aria-haspopup="dialog" aria-controls="hoover-map">
             <img src="assets/piedmont-pool-chart.png?v=b7dd4ff423cd" alt="" width="71" height="96" data-for="piedmont" loading="lazy" decoding="async">
@@ -220,7 +224,9 @@
         <p class="meta" id="usgs-live-status" style="margin-bottom:0.5rem;margin-top:0.5rem;">
           Provisional snapshot; your browser may refresh it from USGS. No public water temp gauge on this lake. Never invented.
         </p>
-        <script src="js/lake-snapshot.js?v=v61-2026-12-22" defer></script>
+        <p class="sr-only" role="status" id="live-say"></p>
+        <p class="meta dam-outflow dam-pending" id="dam-outflow"></p>
+        <script src="js/lake-snapshot.js?v=v62-2026-12-29" defer></script>
         <div class="pool-trend" id="pool-trend" hidden data-pending>
           <div class="pool-trend-head">
             <span class="pool-trend-label">Pool, last 7 days</span>
@@ -341,10 +347,10 @@
       </section>
         </div>
       </div>
-      <script src="js/bait-nearby.js?v=v61-2026-12-22" defer></script>
+      <script src="js/bait-nearby.js?v=v62-2026-12-29" defer></script>
 
     </div>
-    <script src="js/glance.js?v=v61-2026-12-22" defer></script>
+    <script src="js/glance.js?v=v62-2026-12-29" defer></script>
 
 
 
@@ -353,6 +359,16 @@
       <h2 id="more-waters-title">Species and more waters</h2>
       <h3 class="lake-links-label">Species pages for this water</h3>
       <ul class="lake-chips"><li><a class="lake-chip" href="species/saugeye">Saugeye</a></li><li><a class="lake-chip" href="species/muskellunge">Muskellunge</a></li><li><a class="lake-chip" href="species/walleye">Walleye</a></li><li><a class="lake-chip" href="species/largemouth-bass">Largemouth bass</a></li><li><a class="lake-chip" href="species/smallmouth-bass">Smallmouth bass</a></li><li><a class="lake-chip" href="species/white-bass">White bass</a></li><li><a class="lake-chip" href="species/white-crappie">White crappie</a></li><li><a class="lake-chip" href="species/black-crappie">Black crappie</a></li><li><a class="lake-chip" href="species/bluegill">Bluegill / sunfish</a></li></ul>
+      <details class="how-to-read lake-links-more">
+        <summary>More fish records</summary>
+        <div class="how-to-read-body">
+        <p class="meta lake-links-note">A 2008 USGS Nonindigenous Aquatic Species record shows common carp in Piedmont Lake (NAS 1427833). <a href="https://nas.er.usgs.gov/queries/SpecimenViewer.aspx?SpecimenID=1427833" target="_blank" rel="noopener">USGS carp record</a></p>
+        <p class="meta lake-links-note">Flathead catfish aren&rsquo;t listed on ODNR&rsquo;s Piedmont Lake page, but MWCD lists flathead catfish at Piedmont Lake in its 2017 annual report. <a href="https://www.mwcd.org/wp-content/uploads/2023/08/2017-Annual-Report-of-Operations.pdf" target="_blank" rel="noopener">MWCD 2017 annual report</a></p>
+        <p class="meta lake-links-note">Bullheads aren&rsquo;t listed on ODNR&rsquo;s Piedmont Lake page, but MWCD lists bullheads at Piedmont Lake in its 2017 annual report. <a href="https://www.mwcd.org/wp-content/uploads/2023/08/2017-Annual-Report-of-Operations.pdf" target="_blank" rel="noopener">MWCD 2017 annual report</a></p>
+        <p class="meta lake-links-note">Channel catfish aren&rsquo;t listed on ODNR&rsquo;s Piedmont Lake page, but MWCD lists channel catfish at Piedmont Lake in its 2017 annual report. <a href="https://www.mwcd.org/wp-content/uploads/2023/08/2017-Annual-Report-of-Operations.pdf" target="_blank" rel="noopener">MWCD 2017 annual report</a></p>
+        <p class="meta lake-links-note">Yellow perch aren&rsquo;t listed on ODNR&rsquo;s Piedmont Lake page, but MWCD lists yellow perch at Piedmont Lake in its 2017 annual report. <a href="https://www.mwcd.org/wp-content/uploads/2023/08/2017-Annual-Report-of-Operations.pdf" target="_blank" rel="noopener">MWCD 2017 annual report</a></p>
+        </div>
+      </details>
       <details class="how-to-read lake-links-more">
         <summary>More waters in East and Southeast Ohio</summary>
         <div class="how-to-read-body"><ul class="lake-chips"><li><a class="lake-chip" href="seneca/">Seneca Lake</a></li><li><a class="lake-chip" href="dillon/">Dillon Lake</a></li><li><a class="lake-chip" href="logan/">Lake Logan</a></li><li><a class="lake-chip" href="saltfork/">Salt Fork Lake</a></li><li><a class="lake-chip" href="burroak/">Burr Oak Lake</a></li><li><a class="lake-chip" href="dow/">Dow Lake</a></li><li><a class="lake-chip" href="tappan/">Tappan Lake</a></li><li><a class="lake-chip" href="clendening/">Clendening Lake</a></li><li><a class="lake-chip" href="lakewhite/">Lake White</a></li><li><a class="lake-chip" href="lakerupert/">Lake Rupert</a></li><li><a class="lake-chip" href="jackson/">Jackson Lake</a></li><li><a class="lake-chip" href="wolfrun/">Wolf Run Lake</a></li><li><a class="lake-chip" href="tycoon/">Tycoon Lake</a></li><li><a class="lake-chip" href="lakehope/">Lake Hope</a></li></ul></div>
@@ -395,7 +411,7 @@
         </details>
       </div>
     </section>
-    <script src="js/get-app.js?v=v61-2026-12-22" defer></script>
+    <script src="js/get-app.js?v=v62-2026-12-29" defer></script>
 
     <hr class="divider">
 
@@ -447,7 +463,7 @@
         <a href="whisperwood.html">Whisperwood Vale</a>
         <a href="log">Log</a>
         <a href="about">About</a>
-        <a href="updates" data-updates="2026-12-22">What&rsquo;s new</a>
+        <a href="updates" data-updates="2026-12-29">What&rsquo;s new</a>
         <a href="privacy">Privacy</a>
         <a href="mailto:contact@nightbiteoh.com?subject=Correction">Contact / send a correction</a>
         <button type="button" class="a11y-open" data-a11y-open hidden>Display</button>
@@ -469,24 +485,26 @@
       <p class="disclaimer-short">The Night Bite is unofficial and personal. Not affiliated with ODNR, the City of Columbus, USGS, or the US&nbsp;Army Corps of Engineers.</p>
     </div>
   </footer>
-  <script src="js/refresh.js?v=v61-2026-12-22" defer></script>
-  <script src="js/sw-update.js?v=v61-2026-12-22" defer></script>
-  <script src="js/alerts.js?v=v61-2026-12-22" defer></script>
-  <script src="js/nav.js?v=v61-2026-12-22" defer></script>
-  <script src="js/visits.js?v=v61-2026-12-22" defer></script>
-  <script src="js/lake-picker.js?v=v61-2026-12-22" defer></script>
-  <script src="js/usgs.js?v=v61-2026-12-22" defer></script>
-  <script src="js/home-log.js?v=v61-2026-12-22" defer></script>
-  <script src="js/astro.js?v=v61-2026-12-22" defer></script>
-  <script src="js/night-rules.js?v=v61-2026-12-22" defer></script>
-  <script src="js/conditions.js?v=v61-2026-12-22" defer></script>
-  <script src="js/fold-anchors.js?v=v61-2026-12-22" defer></script>
-  <script src="js/pool-trend.js?v=v61-2026-12-22" defer></script>
-  <script src="js/lake-map-data-piedmont.js?v=v61-2026-12-22" defer></script>
-  <script src="js/hoover-map.js?v=v61-2026-12-22" defer></script>
-  <script src="js/install-tip.js?v=v61-2026-12-22" defer></script>
-  <script src="js/tonight-tools.js?v=v61-2026-12-22" defer></script>
-  <script src="js/a11y.js?v=v61-2026-12-22" defer></script>
+  <script src="js/refresh.js?v=v62-2026-12-29" defer></script>
+  <script src="js/sw-update.js?v=v62-2026-12-29" defer></script>
+  <script src="js/alerts.js?v=v62-2026-12-29" defer></script>
+  <script src="js/nav.js?v=v62-2026-12-29" defer></script>
+  <script src="js/visits.js?v=v62-2026-12-29" defer></script>
+  <script src="js/lake-picker.js?v=v62-2026-12-29" defer></script>
+  <script src="js/usgs.js?v=v62-2026-12-29" defer></script>
+  <script src="js/dam-outflow.js?v=v62-2026-12-29" defer></script>
+  <script src="js/home-log.js?v=v62-2026-12-29" defer></script>
+  <script src="js/log-history.js?v=v62-2026-12-29" defer></script>
+  <script src="js/astro.js?v=v62-2026-12-29" defer></script>
+  <script src="js/night-rules.js?v=v62-2026-12-29" defer></script>
+  <script src="js/conditions.js?v=v62-2026-12-29" defer></script>
+  <script src="js/fold-anchors.js?v=v62-2026-12-29" defer></script>
+  <script src="js/pool-trend.js?v=v62-2026-12-29" defer></script>
+  <script src="js/lake-map-data-piedmont.js?v=v62-2026-12-29" defer></script>
+  <script src="js/hoover-map.js?v=v62-2026-12-29" defer></script>
+  <script src="js/install-tip.js?v=v62-2026-12-29" defer></script>
+  <script src="js/tonight-tools.js?v=v62-2026-12-29" defer></script>
+  <script src="js/a11y.js?v=v62-2026-12-29" defer></script>
 <!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "145e7409a0914c4cb3ccff3fffe4f1f4"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>

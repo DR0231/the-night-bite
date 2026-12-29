@@ -5,6 +5,7 @@
   "review": "draft"
  },
  "strings": {
+  "griggs.04da4bbd": "Dernière lecture enregistrée : 755.64 ft le",
   "griggs.072dc887": ", hausse rapide",
   "griggs.07f6d49b": "points ou plus, c’est Bon,",
   "griggs.09ca55ca": "Partager",
@@ -28,7 +29,6 @@
   "griggs.23a72ab2": "Ou touchez le bouton Installer quand il apparaît.",
   "griggs.243b5959": "Hybrid striped bass : saison, coins, limites, matériel.",
   "griggs.2465d080": "est la jauge USGS du réservoir (°F en premier). Ce n’est pas la température de l’air, ni celle de chaque anse.",
-  "griggs.27e90dfa": "à",
   "griggs.28f3d446": "White bass",
   "griggs.2a7afc2f": "Saugeye",
   "griggs.2d7eeba9": "Ouvrez la",
@@ -47,6 +47,7 @@
   "griggs.4374aaee": "à",
   "griggs.44100b3c": "Les valeurs USGS sont",
   "griggs.44267471": "Ouverture du carnet…",
+  "griggs.4472978d": "Vitesse au ralenti des câbles de sécurité du barrage à la bouée 1, sur la moitié est de la bouée 1 à la bouée 2, de la bouée 2 à la bouée 3, de la bouée 5 à la bouée 6, et de la bouée 7 vers le nord jusqu'à 200 ft au sud de Rt. 161 (code municipal). Vérifié",
   "griggs.45f81cbc": "Touchez « Sur l’écran d’accueil ». Faites défiler le menu si vous ne le voyez pas.",
   "griggs.4f05cd64": "Ajouter au calendrier",
   "griggs.4fd92b42": "Le parc municipal est ouvert de 7 h à 23 h (Columbus Rec and Parks) ; vérifiez les panneaux avant une sortie de nuit. 40 mph le jour, 10 mph du coucher au lever du soleil (code municipal), ralenti à moins de 100 ft de la rive et des ponts. Rive tracée d’après OpenStreetMap, pas pour la navigation.",
@@ -71,10 +72,10 @@
   "griggs.7e750628": ", bateaux de 22 ft maximum, ni scooter des mers, ni bouée tractée, ni baignade, et ralenti à moins de 100 ft de la rive et des ponts (City of Columbus).",
   "griggs.7f9dad89": "Pas de compte, pas de serveur de notifications. Le fichier de calendrier marche sur tout téléphone. Un rappel sur le téléphone demande une autorisation et, sur la plupart des téléphones, l’app ouverte.",
   "griggs.812b4fb5": "ou 3, c’est Moyen, moins c’est Difficile. Un relevé manquant compte 0, et sans tendance du baromètre ni vent, pas de note.",
-  "griggs.846b9026": "Lune",
   "griggs.8550f8b5": "Vous connaissez une boutique ? Dites-le-nous",
   "griggs.8640f7f7": "(757 − niveau)",
   "griggs.86df14bd": ", plus de 18 mph",
+  "griggs.8925a1c4": "L’avis de consommation de poisson de l’Ohio pour 2025 mentionne common carp dans cette eau.",
   "griggs.8ae9ad38": "Vent pas encore chargé",
   "griggs.90468774": "Rampe publique de mise à l’eau",
   "griggs.90471ca5": "provisoires",
@@ -96,9 +97,11 @@
   "griggs.a8d4cf97": ". Stable signifie à moins de",
   "griggs.a9f3ee46": "carte avec rampes de mise à l’eau",
   "griggs.afd68ce0": "Quais à bateaux, accès depuis la rive",
+  "griggs.b01c5932": "Avis de consommation de poisson de l’Ohio",
   "griggs.b2f53719": "inHg ou plus.",
   "griggs.b39d3468": "Hybrid striped bass",
   "griggs.b83bf8c4": "Voir les espèces",
+  "griggs.b866bec5": "Voir la jauge en direct",
   "griggs.bcb46c37": "Carte de pêche ODNR @ 757, rampe municipale, jauge USGS, correction de niveau.",
   "griggs.bfa17ff0": "Pages espèces avec rappels de limites des règles ODNR 2026–27",
   "griggs.c0908888": "Un exemple d’entrée du carnet, marqué",
@@ -120,6 +123,7 @@
   "griggs.dab56284": "Carte du contour de Griggs Reservoir avec des repères pour les rampes publiques et les boutiques d’appâts. Chaque repère est un bouton ci-dessous.",
   "griggs.df406055": "inHg ; rapide signifie",
   "griggs.e13f20bc": "éclairée)",
+  "griggs.e211ba05": "Registres de stockage",
   "griggs.e3e9f874": "Ce soir à",
   "griggs.e5f79aa1": "Installer l’app",
   "griggs.ed4ec706": "Dans Chrome, touchez le menu",
@@ -130,6 +134,7 @@
   "griggs.f82eb2f1": "AM ou PM",
   "griggs.f8aa7552": "Bluegill / sunfish",
   "griggs.f9bb7357": "Annuler le rappel",
+  "griggs.fcb04c68": "Columbus City Code, chapitre 921, ordonnance 0698-2024 (PDF)",
   "griggs.fff94a00": "10 mph du coucher au lever du soleil (code municipal). Le parc municipal est ouvert de 7 h à 23 h ; vérifiez les panneaux avant une sortie de nuit. Source :"
  }
 }

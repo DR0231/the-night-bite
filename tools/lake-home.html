@@ -37,7 +37,7 @@
   <script src="js/clean-url.js"></script>
   <script src="js/a11y-boot.js"></script>
   <link rel="stylesheet" href="css/styles.css">
-  <noscript><style>.glance-actions{display:none}.pool-trend[data-pending]{display:none!important}</style></noscript>
+  <noscript><style>.glance-actions{display:none}.pool-trend[data-pending]{display:none!important}.dam-outflow{display:none!important}</style></noscript>
   <script src="js/lakes-boot.js"></script>
   <script src="js/lakes.js" defer></script>
   <!-- nb:jsonld (tools/build-lake-pages.py) -->
@@ -115,12 +115,12 @@
       <div class="glance-grid">
         <a class="glance-cell" href="https://waterdata.usgs.gov/monitoring-location/USGS-03228400/" target="_blank" rel="noopener" data-cell="pool">
           <span class="glance-label">Lake level</span>
-          <span class="glance-value" data-glance="pool">894.07<span class="glance-unit"> ft</span></span>
-          <span class="glance-sub" data-glance="pool-sub">~0.1 ft above full</span>
+          <span class="glance-value" data-glance="pool">894.02<span class="glance-unit"> ft</span></span>
+          <span class="glance-sub" data-glance="pool-sub">~0.0 ft above full</span>
         </a>
         <a class="glance-cell" href="https://waterdata.usgs.gov/monitoring-location/USGS-03228400/" target="_blank" rel="noopener" data-cell="temp">
           <span class="glance-label">Water temp</span>
-          <span class="glance-value" data-glance="temp">47<span class="glance-unit"> °F</span></span>
+          <span class="glance-value" data-glance="temp">43<span class="glance-unit"> °F</span></span>
           <span class="glance-sub" data-glance="temp-sub">USGS gauge</span>
         </a>
         <a class="glance-cell" href="#conditions" data-cell="sunset" data-sunset-for="2026-12-03">
@@ -134,12 +134,16 @@
           <span class="glance-sub" data-glance="wind-sub">At weather.gov</span>
         </a>
       </div>
-      <p class="glance-stamp" data-glance="stamp">Level and temp last checked <time datetime="2026-12-14T08:00:00.000-05:00">Dec. 14, 8 AM ET</time>, USGS gauge.</p>
+      <p class="glance-stamp" data-glance="stamp">Level and temp last checked <time datetime="2026-12-28T08:00:00.000-05:00">Dec. 28, 8 AM ET</time>, USGS gauge.</p>
     </section>
     <div class="glance-actions" id="glance-actions">
       <button type="button" class="glance-btn" data-act="share" aria-haspopup="dialog" aria-controls="tt-share" aria-describedby="glance-share-note">Share tonight</button>
       <button type="button" class="glance-btn" data-act="remind" aria-haspopup="dialog" aria-controls="tt-remind">Remind me</button>
       <p class="glance-note" id="glance-share-note">Share tonight’s wind, weather, sunset and what’s biting</p>
+    </div>
+    <div class="nb-history" id="nb-history">
+      <div class="nb-history-body" hidden></div>
+      <p class="nb-history-actions"><a class="btn btn-ghost nb-history-log" href="log#catch" data-nb-log>Log a catch here</a></p>
     </div>
     <dialog class="tt-dialog" id="tt-share" aria-labelledby="tt-share-title">
       <h2 id="tt-share-title">Share tonight</h2>
@@ -442,9 +446,9 @@
         <div class="bento-col bento-col-main">
 <section class="bento-card bento-pool" id="pool-snapshot" aria-labelledby="snapshot-title">
         <h2 id="snapshot-title">Pool &amp; temp</h2>
-        <p class="pool-lead" id="correction-line">894.07 ft · 47°F · ~0.1 ft above full pool</p>
+        <p class="pool-lead" id="correction-line">894.02 ft · 43°F · ~0.0 ft above full pool</p>
         <p class="meta" id="correction-checked">
-          Checked: <time datetime="2026-12-14T08:00:00.000-05:00">2026-12-14 08:00 ET</time>.
+          Checked: <time datetime="2026-12-28T08:00:00.000-05:00">2026-12-28 08:00 ET</time>.
           <a href="https://waterdata.usgs.gov/monitoring-location/USGS-03228400/" target="_blank" rel="noopener">Live USGS gauge</a>.
         </p>
         <script src="js/pool-readout.js" defer></script>
@@ -522,11 +526,13 @@
         <div class="water-stat" style="display:none">
           <span class="label" data-for="hoover buckeye oshaughnessy griggs indian delaware madison knox clearfork seneca dillon logan saltfork burroak dow mosquito berlin westbranch pymatuning milton leesville grandlakestmarys caesarcreek cjbrown rockyfork ladue portagelakes mogadore loramie nimisila cowan acton tappan piedmont clendening atwood charlesmill pleasanthill beachcity wingfoot eastbranch guilford highlandtown punderson wellington">Water temp</span>
           <span class="label" data-for="alum deercreek eastfork paintcreek">Outflow temp</span>
-          <span class="value" id="water-temp"><strong>46.9 °F</strong> (8.3 °C)</span>
+          <span class="value" id="water-temp"><strong>42.8 °F</strong> (6.0 °C)</span>
         </div>
         <p class="meta" id="usgs-live-status" style="margin-bottom:0.5rem;margin-top:0.5rem;">
           Provisional snapshot; your browser may refresh it from USGS. Never invented.
         </p>
+        <p class="sr-only" role="status" id="live-say"></p>
+        <p class="meta dam-outflow dam-pending" id="dam-outflow"></p>
         <script src="js/lake-snapshot.js" defer></script>
         <div class="pool-trend" id="pool-trend" hidden data-pending>
           <div class="pool-trend-head">
@@ -564,7 +570,7 @@
             <ul data-for="oshaughnessy">
               <li><strong>Pool</strong> is lake surface elevation (ft NGVD29), not the depth of any hole or channel.</li>
               <li>Full pool here is the City of Columbus dam crest, <strong>848.5 ft</strong>. The ODNR fishing map&rsquo;s depths are based on <strong>847.9 ft</strong>, so contours are off by about <strong>(847.9 − pool)</strong>. If pool is lower, real water is shallower than printed.</li>
-              <li><strong>No public water temp gauge</strong>: the USGS gauge at the dam reads level only, and the City says its reservoir temperatures are not monitored. The temp slot says n/a. Nothing is estimated.</li>
+              <li><strong>No public lake surface temperature gauge</strong>: the USGS pool gauge reads level only. USGS 03220510 at the dam reports water temperature, shown on its own line and not used by the bite rating. The temp slot says n/a for lake surface. Nothing is estimated.</li>
               <li>USGS values are <strong>provisional</strong> (param 62614) and can be revised. <a href="https://waterdata.usgs.gov/monitoring-location/USGS-03220500/" target="_blank" rel="noopener">USGS-03220500</a>.</li>
               <li>City of Columbus drinking-water reservoir: unlimited horsepower, <strong>40 mph</strong> by day and <strong>10 mph from sunset to sunrise</strong>, boats 22 ft or shorter, no personal watercraft, tubing or swimming, and idle speed within 100 ft of shore and bridges (City of Columbus).</li>
             </ul>
@@ -655,21 +661,21 @@
             <ul data-for="mosquito">
               <li><strong>Pool</strong> is lake surface elevation in feet as USGS posts it, not the depth of any hole or channel.</li>
               <li>The ODNR fishing map&rsquo;s depths are based on the <strong>901 ft</strong> normal summer pool (3 ft contours, surveyed 2004). Contours are off by about <strong>(901 − pool)</strong>.</li>
-              <li><strong>No public water temp gauge</strong> on the lake, so the temp slot says n/a. Nothing is estimated.</li>
+              <li><strong>No public lake surface temperature gauge</strong> on the lake, so the temp slot says n/a. USGS reports water temperature below the dam, shown on its own line and not used by the bite rating. Nothing is estimated.</li>
               <li>Lake level comes from USGS gauge 03095000 near Cortland. It is <strong>provisional</strong> and can be revised. <a href="https://waterdata.usgs.gov/monitoring-location/USGS-03095000/" target="_blank" rel="noopener">USGS-03095000</a>.</li>
               <li><strong>No horsepower limit</strong>; no wake within 300 ft of shore, and no skiing, tubing or PWCs north of the SR 88 causeway (ODNR). ODNR notice: road construction at the marina and beach lots since Oct. 3, 2026.</li>
             </ul>
             <ul data-for="berlin">
               <li><strong>Pool</strong> is lake surface elevation in feet as USGS posts it, not the depth of any hole or channel.</li>
               <li>The Corps summer pool is <strong>1,024 ft</strong>, and the lake can swing as much as 20 ft in a year. The ODNR fishing map (10 ft contours, surveyed 1999) labels its pool 832 ft on another datum, so no pool correction is worked out here.</li>
-              <li><strong>No public water temp gauge</strong> on the lake, so the temp slot says n/a. Nothing is estimated.</li>
+              <li><strong>No public lake surface temperature gauge</strong> on the lake, so the temp slot says n/a. USGS reports water temperature below the dam, shown on its own line and not used by the bite rating. Nothing is estimated.</li>
               <li>Lake level comes from USGS gauge 03090000 near Berlin Center. It is <strong>provisional</strong> and can be revised. <a href="https://waterdata.usgs.gov/monitoring-location/USGS-03090000/" target="_blank" rel="noopener">USGS-03090000</a>.</li>
               <li><strong>Bonner Road ramp is closed</strong> for renovation from Sept. 14, 2026 to May 28, 2027 (ODNR). No horsepower limit by day, 10 mph on the whole lake at night. The Corps manual says the German Church Road ramp is dry below 1,009.31 ft.</li>
             </ul>
             <ul data-for="westbranch">
               <li><strong>Pool</strong> is lake surface elevation in feet as USGS posts it, not the depth of any hole or channel.</li>
               <li>The ODNR fishing map&rsquo;s depths are based on the <strong>985.5 ft</strong> summer pool (5 ft contours, surveyed 2010). Contours are off by about <strong>(985.5 − pool)</strong>.</li>
-              <li><strong>No public water temp gauge</strong> on the lake, so the temp slot says n/a. Nothing is estimated.</li>
+              <li><strong>No public lake surface temperature gauge</strong> on the lake, so the temp slot says n/a. USGS reports water temperature below the dam, shown on its own line and not used by the bite rating. Nothing is estimated.</li>
               <li>Lake level comes from USGS gauge 03092450 at Kirwan Reservoir. It is <strong>provisional</strong> and can be revised. <a href="https://waterdata.usgs.gov/monitoring-location/USGS-03092450/" target="_blank" rel="noopener">USGS-03092450</a>.</li>
               <li><strong>Unlimited horsepower</strong>; no wake within 300 ft of shore and everywhere west of the Rock Spring Road causeway (ODNR).</li>
             </ul>
@@ -682,7 +688,7 @@
             <ul data-for="milton">
               <li><strong>Pool</strong> is lake surface elevation in feet as USGS posts it, not the depth of any hole or channel.</li>
               <li>The ODNR fishing map&rsquo;s depths are based on the <strong>948 ft</strong> summer pool (3 ft contours, surveyed 1998). Contours are off by about <strong>(948 − pool)</strong>. ODNR says the fall drawdown usually starts Oct. 15 and takes the lake down about 8 ft; refill starts March 15.</li>
-              <li><strong>No public water temp gauge</strong> on the lake, so the temp slot says n/a. Nothing is estimated.</li>
+              <li><strong>No public lake surface temperature gauge</strong> on the lake, so the temp slot says n/a. USGS reports water temperature below the dam, shown on its own line and not used by the bite rating. Nothing is estimated.</li>
               <li>Lake level comes from USGS gauge 03091000 at Lake Milton. It is <strong>provisional</strong> and can be revised. <a href="https://waterdata.usgs.gov/monitoring-location/USGS-03091000/" target="_blank" rel="noopener">USGS-03091000</a>.</li>
               <li><strong>No horsepower limit</strong> (ODNR). Three lit state park ramps.</li>
             </ul>
@@ -703,7 +709,7 @@
             <ul data-for="caesarcreek">
               <li><strong>Pool</strong> is lake surface elevation in feet as USGS posts it, not the depth of any hole or channel.</li>
               <li>The ODNR fishing map&rsquo;s depths are based on the <strong>849 ft</strong> normal summer pool (10 ft contours, surveyed 1997, revised 2018). Contours are off by about <strong>(849 − pool)</strong>. The Corps lists 846 ft as its winter level.</li>
-              <li><strong>No live water temp.</strong> The Corps posts a temperature profile for Caesar Creek Lake; the latest is dated <time datetime="2026-10-19">Oct. 19, 2026</time>. It is a dated reading, not current, and the bite rating does not use it. <a href="https://www.lrl-wc.usace.army.mil/reports/wq/CCK.html" target="_blank" rel="noopener">USACE Caesar Creek Lake temperature profile</a>.</li>
+              <li><strong>No live lake surface temperature.</strong> The Corps posts a temperature profile for Caesar Creek Lake; the latest is dated <time datetime="2026-10-19">Oct. 19, 2026</time>. It is a dated reading, not current, and the bite rating does not use it. <a href="https://www.lrl-wc.usace.army.mil/reports/wq/CCK.html" target="_blank" rel="noopener">USACE Caesar Creek Lake temperature profile</a>. USGS reports water temperature below the dam, shown on its own line and not used by the bite rating.</li>
               <li>Lake level comes from USGS gauge 03242340 near Wellman. It is <strong>provisional</strong> and can be revised. <a href="https://waterdata.usgs.gov/monitoring-location/USGS-03242340/" target="_blank" rel="noopener">USGS-03242340</a>.</li>
               <li><strong>Unlimited horsepower</strong> (ODNR). No paddlefish may be taken in the lake or within 2,000 ft of it and the dam (2026–27 rules).</li>
             </ul>
@@ -718,7 +724,7 @@
             <ul data-for="cjbrown">
               <li><strong>Pool</strong> is lake surface elevation in feet as USGS posts it, not the depth of any hole or channel.</li>
               <li>The ODNR fishing map&rsquo;s depths are based on the <strong>1012 ft</strong> normal summer pool (5 ft contours, surveyed 1998). Contours are off by about <strong>(1012 − pool)</strong>.</li>
-              <li><strong>No live water temp.</strong> The Corps posts a temperature profile for C.J. Brown Reservoir; the latest is dated <time datetime="2026-10-07">Oct. 7, 2026</time>. It is a dated reading, not current, and the bite rating does not use it. <a href="https://www.lrl-wc.usace.army.mil/reports/wq/CBR.html" target="_blank" rel="noopener">USACE C.J. Brown Reservoir temperature profile</a>.</li>
+              <li><strong>No live lake surface temperature.</strong> The Corps posts a temperature profile for C.J. Brown Reservoir; the latest is dated <time datetime="2026-10-07">Oct. 7, 2026</time>. It is a dated reading, not current, and the bite rating does not use it. <a href="https://www.lrl-wc.usace.army.mil/reports/wq/CBR.html" target="_blank" rel="noopener">USACE C.J. Brown Reservoir temperature profile</a>. USGS reports water temperature below the dam, shown on its own line and not used by the bite rating.</li>
               <li>Lake level comes from USGS gauge 03268090 near Springfield. It is <strong>provisional</strong> and can be revised. <a href="https://waterdata.usgs.gov/monitoring-location/USGS-03268090/" target="_blank" rel="noopener">USGS-03268090</a>.</li>
               <li><strong>Unlimited horsepower</strong> (ODNR). Walleye, saugeye and sauger: 6 a day combined, 15″ minimum (2026–27 rules).</li>
             </ul>
@@ -773,7 +779,7 @@
               <li><strong>No public lake level gauge.</strong> No USGS or Corps gauge posts Cowan Lake&rsquo;s level, so the pool line says so instead of a number.</li>
               <li>The <a href="https://dam.assets.ohio.gov/image/upload/ohiodnr.gov/documents/wildlife/maps/cowanlake2.pdf" target="_blank" rel="noopener">ODNR fishing map</a> is drawn at <strong>960 ft</strong>. Without a gauge there is no live contour correction.</li>
               <li><strong>No public temperature gauge on this water</strong>, so the temp slot says n/a. Nothing is estimated.</li>
-              <li><strong>Drawdown.</strong> ODNR: the lake is being drawn down 13.5 ft from Nov. 1, 2026 for dam work, with construction from early 2027 to spring 2028 and a refill target of summer 2028. Map depths read about 13.5 ft deeper than the water.</li>
+              <li><strong>Drawdown.</strong> ODNR: the lake is being drawn down 13.5 ft from Nov. 1, 2026 for dam work, with construction from early 2027 to spring 2028 and a refill target of summer 2028. Map depths read about 13.5 ft deeper than the water. ODNR says all docks and fishing piers are removed and stored on land for the drawdown, and the marina is closed (<a href="https://ohiodnr.gov/business-and-industry/business-opportunities/improvement-projects/cowan-lake-dam-rehabilitation" target="_blank" rel="noopener">ODNR, Cowan Lake Dam Rehabilitation</a>).</li>
               <li><strong>10 hp limit</strong> (ODNR). Bass 5 a day, 15″ minimum (2026–27 rules).</li>
               <li><strong>Bass rule change coming.</strong> Today Cowan Lake bass are 5 a day with a 15″ minimum (2026–27 rules). The Ohio Wildlife Council voted on <time datetime="2026-10-28">Oct. 28, 2026</time> to drop that rule; from <time datetime="2027-03-01">March 1, 2027</time> Cowan Lake goes to the statewide 5 a day, 12″ minimum (<a href="https://ohiodnr.gov/discover-and-learn/safety-conservation/about-ODNR/news/ohios-spring-2027-turkey-hunting-seasons-updated-bass-fishing-regulations-approved-by-wildlife-council" target="_blank" rel="noopener">ODNR news release</a>).</li>
             </ul>
@@ -858,7 +864,7 @@
               <li><strong>No public lake level gauge.</strong> No USGS or Corps gauge posts Guilford Lake&rsquo;s level, so the pool line says so instead of a number.</li>
               <li>The ODNR fishing map is drawn at <strong>1090 ft</strong>. Without a gauge there is no live contour correction.</li>
               <li><strong>No public temperature gauge on this water</strong>, so the temp slot says n/a. Nothing is estimated.</li>
-              <li><strong>Dam work drawdown.</strong> ODNR&rsquo;s Nov. 3, 2026 update: the lake is about 20 ft below normal pool at full drawdown for dam rehabilitation; refill may start before the end of 2026 and should finish in spring 2027, weather permitting. Map depths read about 20 ft deeper than the water. The construction site is closed; fishing is allowed outside it, no swimming, and no vehicles on the dry lakebed.</li>
+              <li><strong>Dam work drawdown.</strong> ODNR&rsquo;s <time datetime="2026-12-18">Dec. 18, 2026</time> update: the lake is in an interim refill stage after the 20 ft drawdown, so the water will begin to rise somewhat. Full refill waits until monitoring equipment due in early January 2027 is in place and ODNR Dam Safety approves it, with refill finished in spring 2027, weather permitting. Map depths read deeper than the water. The construction site is closed; fishing is allowed outside it, no swimming, and no vehicles on the dry lakebed. ODNR says the lake level could change rapidly and all ice should be considered unsafe and avoided. No waterfowl hunting this year during dam construction.</li>
               <li><strong>10 hp limit</strong> (ODNR). Bass 3 a day under a 14″ to 20″ slot (2026–27 rules).</li>
               <li><strong>Bass rule change coming.</strong> Today Guilford Lake bass are 3 a day: no more than 2 under 14″ and 1 at 20″ or longer, none from 14″ to 20″ (2026–27 rules). The Ohio Wildlife Council voted on <time datetime="2026-10-28">Oct. 28, 2026</time> to drop that rule; from <time datetime="2027-03-01">March 1, 2027</time> Guilford Lake goes to the statewide 5 a day, 12″ minimum (<a href="https://ohiodnr.gov/discover-and-learn/safety-conservation/about-ODNR/news/ohios-spring-2027-turkey-hunting-seasons-updated-bass-fishing-regulations-approved-by-wildlife-council" target="_blank" rel="noopener">ODNR news release</a>).</li>
             </ul>
@@ -1349,7 +1355,7 @@
         <p data-for="mogadore">City of Akron reservoir managed for fishing by ODNR Wildlife: electric motors only, no external fuel tanks. No bank fishing within 500 ft of the dam, on the bridges or in the Ranfield Rd, Congress Lake Rd and SR 43 rights of way. Shoreline traced from OpenStreetMap, not for navigation.</p>
         <p data-for="loramie">Lake Loramie State Park hours are 6 a.m. to 11 p.m.; ODNR allows legitimate recreation, like fishing, outside those hours. No horsepower limit, but no wake except the speed zone at the west end; no skiing or tubing. Ramps and access sites from ODNR&rsquo;s boating list are pinned. Shoreline traced from OpenStreetMap, not for navigation.</p>
         <p data-for="nimisila">ODNR: Nimisila Reservoir is being temporarily drawn down from November 2026 through Spring 2027 to facilitate investigations and inspections of the earthen embankments, so depths on the map read deeper than the water now. ODNR says boat ramps are being rendered unusable. Electric motors only. The four ramps in ODNR&rsquo;s boating list are pinned. Shoreline traced from OpenStreetMap, not for navigation.</p>
-        <p data-for="cowan">DRAWDOWN: ODNR is lowering Cowan Lake 13.5 ft from Nov. 1, 2026 for dam work, through spring 2028; map depths read deeper than the water, and ramps close when the water is too low. Cowan Lake State Park hours are 6 a.m. to 11 p.m.; ODNR allows legitimate recreation, like fishing, outside those hours. 10 hp limit. Shoreline traced from OpenStreetMap, not for navigation.</p>
+        <p data-for="cowan">DRAWDOWN: ODNR is lowering Cowan Lake 13.5 ft from Nov. 1, 2026 for dam work, through spring 2028; map depths read deeper than the water, ramps will most likely be unusable once the lake drops, and ODNR says all docks and fishing piers are removed for the drawdown. Cowan Lake State Park hours are 6 a.m. to 11 p.m.; ODNR allows legitimate recreation, like fishing, outside those hours. 10 hp limit. Shoreline traced from OpenStreetMap, not for navigation.</p>
         <p data-for="acton">Any motor size, but boats over 10 hp must stay at no wake speed (ODNR). One five lane ramp; the marina is on the west side. ODNR&rsquo;s Hueston Woods page posts no park hours. Shoreline traced from OpenStreetMap, not for navigation.</p>
         <p data-for="tappan">Muskingum Watershed Conservancy District lake: MWCD areas close 11 p.m. to 6 a.m. except to people fishing, hunting or boating (rule 1.13). 399 hp limit. MWCD lists two public launch ramps, two kayak launches and two accessible fishing piers; the ramps in ODNR&rsquo;s boating list and the marina are pinned. Shoreline traced from OpenStreetMap, not for navigation.</p>
         <p data-for="piedmont">Muskingum Watershed Conservancy District lake: MWCD areas close 11 p.m. to 6 a.m. except to people fishing, hunting or boating (rule 1.13). 10 hp limit. MWCD lists two public launch ramps, two kayak launches and a fishing pier at the Reynolds Rd ramp; trotlines and floatlines only in sections 11 and 12 of Kirkwood Township. Shoreline traced from OpenStreetMap, not for navigation.</p>
@@ -1359,11 +1365,11 @@
         <p data-for="pleasanthill">Muskingum Watershed Conservancy District lake: MWCD areas close 11 p.m. to 6 a.m. except to people fishing, hunting or boating (rule 1.13). Unlimited horsepower (MWCD). One public launch ramp at Pleasant Hill Marina, two accessible kayak ramps and two accessible fishing piers (MWCD); Mohican State Park is on the south shore (ODNR). Shoreline traced from OpenStreetMap, not for navigation.</p>
         <p data-for="beachcity">Muskingum Watershed Conservancy District lake: MWCD areas close 11 p.m. to 6 a.m. except to people fishing, hunting or boating (rule 1.13). No public boat ramp (MWCD, USACE); USACE points anglers to the Beach City Lake Day Use Area and below the dam, which is pinned. Shoreline traced from OpenStreetMap, not for navigation.</p>
         <p data-for="wingfoot">Wingfoot Lake State Park and Wildlife Area: park hours 6 a.m. to 11 p.m.; ODNR allows legitimate recreation, like fishing, outside those hours. Any motor, idle speed only, no wake. ODNR lists two launches, northeast through the state park and northwest from Farr Ln; the northeast one, the accessible pier and the paddle dock from ODNR&rsquo;s map layer are pinned. Shoreline traced from OpenStreetMap, not for navigation.</p>
-        <p data-for="eastbranch">City of Akron water supply reservoir; Headwaters Park is leased to Geauga Park District and open 6 a.m. to 11 p.m. Electric motors only, 1.5 hp or less at the park launch. No bank fishing or wading north of US 322, nor on the east shore south of US 322 down to and including the dam (OAC 1501:31-13-07). The east shore and the islands are preserves. Shoreline traced from OpenStreetMap, not for navigation.</p>
-        <p data-for="guilford">DAM WORK: ODNR has Guilford Lake about 20 ft below normal pool for dam rehabilitation, with refill planned to finish in spring 2027; map depths read deeper than the water and the construction site is closed. Park hours 6 a.m. to 11 p.m.; ODNR allows legitimate recreation, like fishing, outside those hours. 10 hp limit. The three state park ramps in ODNR&rsquo;s boating list are pinned. Shoreline traced from OpenStreetMap, not for navigation.</p>
+        <p data-for="eastbranch">City of Akron water supply reservoir; Headwaters Park is leased to Geauga Park District and open 6 a.m. to 11 p.m.; fishing is not permitted while the park is closed. Electric motors only, 1.5 hp or less at the park launch. No bank fishing or wading north of US 322, nor on the east shore south of US 322 down to and including the dam (OAC 1501:31-13-07). The east shore and the islands are preserves. Shoreline traced from OpenStreetMap, not for navigation.</p>
+        <p data-for="guilford">DAM WORK: ODNR&rsquo;s Dec. 18, 2026 update says Guilford Lake is in an interim refill stage after the 20 ft drawdown, with full refill finished in spring 2027, weather permitting; map depths read deeper than the water, the construction site is closed, and ODNR says all ice should be considered unsafe and avoided. Park hours 6 a.m. to 11 p.m.; ODNR allows legitimate recreation, like fishing, outside those hours. 10 hp limit. The three state park ramps in ODNR&rsquo;s boating list are pinned. Shoreline traced from OpenStreetMap, not for navigation.</p>
         <p data-for="highlandtown">Highlandtown Wildlife Area: 10 hp limit (OAC 1501:47-5-03). The two wildlife area ramps in ODNR&rsquo;s boating list are pinned. ODNR&rsquo;s pages post no hours for the wildlife area; follow posted signs. Shoreline traced from OpenStreetMap, not for navigation.</p>
         <p data-for="punderson">Punderson State Park: park hours 6 a.m. to 11 p.m.; ODNR allows legitimate recreation, like fishing, outside those hours. Electric motors only, one launch ramp. A natural kettle lake with three deep holes, 57 ft at most. Shoreline traced from OpenStreetMap, not for navigation.</p>
-        <p data-for="wellington">Village of Wellington water supply reservoir with an ODNR fishing agreement: paddle craft and electric motors only, boats up to 23 ft. Public access sunrise to sunset daily (ODNR). The launch and parking lot off Jones Rd is pinned. Shoreline traced from OpenStreetMap, not for navigation.</p>
+        <p data-for="wellington">Village of Wellington water supply reservoir with an ODNR fishing agreement: paddle craft and electric motors only, boats up to 23 ft. The Village of Wellington opens the reservoir half an hour before sunup and closes it half an hour after sunset, and watercraft must be off the water overnight. The launch and parking lot off Jones Rd is pinned. Shoreline traced from OpenStreetMap, not for navigation.</p>
         <p data-for="kiser">Kiser Lake State Park: park hours 6 a.m. to 11 p.m.; ODNR allows legitimate recreation, like fishing, outside those hours. No motors on the lake. The boat ramp, three small launch areas and the marina from ODNR&rsquo;s boating layer are pinned. Shoreline traced from OpenStreetMap, not for navigation.</p>
         <p data-for="hargus">A.W. Marion State Park: park hours 6 a.m. to 11 p.m.; ODNR allows legitimate recreation, like fishing, outside those hours. Electric motors and hand powered boats only. The one launch ramp and the marina are pinned. Shoreline traced from OpenStreetMap, not for navigation.</p>
         <p data-for="stonelick">Stonelick State Park: park hours 6 a.m. to 11 p.m.; ODNR allows legitimate recreation, like fishing, outside those hours. Electric motors and hand powered boats only. The ramp, the campground hand launch and the accessible pier by the dam are pinned. Shoreline traced from OpenStreetMap, not for navigation.</p>
@@ -1420,7 +1426,9 @@
   <script src="js/visits.js" defer></script>
   <script src="js/lake-picker.js" defer></script>
   <script src="js/usgs.js" defer></script>
+  <script src="js/dam-outflow.js" defer></script>
   <script src="js/home-log.js" defer></script>
+  <script src="js/log-history.js" defer></script>
   <script src="js/astro.js" defer></script>
   <script src="js/night-rules.js" defer></script>
   <script src="js/conditions.js" defer></script>

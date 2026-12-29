@@ -56,6 +56,10 @@
   var CWMS = !!(LP && LP.src === "cwms");
   var OUTFLOW = (LP && LP.outflow) || null;   // Corps outflow water temperature, labelled outflow
   var PROFILE = (LP && LP.profile) || null;   // Corps temperature profile only (dated, not live)
+  function damTemp() {
+    var d = LS && LS.dam && LS.dam[pageLake()];
+    return !!(d && d.temp);
+  }
   var GAUGE_URL = (LP && LP.gaugeUrl) ||
     "https://waterdata.usgs.gov/monitoring-location/USGS-03228400/";
   var LS = window.NightBiteLakes;
@@ -230,6 +234,22 @@
     return true;
   }
 
+
+  var saidLive = false, saidFail = false;
+  function sayLive(kind) {
+    var el = document.getElementById("live-say");
+    if (!el) return;
+    if (kind === "live") {
+      if (saidLive) return;
+      saidLive = true;
+      el.textContent = "Live gauge reading updated.";
+    } else if (kind === "fail") {
+      if (saidFail) return;
+      saidFail = true;
+      el.textContent = "Live gauge refresh failed.";
+    }
+  }
+
   var hadLive = false;
   var SAVE_KEY = LK ? LK.key("nb-usgs-last") : "nb-usgs-last";
   // which gauge a saved reading came from: a deploy that moves a lake to another gauge or parameter drops the old one
@@ -254,6 +274,7 @@
     if (!at) return false;
     if (lineEl) lineEl.setAttribute("data-source", src);
     if (failed) {
+      sayLive("fail");
       if (statusEl) statusEl.innerHTML = 'Live refresh failed, check <a href="' + GAUGE_URL + '" target="_blank" rel="noopener">' + SRC_NAME +
         '</a>. Showing the reading from ' + (OFF ? OFF.when(at) : formatEt(at.toISOString())) + '.';
       if (lineEl) lineEl.setAttribute("data-refresh-failed", "1");
@@ -282,12 +303,14 @@
         return;
       }
       // a failed auto refresh keeps the last live reading on screen (still within 6 hours)
+      sayLive("fail");
       if (statusEl) statusEl.innerHTML = 'Refresh failed, check <a href="' + GAUGE_URL + '" target="_blank" rel="noopener">' + SRC_NAME + '</a>. Showing the last reading.';   // pg.refresh_failed_short
       if (lineEl) lineEl.setAttribute("data-refresh-failed", "1");
       return;
     }
     // USGS or the Corps blocked or down: keep the last reading with its time, never blank the card
     if (showSaved(true)) return;
+    sayLive("fail");
     unavailable("unavailable, check " + SRC_NAME);
   }
 
@@ -332,6 +355,7 @@
           if (!temp) writeTemp(null, oldTemp);
           shareTemp(temp ? cToF(temp.value) : null, temp ? temp.dateTime : null);
           hadLive = true;
+          sayLive("live");
           if (OFF) OFF.save(SAVE_KEY, { pool: pool, temp: temp, out: out, g: GAUGE_ID });
           if (lineEl) { lineEl.removeAttribute("data-offline"); lineEl.removeAttribute("data-refresh-failed"); lineEl.setAttribute("data-source", "live"); }
           if (OFF && OFF.isOffline() && statusEl) {
@@ -348,6 +372,8 @@
           }
           if (!PARAM_TEMP && OUTFLOW && out && statusEl) {
             statusEl.textContent += " USACE outflow temp updated; it is not lake surface temperature.";   // pg.live_pool_out, one node
+          } else if (!PARAM_TEMP && damTemp() && statusEl) {
+            statusEl.textContent += " No public lake surface temperature gauge on this lake.";   // pg.live_pool_surface, one node
           } else if (!PARAM_TEMP && PROFILE && statusEl) {
             statusEl.textContent += " No live water temp; the Corps posts a temperature profile.";   // pg.live_pool_prof, one node
           } else if (!PARAM_TEMP && !OUTFLOW && statusEl) {
@@ -374,6 +400,7 @@
           // the gauge's newest level is older than 6 hours: show it plainly as the last reading, never as live
           applyPoolAndTemp(oldPool, oldTemp && near(oldTemp, oldPool) ? oldTemp : null, null);
           if (lineEl) { lineEl.removeAttribute("data-offline"); lineEl.removeAttribute("data-refresh-failed"); lineEl.setAttribute("data-source", "old"); }
+          sayLive("fail");
           if (statusEl) {
             statusEl.innerHTML = '<span>No new reading in 6 hours, check</span> <a href="' + GAUGE_URL + '" target="_blank" rel="noopener">' + SRC_NAME +   // pg.no_new_6h
               '</a>. <span>Showing the reading from ' + (OFF ? OFF.when(new Date(msOf(oldPool))) : formatEt(oldPool.dateTime)) + '.</span>';   // pg.showing_from

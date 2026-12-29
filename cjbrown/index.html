@@ -34,12 +34,12 @@
   <link rel="preload" href="assets/fonts/pixelify-sans-latin.woff2?v=9c367c6a9e26" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/night-bite-pixel-regular.woff2?v=1458fee0d42d" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/source-serif-4-latin.woff2?v=88c3215f1779" as="font" type="font/woff2" crossorigin>
-  <script src="js/clean-url.js?v=v61-2026-12-22"></script>
-  <script src="js/a11y-boot.js?v=v61-2026-12-22"></script>
-  <link rel="stylesheet" href="css/styles.css?v=v61-2026-12-22">
-  <noscript><style>.glance-actions{display:none}.pool-trend[data-pending]{display:none!important}</style></noscript>
-  <script src="js/lakes-boot.js?v=v61-2026-12-22"></script>
-  <script src="js/lakes.js?v=v61-2026-12-22" defer></script>
+  <script src="js/clean-url.js?v=v62-2026-12-29"></script>
+  <script src="js/a11y-boot.js?v=v62-2026-12-29"></script>
+  <link rel="stylesheet" href="css/styles.css?v=v62-2026-12-29">
+  <noscript><style>.glance-actions{display:none}.pool-trend[data-pending]{display:none!important}.dam-outflow{display:none!important}</style></noscript>
+  <script src="js/lakes-boot.js?v=v62-2026-12-29"></script>
+  <script src="js/lakes.js?v=v62-2026-12-29" defer></script>
   <!-- nb:jsonld (tools/build-lake-pages.py) -->
   <script type="application/ld+json">
   [{"@context": "https://schema.org", "@type": "WebPage", "@id": "https://nightbiteoh.com/cjbrown/#webpage", "url": "https://nightbiteoh.com/cjbrown/", "name": "C.J. Brown Reservoir Fishing: Level, Ramps, Rules", "isPartOf": {"@id": "https://nightbiteoh.com/#website"}, "about": {"@type": "Reservoir", "name": "C.J. Brown Reservoir"}, "dateModified": "2026-11-09", "inLanguage": "en-US", "breadcrumb": {"@id": "https://nightbiteoh.com/cjbrown/#breadcrumb"}}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "@id": "https://nightbiteoh.com/cjbrown/#breadcrumb", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://nightbiteoh.com/"}, {"@type": "ListItem", "position": 2, "name": "C.J. Brown Reservoir", "item": "https://nightbiteoh.com/cjbrown/"}]}]
@@ -65,14 +65,14 @@
           <li class="nav-extra nav-ww"><a href="whisperwood.html">Whisperwood Vale</a></li>
           <li class="nav-extra"><a href="log">Log</a></li>
           <li class="nav-extra"><a href="about">About</a></li>
-          <li class="nav-extra"><a href="updates" data-updates="2026-12-22">What&rsquo;s new</a></li>
+          <li class="nav-extra"><a href="updates" data-updates="2026-12-29">What&rsquo;s new</a></li>
           <li class="nav-more-item nav-more-desk">
             <button type="button" class="nav-more-btn" aria-expanded="false" aria-controls="nav-more-panel">More</button>
             <div id="nav-more-panel" class="nav-more-panel" hidden>
               <a href="whisperwood.html">Whisperwood Vale</a>
               <a href="log">Log</a>
               <a href="about">About</a>
-              <a href="updates" data-updates="2026-12-22">What&rsquo;s new</a>
+              <a href="updates" data-updates="2026-12-29">What&rsquo;s new</a>
               <span class="nav-guides-label">Guides</span>
               <a class="nav-guide" href="drawdown">Winter drawdowns</a>
               <a class="nav-guide" href="night">Night access</a>
@@ -103,7 +103,7 @@
     <!-- /nb:night-rules -->
     </section>
 
-    <section class="glance" id="glance" aria-labelledby="glance-title" data-baked="snapshot">
+    <section class="glance" id="glance" aria-labelledby="glance-title" data-baked="nosnap">
       <!-- baked by tools/glance_bake.py from this page's pool card; js/glance.js keeps it current -->
       <div class="glance-head">
         <h2 class="glance-title" id="glance-title">Tonight at a glance</h2>
@@ -113,10 +113,10 @@
         </a>
       </div>
       <div class="glance-grid">
-        <a class="glance-cell" href="https://waterdata.usgs.gov/monitoring-location/USGS-03268090/" target="_blank" rel="noopener" data-cell="pool">
+        <a class="glance-cell" href="https://waterdata.usgs.gov/monitoring-location/USGS-03268090/" target="_blank" rel="noopener" data-cell="pool" data-empty>
           <span class="glance-label">Lake level</span>
-          <span class="glance-value" data-glance="pool">1009.89<span class="glance-unit"> ft</span></span>
-          <span class="glance-sub" data-glance="pool-sub">~2.1 ft below full</span>
+          <span class="glance-value glance-state" data-glance="pool">Check gauge</span>
+          <span class="glance-sub" data-glance="pool-sub">USGS gauge</span>
         </a>
         <a class="glance-cell" href="https://www.lrl-wc.usace.army.mil/reports/wq/CBR.html" target="_blank" rel="noopener" data-cell="temp" data-empty>
           <span class="glance-label">Water temp</span>
@@ -134,12 +134,16 @@
           <span class="glance-sub" data-glance="wind-sub">At weather.gov</span>
         </a>
       </div>
-      <p class="glance-stamp" data-glance="stamp">Level last checked <time datetime="2026-11-09T18:45:00-05:00">Nov. 9, 6:45 PM ET</time>, USGS gauge.</p>
+      <p class="glance-stamp" data-glance="stamp">Last saved <time datetime="2026-11-09T18:45:00-05:00">Nov. 9, 6:45 PM ET</time>, too old to show as current. Tap Lake level for the live USGS gauge.</p>
     </section>
     <div class="glance-actions" id="glance-actions">
       <button type="button" class="glance-btn" data-act="share" aria-haspopup="dialog" aria-controls="tt-share" aria-describedby="glance-share-note">Share tonight</button>
       <button type="button" class="glance-btn" data-act="remind" aria-haspopup="dialog" aria-controls="tt-remind">Remind me</button>
       <p class="glance-note" id="glance-share-note">Share tonight’s wind, weather, sunset and what’s biting</p>
+    </div>
+    <div class="nb-history" id="nb-history">
+      <div class="nb-history-body" hidden></div>
+      <p class="nb-history-actions"><a class="btn btn-ghost nb-history-log" href="log#catch" data-nb-log>Log a catch here</a></p>
     </div>
     <dialog class="tt-dialog" id="tt-share" aria-labelledby="tt-share-title">
       <h2 id="tt-share-title">Share tonight</h2>
@@ -182,7 +186,7 @@
       <summary><h2 class="qf-title">Quick facts</h2><span class="qf-checked">Facts checked <time datetime="2026-11-09">Nov. 9, 2026</time></span></summary>
       <div class="how-to-read-body">
         <dl class="qf-list">
-          <div><dt>Motors and speed</dt><dd data-nb-rule>No horsepower limit (ODNR).</dd></div>
+          <div><dt>Motors and speed</dt><dd data-nb-rule>No horsepower limit (ODNR).<br><span class="qf-wake">ODNR's park map marks a no wake area on the upper lake near the campground. Follow the posted buoys. Checked <time datetime="2026-12-29">Dec. 29, 2026</time>. Source: <a href="https://dam.assets.ohio.gov/image/upload/ohiodnr.gov/documents/parks/parkmaps/buckcreekparkmap.pdf" target="_blank" rel="noopener">ODNR, Buck Creek park map (PDF)</a>.</span></dd></div>
           <div><dt>Ramps and access</dt><dd>Five lane launch ramp near the park office, a marina ramp with fuel, and north end and Corps ramps (ODNR).</dd></div>
           <div><dt>Normal pool</dt><dd>Summer pool is 1,012 ft, the level the ODNR fishing map is drawn at. Live level: <a href="https://waterdata.usgs.gov/monitoring-location/USGS-03268090/" target="_blank" rel="noopener">USGS gauge 03268090</a>.</dd></div>
           <div><dt>Night rules</dt><dd data-nb-rule>10 mph from sunset to sunrise (state rule). State park hours are 7 a.m. to 11 p.m.; ODNR allows legitimate recreation, like fishing, outside those hours. Source: <a href="https://ohiodnr.gov/go-and-do/plan-a-visit/find-a-property/buck-creek-state-park" target="_blank" rel="noopener">ODNR, Buck Creek State Park</a>.</dd></div>
@@ -198,11 +202,11 @@
         <div class="bento-col bento-col-main">
 <section class="bento-card bento-pool" id="pool-snapshot" aria-labelledby="snapshot-title">
         <h2 id="snapshot-title">Pool &amp; temp</h2>
-        <p class="pool-lead" id="correction-line">1009.89 ft · Corps profile Oct. 7 · ~2.1 ft below full pool</p>
+        <p class="pool-lead" id="correction-line">Check the live gauge</p>
         <p class="meta" id="correction-checked">
-          Checked: <time datetime="2026-11-09T18:45:00-05:00">2026-11-09 18:45 ET</time>. <a href="https://waterdata.usgs.gov/monitoring-location/USGS-03268090/" target="_blank" rel="noopener">Live USGS gauge</a>.
+          Last saved reading: 1009.89 ft on <time datetime="2026-11-09T18:45:00-05:00">Nov. 9, 6:45 PM ET</time>. <a href="https://waterdata.usgs.gov/monitoring-location/USGS-03268090/" target="_blank" rel="noopener">Live USGS gauge</a>.
         </p>
-        <script src="js/pool-readout.js?v=v61-2026-12-22" defer></script>
+        <script src="js/pool-readout.js?v=v62-2026-12-29" defer></script>
         <figure class="pool-chart pool-chart-1x">
           <button type="button" class="pool-chart-open" id="map-open" aria-haspopup="dialog" aria-controls="hoover-map">
             <img src="assets/cjbrown-pool-chart.png?v=eceead6f049f" alt="" width="81" height="96" data-for="cjbrown" loading="lazy" decoding="async">
@@ -215,12 +219,14 @@
           <div class="how-to-read-body">
         <div class="water-stat" style="display:none">
           <span class="label" data-for="cjbrown">Water temp</span>
-          <span class="value" id="water-temp">No live water temp</span>
+          <span class="value" id="water-temp">No public lake surface temperature gauge</span>
         </div>
         <p class="meta" id="usgs-live-status" style="margin-bottom:0.5rem;margin-top:0.5rem;">
-          Provisional snapshot; your browser may refresh it from USGS. No live water temp; the Corps posts a temperature profile. Never invented.
+          Provisional snapshot; your browser may refresh it from USGS. No public lake surface temperature gauge on this lake. Never invented.
         </p>
-        <script src="js/lake-snapshot.js?v=v61-2026-12-22" defer></script>
+        <p class="sr-only" role="status" id="live-say"></p>
+        <p class="meta dam-outflow dam-pending" id="dam-outflow"></p>
+        <script src="js/lake-snapshot.js?v=v62-2026-12-29" defer></script>
         <div class="pool-trend" id="pool-trend" hidden data-pending>
           <div class="pool-trend-head">
             <span class="pool-trend-label">Pool, last 7 days</span>
@@ -235,7 +241,7 @@
             <ul data-for="cjbrown">
               <li><strong>Pool</strong> is lake surface elevation in feet as USGS posts it, not the depth of any hole or channel.</li>
               <li>The ODNR fishing map&rsquo;s depths are based on the <strong>1012 ft</strong> normal summer pool (5 ft contours, surveyed 1998). Contours are off by about <strong>(1012 − pool)</strong>.</li>
-              <li><strong>No live water temp.</strong> The Corps posts a temperature profile for C.J. Brown Reservoir; the latest is dated <time datetime="2026-10-07">Oct. 7, 2026</time>. It is a dated reading, not current, and the bite rating does not use it. <a href="https://www.lrl-wc.usace.army.mil/reports/wq/CBR.html" target="_blank" rel="noopener">USACE C.J. Brown Reservoir temperature profile</a>.</li>
+              <li><strong>No live lake surface temperature.</strong> The Corps posts a temperature profile for C.J. Brown Reservoir; the latest is dated <time datetime="2026-10-07">Oct. 7, 2026</time>. It is a dated reading, not current, and the bite rating does not use it. <a href="https://www.lrl-wc.usace.army.mil/reports/wq/CBR.html" target="_blank" rel="noopener">USACE C.J. Brown Reservoir temperature profile</a>. USGS reports water temperature below the dam, shown on its own line and not used by the bite rating.</li>
               <li>Lake level comes from USGS gauge 03268090 near Springfield. It is <strong>provisional</strong> and can be revised. <a href="https://waterdata.usgs.gov/monitoring-location/USGS-03268090/" target="_blank" rel="noopener">USGS-03268090</a>.</li>
               <li><strong>Unlimited horsepower</strong> (ODNR). Walleye, saugeye and sauger: 6 a day combined, 15″ minimum (2026–27 rules).</li>
             </ul>
@@ -340,10 +346,10 @@
       </section>
         </div>
       </div>
-      <script src="js/bait-nearby.js?v=v61-2026-12-22" defer></script>
+      <script src="js/bait-nearby.js?v=v62-2026-12-29" defer></script>
 
     </div>
-    <script src="js/glance.js?v=v61-2026-12-22" defer></script>
+    <script src="js/glance.js?v=v62-2026-12-29" defer></script>
 
 
 
@@ -352,6 +358,7 @@
       <h2 id="more-waters-title">Species and more waters</h2>
       <h3 class="lake-links-label">Species pages for this water</h3>
       <ul class="lake-chips"><li><a class="lake-chip" href="species/walleye">Walleye</a></li><li><a class="lake-chip" href="species/saugeye">Saugeye</a></li><li><a class="lake-chip" href="species/muskellunge">Muskellunge</a></li><li><a class="lake-chip" href="species/largemouth-bass">Largemouth bass</a></li><li><a class="lake-chip" href="species/smallmouth-bass">Smallmouth bass</a></li><li><a class="lake-chip" href="species/white-bass">White bass</a></li><li><a class="lake-chip" href="species/black-crappie">Black crappie</a></li><li><a class="lake-chip" href="species/white-crappie">White crappie</a></li><li><a class="lake-chip" href="species/bluegill">Bluegill / sunfish</a></li><li><a class="lake-chip" href="species/channel-catfish">Channel catfish</a></li></ul>
+      <p class="meta lake-links-note">Ohio&rsquo;s 2025 fish consumption advisory lists common carp at this water. <a href="https://odh.ohio.gov/wps/wcm/connect/gov/cd619fce-6bcb-4e15-9bf4-8d4d50e4155f/BEHRP-FC-Advisory-Booklet-2026-12042026-ADA.pdf?MOD=AJPERES&amp;CONVERT_TO=url&amp;CACHEID=ROOTWORKSPACE.Z18_JQGCH4S04P41206HNUKVF31000-cd619fce-6bcb-4e15-9bf4-8d4d50e4155f-q9m3o4v" target="_blank" rel="noopener">Ohio fish consumption advisory</a></p>
       <details class="how-to-read lake-links-more">
         <summary>More waters in Southwest Ohio</summary>
         <div class="how-to-read-body"><ul class="lake-chips"><li><a class="lake-chip" href="caesarcreek/">Caesar Creek Lake</a></li><li><a class="lake-chip" href="eastfork/">East Fork Lake</a></li><li><a class="lake-chip" href="rockyfork/">Rocky Fork Lake</a></li><li><a class="lake-chip" href="paintcreek/">Paint Creek Lake</a></li><li><a class="lake-chip" href="cowan/">Cowan Lake</a></li><li><a class="lake-chip" href="acton/">Acton Lake</a></li><li><a class="lake-chip" href="stonelick/">Stonelick Lake</a></li><li><a class="lake-chip" href="grant/">Grant Lake</a></li></ul></div>
@@ -394,7 +401,7 @@
         </details>
       </div>
     </section>
-    <script src="js/get-app.js?v=v61-2026-12-22" defer></script>
+    <script src="js/get-app.js?v=v62-2026-12-29" defer></script>
 
     <hr class="divider">
 
@@ -446,7 +453,7 @@
         <a href="whisperwood.html">Whisperwood Vale</a>
         <a href="log">Log</a>
         <a href="about">About</a>
-        <a href="updates" data-updates="2026-12-22">What&rsquo;s new</a>
+        <a href="updates" data-updates="2026-12-29">What&rsquo;s new</a>
         <a href="privacy">Privacy</a>
         <a href="mailto:contact@nightbiteoh.com?subject=Correction">Contact / send a correction</a>
         <button type="button" class="a11y-open" data-a11y-open hidden>Display</button>
@@ -468,24 +475,26 @@
       <p class="disclaimer-short">The Night Bite is unofficial and personal. Not affiliated with ODNR, the City of Columbus, USGS, or the US&nbsp;Army Corps of Engineers.</p>
     </div>
   </footer>
-  <script src="js/refresh.js?v=v61-2026-12-22" defer></script>
-  <script src="js/sw-update.js?v=v61-2026-12-22" defer></script>
-  <script src="js/alerts.js?v=v61-2026-12-22" defer></script>
-  <script src="js/nav.js?v=v61-2026-12-22" defer></script>
-  <script src="js/visits.js?v=v61-2026-12-22" defer></script>
-  <script src="js/lake-picker.js?v=v61-2026-12-22" defer></script>
-  <script src="js/usgs.js?v=v61-2026-12-22" defer></script>
-  <script src="js/home-log.js?v=v61-2026-12-22" defer></script>
-  <script src="js/astro.js?v=v61-2026-12-22" defer></script>
-  <script src="js/night-rules.js?v=v61-2026-12-22" defer></script>
-  <script src="js/conditions.js?v=v61-2026-12-22" defer></script>
-  <script src="js/fold-anchors.js?v=v61-2026-12-22" defer></script>
-  <script src="js/pool-trend.js?v=v61-2026-12-22" defer></script>
-  <script src="js/lake-map-data-cjbrown.js?v=v61-2026-12-22" defer></script>
-  <script src="js/hoover-map.js?v=v61-2026-12-22" defer></script>
-  <script src="js/install-tip.js?v=v61-2026-12-22" defer></script>
-  <script src="js/tonight-tools.js?v=v61-2026-12-22" defer></script>
-  <script src="js/a11y.js?v=v61-2026-12-22" defer></script>
+  <script src="js/refresh.js?v=v62-2026-12-29" defer></script>
+  <script src="js/sw-update.js?v=v62-2026-12-29" defer></script>
+  <script src="js/alerts.js?v=v62-2026-12-29" defer></script>
+  <script src="js/nav.js?v=v62-2026-12-29" defer></script>
+  <script src="js/visits.js?v=v62-2026-12-29" defer></script>
+  <script src="js/lake-picker.js?v=v62-2026-12-29" defer></script>
+  <script src="js/usgs.js?v=v62-2026-12-29" defer></script>
+  <script src="js/dam-outflow.js?v=v62-2026-12-29" defer></script>
+  <script src="js/home-log.js?v=v62-2026-12-29" defer></script>
+  <script src="js/log-history.js?v=v62-2026-12-29" defer></script>
+  <script src="js/astro.js?v=v62-2026-12-29" defer></script>
+  <script src="js/night-rules.js?v=v62-2026-12-29" defer></script>
+  <script src="js/conditions.js?v=v62-2026-12-29" defer></script>
+  <script src="js/fold-anchors.js?v=v62-2026-12-29" defer></script>
+  <script src="js/pool-trend.js?v=v62-2026-12-29" defer></script>
+  <script src="js/lake-map-data-cjbrown.js?v=v62-2026-12-29" defer></script>
+  <script src="js/hoover-map.js?v=v62-2026-12-29" defer></script>
+  <script src="js/install-tip.js?v=v62-2026-12-29" defer></script>
+  <script src="js/tonight-tools.js?v=v62-2026-12-29" defer></script>
+  <script src="js/a11y.js?v=v62-2026-12-29" defer></script>
 <!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "145e7409a0914c4cb3ccff3fffe4f1f4"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>

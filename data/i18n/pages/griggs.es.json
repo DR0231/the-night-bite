@@ -5,6 +5,7 @@
   "review": "draft"
  },
  "strings": {
+  "griggs.04da4bbd": "Última lectura guardada: 755.64 ft el",
   "griggs.072dc887": ", subiendo rápido",
   "griggs.07f6d49b": "puntos o más es Bueno,",
   "griggs.09ca55ca": "Compartir",
@@ -28,7 +29,6 @@
   "griggs.23a72ab2": "O toca el botón Instalar cuando aparezca.",
   "griggs.243b5959": "Hybrid striped bass: temporada, dónde, límites, equipo.",
   "griggs.2465d080": "es el medidor USGS del embalse (°F arriba). No es la temperatura del aire, ni la de cada ensenada.",
-  "griggs.27e90dfa": "a las",
   "griggs.28f3d446": "White bass",
   "griggs.2a7afc2f": "Saugeye",
   "griggs.2d7eeba9": "Abre el",
@@ -47,6 +47,7 @@
   "griggs.4374aaee": "a",
   "griggs.44100b3c": "Los valores de USGS son",
   "griggs.44267471": "Abriendo el cuaderno…",
+  "griggs.4472978d": "Velocidad mínima desde los cables de seguridad de la presa hasta la boya 1, en la mitad este desde la boya 1 hasta la boya 2, desde la boya 2 hasta la boya 3, desde la boya 5 hasta la boya 6, y desde la boya 7 hacia el norte hasta 200 ft al sur de Rt. 161 (código de la ciudad). Revisado",
   "griggs.45f81cbc": "Toca “Añadir a pantalla de inicio”. Desplaza el menú si no lo ves.",
   "griggs.4f05cd64": "Añadir al calendario",
   "griggs.4fd92b42": "El horario de los parques de la ciudad es de 7 a.m. a 11 p.m. (Columbus Rec and Parks); revisa los letreros antes de salir de noche. 40 mph de día, 10 mph de la puesta a la salida del sol (código de la ciudad), velocidad mínima a menos de 100 ft de la orilla y los puentes. Contorno de la orilla trazado con OpenStreetMap, no sirve para navegar.",
@@ -71,10 +72,10 @@
   "griggs.7e750628": ", botes de 22 ft o menos, sin motos de agua, tubing ni natación, y velocidad mínima a menos de 100 ft de la orilla y los puentes (City of Columbus).",
   "griggs.7f9dad89": "Sin cuenta, sin servidor de notificaciones. El archivo de calendario funciona en cualquier teléfono. Un recordatorio en el teléfono necesita permiso y, en la mayoría de los teléfonos, la app abierta.",
   "griggs.812b4fb5": "o 3 es Regular, menos es Difícil. Una lectura que falta cuenta 0, y sin tendencia del barómetro ni viento no hay calificación.",
-  "griggs.846b9026": "Luna",
   "griggs.8550f8b5": "¿Conoces una tienda? Avísanos",
   "griggs.8640f7f7": "(757 − nivel)",
   "griggs.86df14bd": ", más de 18 mph",
+  "griggs.8925a1c4": "El aviso de consumo de pescado de Ohio de 2025 incluye common carp en esta agua.",
   "griggs.8ae9ad38": "El viento aún no se ha cargado",
   "griggs.90468774": "Rampa pública para botes",
   "griggs.90471ca5": "provisionales",
@@ -96,9 +97,11 @@
   "griggs.a8d4cf97": ". Estable significa dentro de",
   "griggs.a9f3ee46": "mapa con rampas para botes",
   "griggs.afd68ce0": "Muelles para botes, acceso a la orilla",
+  "griggs.b01c5932": "Aviso de consumo de pescado de Ohio",
   "griggs.b2f53719": "inHg o más.",
   "griggs.b39d3468": "Hybrid striped bass",
   "griggs.b83bf8c4": "Ver especies",
+  "griggs.b866bec5": "Consulta el medidor en vivo",
   "griggs.bcb46c37": "Mapa de pesca de ODNR @ 757, rampa de la ciudad, medidor USGS, corrección por nivel.",
   "griggs.bfa17ff0": "Páginas de especies con recordatorios de límites de las reglas ODNR 2026–27",
   "griggs.c0908888": "Una entrada de ejemplo, marcada",
@@ -120,6 +123,7 @@
   "griggs.dab56284": "Mapa de contorno de Griggs Reservoir con marcadores de rampas públicas y tiendas de carnada. Cada marcador es un botón abajo.",
   "griggs.df406055": "inHg; rápido significa",
   "griggs.e13f20bc": "iluminada)",
+  "griggs.e211ba05": "Registros de almacenamiento",
   "griggs.e3e9f874": "Esta noche a las",
   "griggs.e5f79aa1": "Instalar app",
   "griggs.ed4ec706": "En Chrome, toca el menú",
@@ -130,6 +134,7 @@
   "griggs.f82eb2f1": "AM o PM",
   "griggs.f8aa7552": "Bluegill / pez sol",
   "griggs.f9bb7357": "Cancelar recordatorio",
+  "griggs.fcb04c68": "Columbus City Code, capítulo 921, ordenanza 0698-2024 (PDF)",
   "griggs.fff94a00": "10 mph de la puesta a la salida del sol (código de la ciudad). El horario de los parques de la ciudad es de 7 a.m. a 11 p.m.; revisa los letreros antes de salir de noche. Fuente:"
  }
 }

@@ -5,6 +5,7 @@
   "review": "draft"
  },
  "strings": {
+  "griggs.04da4bbd": "Huling naka save na reading: 755.64 ft noong",
   "griggs.072dc887": ", mabilis na tumataas",
   "griggs.07f6d49b": "puntos o higit pa ay Good,",
   "griggs.09ca55ca": "Ibahagi",
@@ -28,7 +29,6 @@
   "griggs.23a72ab2": "O i-tap ang Install button kapag lumabas ito.",
   "griggs.243b5959": "Hybrid striped bass: panahon, saan, limit, gamit.",
   "griggs.2465d080": "ay ang USGS reservoir gauge (°F ang nauuna). Hindi ito temperatura ng hangin, at hindi sa bawat cove.",
-  "griggs.27e90dfa": "sa",
   "griggs.28f3d446": "White bass",
   "griggs.2a7afc2f": "Saugeye",
   "griggs.2d7eeba9": "Buksan ang",
@@ -47,6 +47,7 @@
   "griggs.4374aaee": "hanggang",
   "griggs.44100b3c": "Ang mga halaga ng USGS ay",
   "griggs.44267471": "Binubuksan ang notebook…",
+  "griggs.4472978d": "Bilis na idle mula sa mga safety cable ng dam hanggang buoy 1, sa silangang kalahati mula buoy 1 hanggang buoy 2, mula buoy 2 hanggang buoy 3, mula buoy 5 hanggang buoy 6, at mula buoy 7 pahilaga hanggang 200 ft timog ng Rt. 161 (kodigo ng lungsod). Sinuri",
   "griggs.45f81cbc": "I-tap ang “Add to Home Screen”. I-scroll ang menu kung hindi mo ito makita.",
   "griggs.4f05cd64": "Idagdag sa kalendaryo",
   "griggs.4fd92b42": "Bukas ang parke ng City mula 7 a.m. hanggang 11 p.m. (Columbus Rec and Parks); tingnan ang mga nakapaskil na karatula bago bumiyahe sa gabi. 40 mph sa araw, 10 mph mula paglubog hanggang pagsikat ng araw (City code), idle sa loob ng 100 ft mula sa pampang at mga tulay. Ang baybayin ay hango sa OpenStreetMap, hindi para sa nabigasyon.",
@@ -71,10 +72,10 @@
   "griggs.7e750628": ", mga bangkang 22 ft o mas maikli, bawal ang personal watercraft, tubing o paglangoy, at idle speed sa loob ng 100 ft mula sa pampang at mga tulay (City of Columbus).",
   "griggs.7f9dad89": "Walang account, walang push server. Gumagana ang calendar file sa kahit anong telepono. Kailangan ng pahintulot ang paalala sa telepono at, sa karamihan ng telepono, nakabukas ang app.",
   "griggs.812b4fb5": "o 3 ay Fair, mas mababa ay Tough. Ang nawawalang reading ay 0, at kapag walang trend ng barometro at walang hangin, walang rating.",
-  "griggs.846b9026": "Buwan",
   "griggs.8550f8b5": "May alam kang shop? Sabihin sa amin",
   "griggs.8640f7f7": "(757 − pool)",
   "griggs.86df14bd": ", higit sa 18 mph",
+  "griggs.8925a1c4": "Inililista ng payo sa pagkain ng isda ng Ohio noong 2025 ang common carp sa tubig na ito.",
   "griggs.8ae9ad38": "Hindi pa na-load ang hangin",
   "griggs.90468774": "Pampublikong boat ramp",
   "griggs.90471ca5": "pansamantala",
@@ -96,9 +97,11 @@
   "griggs.a8d4cf97": ". Ang steady ay nasa loob ng",
   "griggs.a9f3ee46": "mapa na may mga boat ramp",
   "griggs.afd68ce0": "Mga boat dock, daanan sa pampang",
+  "griggs.b01c5932": "Payo sa pagkain ng isda ng Ohio",
   "griggs.b2f53719": "inHg o higit pa.",
   "griggs.b39d3468": "Hybrid striped bass",
   "griggs.b83bf8c4": "Tingnan ang mga species",
+  "griggs.b866bec5": "Tingnan ang live na gauge",
   "griggs.bcb46c37": "Fishing map ng ODNR @ 757, ramp ng lungsod, USGS gauge, pagwawasto ng pool.",
   "griggs.bfa17ff0": "Mga pahina ng species na may paalala sa limit mula sa mga patakaran ng ODNR 2026–27",
   "griggs.c0908888": "Isang halimbawang log entry, may markang",
@@ -120,6 +123,7 @@
   "griggs.dab56284": "Balangkas na mapa ng Griggs Reservoir na may mga pin para sa mga pampublikong boat ramp at bait shop. Bawat pin ay may button sa ibaba.",
   "griggs.df406055": "inHg; ang mabilis ay",
   "griggs.e13f20bc": "ang liwanag)",
+  "griggs.e211ba05": "Mga talaan ng stocking",
   "griggs.e3e9f874": "Ngayong gabi sa",
   "griggs.e5f79aa1": "I-install ang app",
   "griggs.ed4ec706": "Sa Chrome, i-tap ang menu",
@@ -130,6 +134,7 @@
   "griggs.f82eb2f1": "AM o PM",
   "griggs.f8aa7552": "Bluegill / sunfish",
   "griggs.f9bb7357": "Kanselahin ang paalala",
+  "griggs.fcb04c68": "Columbus City Code Kabanata 921, ordinansa 0698-2024 (PDF)",
   "griggs.fff94a00": "10 mph mula paglubog hanggang pagsikat ng araw (City code). Bukas ang parke ng City mula 7 a.m. hanggang 11 p.m.; tingnan ang mga nakapaskil na karatula bago bumiyahe sa gabi. Pinagmulan:"
  }
 }

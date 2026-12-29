@@ -5,6 +5,7 @@
   "review": "draft"
  },
  "strings": {
+  "griggs.04da4bbd": "마지막으로 저장된 측정값: 755.64 ft,",
   "griggs.072dc887": ", 빠르게 상승",
   "griggs.07f6d49b": "점 이상은 Good,",
   "griggs.09ca55ca": "공유",
@@ -28,7 +29,6 @@
   "griggs.23a72ab2": "또는 설치 버튼이 보이면 탭하세요.",
   "griggs.243b5959": "Hybrid striped bass: 시즌, 위치, 한도, 장비.",
   "griggs.2465d080": "는 USGS 저수지 수위계 값이에요(°F가 먼저). 기온이 아니며, 모든 만에 해당하지는 않아요.",
-  "griggs.27e90dfa": "위치:",
   "griggs.28f3d446": "White bass",
   "griggs.2a7afc2f": "Saugeye",
   "griggs.2d7eeba9": "열기:",
@@ -47,6 +47,7 @@
   "griggs.4374aaee": "~",
   "griggs.44100b3c": "USGS 값은",
   "griggs.44267471": "노트 여는 중…",
+  "griggs.4472978d": "댐 안전 케이블부터 부표 1까지, 부표 1부터 부표 2까지 동쪽 절반, 부표 2부터 부표 3까지, 부표 5부터 부표 6까지, 그리고 부표 7부터 북쪽으로 Rt. 161 남쪽 200 ft까지는 최저 속도입니다(시 법규). 확인일",
   "griggs.45f81cbc": "“홈 화면에 추가”를 탭하세요. 보이지 않으면 메뉴를 스크롤하세요.",
   "griggs.4f05cd64": "캘린더에 추가",
   "griggs.4fd92b42": "시립공원 운영 시간은 오전 7시 ~ 오후 11시예요(Columbus Rec and Parks). 밤 출조 전에 게시된 안내판을 확인하세요. 낮에는 40 mph, 일몰부터 일출까지 10 mph(시 조례), 물가와 다리 100 ft 이내 저속 운항. 호안선은 OpenStreetMap에서 따왔으며 항해용이 아니에요.",
@@ -71,10 +72,10 @@
   "griggs.7e750628": ", 보트 길이 22 ft 이하, 개인 수상 오토바이·튜빙·수영 금지, 물가와 다리 100 ft 이내 저속 운항(City of Columbus).",
   "griggs.7f9dad89": "계정도, 푸시 서버도 없어요. 캘린더 파일은 어떤 휴대폰에서도 작동해요. 휴대폰 알림은 권한이 필요하고, 대부분의 휴대폰에서는 앱이 열려 있어야 해요.",
   "griggs.812b4fb5": "또는 3은 Fair, 그 미만은 Tough. 빠진 측정값은 0점이고, 기압 추세와 바람이 모두 없으면 등급이 없어요.",
-  "griggs.846b9026": "달",
   "griggs.8550f8b5": "아는 가게가 있나요? 알려 주세요",
   "griggs.8640f7f7": "(757 − 수위)",
   "griggs.86df14bd": ", 18 mph 초과",
+  "griggs.8925a1c4": "오하이오의 2025년 물고기 섭취 주의는 이 물의 common carp을 적고 있어요.",
   "griggs.8ae9ad38": "바람 정보를 아직 불러오지 않았어요",
   "griggs.90468774": "공공 보트 선착장",
   "griggs.90471ca5": "잠정치",
@@ -96,9 +97,11 @@
   "griggs.a8d4cf97": ". 안정은 다음 이내:",
   "griggs.a9f3ee46": "보트 선착장 지도",
   "griggs.afd68ce0": "보트 부두, 물가 접근로",
+  "griggs.b01c5932": "오하이오 물고기 섭취 주의",
   "griggs.b2f53719": "inHg 이상.",
   "griggs.b39d3468": "Hybrid striped bass",
   "griggs.b83bf8c4": "어종 둘러보기",
+  "griggs.b866bec5": "실시간 수위계 확인",
   "griggs.bcb46c37": "ODNR 낚시 지도 @ 757, 시 선착장, USGS 수위계, 수위 보정.",
   "griggs.bfa17ff0": "ODNR 2026–27 규정의 한도 안내가 담긴 어종 페이지",
   "griggs.c0908888": "예시 기록 하나, 표시:",
@@ -120,6 +123,7 @@
   "griggs.dab56284": "공공 보트 선착장과 미끼 가게 핀이 있는 Griggs Reservoir 윤곽 지도. 각 핀은 아래에 버튼으로도 있어요.",
   "griggs.df406055": "inHg, 빠름은",
   "griggs.e13f20bc": "초과)",
+  "griggs.e211ba05": "스타킹 기록",
   "griggs.e3e9f874": "오늘 밤",
   "griggs.e5f79aa1": "앱 설치",
   "griggs.ed4ec706": "Chrome에서 메뉴를 탭하세요",
@@ -130,6 +134,7 @@
   "griggs.f82eb2f1": "오전 또는 오후",
   "griggs.f8aa7552": "Bluegill / sunfish",
   "griggs.f9bb7357": "알림 취소",
+  "griggs.fcb04c68": "Columbus City Code 제921장, 조례 0698-2024 (PDF)",
   "griggs.fff94a00": "일몰부터 일출까지 10 mph(시 조례). 시립공원 운영 시간은 오전 7시 ~ 오후 11시예요. 밤 출조 전에 게시된 안내판을 확인하세요. 출처:"
  }
 }

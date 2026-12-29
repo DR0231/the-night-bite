@@ -2,6 +2,33 @@
   "about": "What's new on The Night Bite, newest first. Edit this file, then run: python3 tools/build-updates.py (see README, 'What's new'). Entries come from what actually shipped to nightbiteoh.com. An entry with \"draft\": true and \"date\": null is on the preview only: it shows on the preview, and is hidden on nightbiteoh.com until you set the date and remove the draft flag at promotion.",
   "entries": [
     {
+      "id": "2026-12-29-log-winter-dam",
+      "date": "2026-12-29",
+      "tag": "New",
+      "title": "The rebuilt Log, winter notes, and dam readings",
+      "bullets": [
+        "The Log is rebuilt. Trips stay on this device, and you can edit a trip and keep its last 10 versions. Quick Catch, trip photos, the Gear tab, stats, backups and import are in the Log now.",
+        "Winter safety notes are up for Cowan Lake, where the docks and marina are out, Guilford Lake after the Dec. 18 refill and its ice warning, the East Branch 11 p.m. fishing stop, and Wellington's village hours. No wake rules from the official pages are on 22 waters.",
+        "The 2026 ODNR stocking rows are on the stocking page, with stocking lines for species and tables for Buckeye Lake, O'Shaughnessy and Griggs.",
+        "Some waters now show dam outflow or a temperature at the dam or below it. Deer Creek, Dillon, Burr Oak, Paint Creek, Charles Mill, Pleasant Hill and Beach City show the Corps release.",
+        "Bait shop rows were checked and fixed, and seasonal marina bait shops are listed at Pleasant Hill, Lake Logan and Leesville North Fork. New fish records are noted where ODNR's list for that water does not name the fish, and fish consumption advisory notes are added where that fish was not already listed."
+      ],
+      "links": [
+        {
+          "label": "Log",
+          "href": "log"
+        },
+        {
+          "label": "Stocking",
+          "href": "stocking"
+        },
+        {
+          "label": "Deer Creek Lake",
+          "href": "deercreek/"
+        }
+      ]
+    },
+    {
       "id": "2026-12-22-pool-card-all",
       "date": "2026-12-22",
       "tag": "Improved",

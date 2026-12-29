@@ -34,12 +34,12 @@
   <link rel="preload" href="assets/fonts/pixelify-sans-latin.woff2?v=9c367c6a9e26" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/night-bite-pixel-regular.woff2?v=1458fee0d42d" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/source-serif-4-latin.woff2?v=88c3215f1779" as="font" type="font/woff2" crossorigin>
-  <script src="js/clean-url.js?v=v61-2026-12-22"></script>
-  <script src="js/a11y-boot.js?v=v61-2026-12-22"></script>
-  <link rel="stylesheet" href="css/styles.css?v=v61-2026-12-22">
-  <noscript><style>.glance-actions{display:none}.pool-trend[data-pending]{display:none!important}</style></noscript>
-  <script src="js/lakes-boot.js?v=v61-2026-12-22"></script>
-  <script src="js/lakes.js?v=v61-2026-12-22" defer></script>
+  <script src="js/clean-url.js?v=v62-2026-12-29"></script>
+  <script src="js/a11y-boot.js?v=v62-2026-12-29"></script>
+  <link rel="stylesheet" href="css/styles.css?v=v62-2026-12-29">
+  <noscript><style>.glance-actions{display:none}.pool-trend[data-pending]{display:none!important}.dam-outflow{display:none!important}</style></noscript>
+  <script src="js/lakes-boot.js?v=v62-2026-12-29"></script>
+  <script src="js/lakes.js?v=v62-2026-12-29" defer></script>
   <!-- nb:jsonld (tools/build-lake-pages.py) -->
   <script type="application/ld+json">
   [{"@context": "https://schema.org", "@type": "WebPage", "@id": "https://nightbiteoh.com/berlin/#webpage", "url": "https://nightbiteoh.com/berlin/", "name": "Berlin Lake Fishing: Level, Ramps, Rules | The Night Bite", "isPartOf": {"@id": "https://nightbiteoh.com/#website"}, "about": {"@type": "LakeBodyOfWater", "name": "Berlin Lake"}, "dateModified": "2026-11-24", "inLanguage": "en-US", "breadcrumb": {"@id": "https://nightbiteoh.com/berlin/#breadcrumb"}}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "@id": "https://nightbiteoh.com/berlin/#breadcrumb", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://nightbiteoh.com/"}, {"@type": "ListItem", "position": 2, "name": "Berlin Lake", "item": "https://nightbiteoh.com/berlin/"}]}]
@@ -65,14 +65,14 @@
           <li class="nav-extra nav-ww"><a href="whisperwood.html">Whisperwood Vale</a></li>
           <li class="nav-extra"><a href="log">Log</a></li>
           <li class="nav-extra"><a href="about">About</a></li>
-          <li class="nav-extra"><a href="updates" data-updates="2026-12-22">What&rsquo;s new</a></li>
+          <li class="nav-extra"><a href="updates" data-updates="2026-12-29">What&rsquo;s new</a></li>
           <li class="nav-more-item nav-more-desk">
             <button type="button" class="nav-more-btn" aria-expanded="false" aria-controls="nav-more-panel">More</button>
             <div id="nav-more-panel" class="nav-more-panel" hidden>
               <a href="whisperwood.html">Whisperwood Vale</a>
               <a href="log">Log</a>
               <a href="about">About</a>
-              <a href="updates" data-updates="2026-12-22">What&rsquo;s new</a>
+              <a href="updates" data-updates="2026-12-29">What&rsquo;s new</a>
               <span class="nav-guides-label">Guides</span>
               <a class="nav-guide" href="drawdown">Winter drawdowns</a>
               <a class="nav-guide" href="night">Night access</a>
@@ -98,7 +98,7 @@
     <!-- /nb:night-rules -->
     </section>
 
-    <section class="glance" id="glance" aria-labelledby="glance-title" data-baked="snapshot">
+    <section class="glance" id="glance" aria-labelledby="glance-title" data-baked="nosnap">
       <!-- baked by tools/glance_bake.py from this page's pool card; js/glance.js keeps it current -->
       <div class="glance-head">
         <h2 class="glance-title" id="glance-title">Tonight at a glance</h2>
@@ -108,10 +108,10 @@
         </a>
       </div>
       <div class="glance-grid">
-        <a class="glance-cell" href="https://waterdata.usgs.gov/monitoring-location/USGS-03090000/" target="_blank" rel="noopener" data-cell="pool">
+        <a class="glance-cell" href="https://waterdata.usgs.gov/monitoring-location/USGS-03090000/" target="_blank" rel="noopener" data-cell="pool" data-empty>
           <span class="glance-label">Lake level</span>
-          <span class="glance-value" data-glance="pool">1016.08<span class="glance-unit"> ft</span></span>
-          <span class="glance-sub" data-glance="pool-sub">~7.9 ft below full</span>
+          <span class="glance-value glance-state" data-glance="pool">Check gauge</span>
+          <span class="glance-sub" data-glance="pool-sub">USGS gauge</span>
         </a>
         <a class="glance-cell" href="berlin/#pool-snapshot" data-cell="temp" data-empty>
           <span class="glance-label">Water temp</span>
@@ -129,12 +129,16 @@
           <span class="glance-sub" data-glance="wind-sub">At weather.gov</span>
         </a>
       </div>
-      <p class="glance-stamp" data-glance="stamp">Level last checked <time datetime="2026-11-03T11:00:00-05:00">Nov. 3, 11 AM ET</time>, USGS gauge.</p>
+      <p class="glance-stamp" data-glance="stamp">Last saved <time datetime="2026-11-03T11:00:00-05:00">Nov. 3, 11 AM ET</time>, too old to show as current. Tap Lake level for the live USGS gauge.</p>
     </section>
     <div class="glance-actions" id="glance-actions">
       <button type="button" class="glance-btn" data-act="share" aria-haspopup="dialog" aria-controls="tt-share" aria-describedby="glance-share-note">Share tonight</button>
       <button type="button" class="glance-btn" data-act="remind" aria-haspopup="dialog" aria-controls="tt-remind">Remind me</button>
       <p class="glance-note" id="glance-share-note">Share tonight’s wind, weather, sunset and what’s biting</p>
+    </div>
+    <div class="nb-history" id="nb-history">
+      <div class="nb-history-body" hidden></div>
+      <p class="nb-history-actions"><a class="btn btn-ghost nb-history-log" href="log#catch" data-nb-log>Log a catch here</a></p>
     </div>
     <dialog class="tt-dialog" id="tt-share" aria-labelledby="tt-share-title">
       <h2 id="tt-share-title">Share tonight</h2>
@@ -193,11 +197,11 @@
         <div class="bento-col bento-col-main">
 <section class="bento-card bento-pool" id="pool-snapshot" aria-labelledby="snapshot-title">
         <h2 id="snapshot-title">Pool &amp; temp</h2>
-        <p class="pool-lead" id="correction-line">1016.08 ft · no temp · ~7.9 ft below full pool</p>
+        <p class="pool-lead" id="correction-line">Check the live gauge</p>
         <p class="meta" id="correction-checked">
-          Checked: <time datetime="2026-11-03T11:00:00-05:00">2026-11-03 11:00 ET</time>. <a href="https://waterdata.usgs.gov/monitoring-location/USGS-03090000/" target="_blank" rel="noopener">Live USGS gauge</a>.
+          Last saved reading: 1016.08 ft on <time datetime="2026-11-03T11:00:00-05:00">Nov. 3, 11 AM ET</time>. <a href="https://waterdata.usgs.gov/monitoring-location/USGS-03090000/" target="_blank" rel="noopener">Live USGS gauge</a>.
         </p>
-        <script src="js/pool-readout.js?v=v61-2026-12-22" defer></script>
+        <script src="js/pool-readout.js?v=v62-2026-12-29" defer></script>
         <figure class="pool-chart pool-chart-1x">
           <button type="button" class="pool-chart-open" id="map-open" aria-haspopup="dialog" aria-controls="hoover-map">
             <img src="assets/berlin-pool-chart.png?v=fd9f8e1b2254" alt="" width="119" height="96" data-for="berlin" loading="lazy" decoding="async">
@@ -210,12 +214,14 @@
           <div class="how-to-read-body">
         <div class="water-stat" style="display:none">
           <span class="label" data-for="berlin">Water temp</span>
-          <span class="value" id="water-temp">No public water temp gauge</span>
+          <span class="value" id="water-temp">No public lake surface temperature gauge</span>
         </div>
         <p class="meta" id="usgs-live-status" style="margin-bottom:0.5rem;margin-top:0.5rem;">
-          Provisional snapshot; your browser may refresh it from USGS. No public water temp gauge on this lake. Never invented.
+          Provisional snapshot; your browser may refresh it from USGS. No public lake surface temperature gauge on this lake. Never invented.
         </p>
-        <script src="js/lake-snapshot.js?v=v61-2026-12-22" defer></script>
+        <p class="sr-only" role="status" id="live-say"></p>
+        <p class="meta dam-outflow dam-pending" id="dam-outflow"></p>
+        <script src="js/lake-snapshot.js?v=v62-2026-12-29" defer></script>
         <div class="pool-trend" id="pool-trend" hidden data-pending>
           <div class="pool-trend-head">
             <span class="pool-trend-label">Pool, last 7 days</span>
@@ -230,7 +236,7 @@
             <ul data-for="berlin">
               <li><strong>Pool</strong> is lake surface elevation in feet as USGS posts it, not the depth of any hole or channel.</li>
               <li>The Corps summer pool is <strong>1,024 ft</strong>, and the lake can swing as much as 20 ft in a year. The ODNR fishing map (10 ft contours, surveyed 1999) labels its pool 832 ft on another datum, so no pool correction is worked out here.</li>
-              <li><strong>No public water temp gauge</strong> on the lake, so the temp slot says n/a. Nothing is estimated.</li>
+              <li><strong>No public lake surface temperature gauge</strong> on the lake, so the temp slot says n/a. USGS reports water temperature below the dam, shown on its own line and not used by the bite rating. Nothing is estimated.</li>
               <li>Lake level comes from USGS gauge 03090000 near Berlin Center. It is <strong>provisional</strong> and can be revised. <a href="https://waterdata.usgs.gov/monitoring-location/USGS-03090000/" target="_blank" rel="noopener">USGS-03090000</a>.</li>
               <li><strong>Bonner Road ramp is closed</strong> for renovation from <time datetime="2026-09-14">Sept. 14, 2026</time> to <time datetime="2027-05-28">May 28, 2027</time> (ODNR). No horsepower limit by day, 10 mph on the whole lake at night. The Corps manual says the German Church Road ramp is dry below 1,009.31 ft.</li>
             </ul>
@@ -335,10 +341,10 @@
       </section>
         </div>
       </div>
-      <script src="js/bait-nearby.js?v=v61-2026-12-22" defer></script>
+      <script src="js/bait-nearby.js?v=v62-2026-12-29" defer></script>
 
     </div>
-    <script src="js/glance.js?v=v61-2026-12-22" defer></script>
+    <script src="js/glance.js?v=v62-2026-12-29" defer></script>
 
 
 
@@ -347,6 +353,7 @@
       <h2 id="more-waters-title">Species and more waters</h2>
       <h3 class="lake-links-label">Species pages for this water</h3>
       <ul class="lake-chips"><li><a class="lake-chip" href="species/walleye">Walleye</a></li><li><a class="lake-chip" href="species/white-bass">White bass</a></li><li><a class="lake-chip" href="species/smallmouth-bass">Smallmouth bass</a></li><li><a class="lake-chip" href="species/largemouth-bass">Largemouth bass</a></li><li><a class="lake-chip" href="species/black-crappie">Black crappie</a></li><li><a class="lake-chip" href="species/white-crappie">White crappie</a></li><li><a class="lake-chip" href="species/channel-catfish">Channel catfish</a></li></ul>
+      <p class="meta lake-links-note">Ohio&rsquo;s 2025 fish consumption advisory lists common carp at this water. <a href="https://odh.ohio.gov/wps/wcm/connect/gov/cd619fce-6bcb-4e15-9bf4-8d4d50e4155f/BEHRP-FC-Advisory-Booklet-2026-12042026-ADA.pdf?MOD=AJPERES&amp;CONVERT_TO=url&amp;CACHEID=ROOTWORKSPACE.Z18_JQGCH4S04P41206HNUKVF31000-cd619fce-6bcb-4e15-9bf4-8d4d50e4155f-q9m3o4v" target="_blank" rel="noopener">Ohio fish consumption advisory</a></p>
       <details class="how-to-read lake-links-more">
         <summary>More waters in Northeast Ohio</summary>
         <div class="how-to-read-body"><ul class="lake-chips"><li><a class="lake-chip" href="mosquito/">Mosquito Creek Lake</a></li><li><a class="lake-chip" href="westbranch/">West Branch Reservoir</a></li><li><a class="lake-chip" href="pymatuning/">Pymatuning Lake</a></li><li><a class="lake-chip" href="milton/">Lake Milton</a></li><li><a class="lake-chip" href="leesville/">Leesville Lake</a></li><li><a class="lake-chip" href="ladue/">LaDue Reservoir</a></li><li><a class="lake-chip" href="portagelakes/">Portage Lakes</a></li><li><a class="lake-chip" href="mogadore/">Mogadore Reservoir</a></li><li><a class="lake-chip" href="nimisila/">Nimisila Reservoir</a></li><li><a class="lake-chip" href="atwood/">Atwood Lake</a></li><li><a class="lake-chip" href="beachcity/">Beach City Lake</a></li><li><a class="lake-chip" href="wingfoot/">Wingfoot Lake</a></li><li><a class="lake-chip" href="eastbranch/">East Branch Reservoir</a></li><li><a class="lake-chip" href="guilford/">Guilford Lake</a></li><li><a class="lake-chip" href="highlandtown/">Highlandtown Lake</a></li><li><a class="lake-chip" href="punderson/">Punderson Lake</a></li><li><a class="lake-chip" href="wellington/">Wellington Upground Reservoir</a></li></ul></div>
@@ -389,7 +396,7 @@
         </details>
       </div>
     </section>
-    <script src="js/get-app.js?v=v61-2026-12-22" defer></script>
+    <script src="js/get-app.js?v=v62-2026-12-29" defer></script>
 
     <hr class="divider">
 
@@ -442,7 +449,7 @@
         <a href="whisperwood.html">Whisperwood Vale</a>
         <a href="log">Log</a>
         <a href="about">About</a>
-        <a href="updates" data-updates="2026-12-22">What&rsquo;s new</a>
+        <a href="updates" data-updates="2026-12-29">What&rsquo;s new</a>
         <a href="privacy">Privacy</a>
         <a href="mailto:contact@nightbiteoh.com?subject=Correction">Contact / send a correction</a>
         <button type="button" class="a11y-open" data-a11y-open hidden>Display</button>
@@ -464,24 +471,26 @@
       <p class="disclaimer-short">The Night Bite is unofficial and personal. Not affiliated with ODNR, the City of Columbus, USGS, or the US&nbsp;Army Corps of Engineers.</p>
     </div>
   </footer>
-  <script src="js/refresh.js?v=v61-2026-12-22" defer></script>
-  <script src="js/sw-update.js?v=v61-2026-12-22" defer></script>
-  <script src="js/alerts.js?v=v61-2026-12-22" defer></script>
-  <script src="js/nav.js?v=v61-2026-12-22" defer></script>
-  <script src="js/visits.js?v=v61-2026-12-22" defer></script>
-  <script src="js/lake-picker.js?v=v61-2026-12-22" defer></script>
-  <script src="js/usgs.js?v=v61-2026-12-22" defer></script>
-  <script src="js/home-log.js?v=v61-2026-12-22" defer></script>
-  <script src="js/astro.js?v=v61-2026-12-22" defer></script>
-  <script src="js/night-rules.js?v=v61-2026-12-22" defer></script>
-  <script src="js/conditions.js?v=v61-2026-12-22" defer></script>
-  <script src="js/fold-anchors.js?v=v61-2026-12-22" defer></script>
-  <script src="js/pool-trend.js?v=v61-2026-12-22" defer></script>
-  <script src="js/lake-map-data-berlin.js?v=v61-2026-12-22" defer></script>
-  <script src="js/hoover-map.js?v=v61-2026-12-22" defer></script>
-  <script src="js/install-tip.js?v=v61-2026-12-22" defer></script>
-  <script src="js/tonight-tools.js?v=v61-2026-12-22" defer></script>
-  <script src="js/a11y.js?v=v61-2026-12-22" defer></script>
+  <script src="js/refresh.js?v=v62-2026-12-29" defer></script>
+  <script src="js/sw-update.js?v=v62-2026-12-29" defer></script>
+  <script src="js/alerts.js?v=v62-2026-12-29" defer></script>
+  <script src="js/nav.js?v=v62-2026-12-29" defer></script>
+  <script src="js/visits.js?v=v62-2026-12-29" defer></script>
+  <script src="js/lake-picker.js?v=v62-2026-12-29" defer></script>
+  <script src="js/usgs.js?v=v62-2026-12-29" defer></script>
+  <script src="js/dam-outflow.js?v=v62-2026-12-29" defer></script>
+  <script src="js/home-log.js?v=v62-2026-12-29" defer></script>
+  <script src="js/log-history.js?v=v62-2026-12-29" defer></script>
+  <script src="js/astro.js?v=v62-2026-12-29" defer></script>
+  <script src="js/night-rules.js?v=v62-2026-12-29" defer></script>
+  <script src="js/conditions.js?v=v62-2026-12-29" defer></script>
+  <script src="js/fold-anchors.js?v=v62-2026-12-29" defer></script>
+  <script src="js/pool-trend.js?v=v62-2026-12-29" defer></script>
+  <script src="js/lake-map-data-berlin.js?v=v62-2026-12-29" defer></script>
+  <script src="js/hoover-map.js?v=v62-2026-12-29" defer></script>
+  <script src="js/install-tip.js?v=v62-2026-12-29" defer></script>
+  <script src="js/tonight-tools.js?v=v62-2026-12-29" defer></script>
+  <script src="js/a11y.js?v=v62-2026-12-29" defer></script>
 <!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "145e7409a0914c4cb3ccff3fffe4f1f4"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>

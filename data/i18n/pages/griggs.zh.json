@@ -5,6 +5,7 @@
   "review": "draft"
  },
  "strings": {
+  "griggs.04da4bbd": "上次保存的读数：755.64 ft，日期",
   "griggs.072dc887": "，快速上升",
   "griggs.07f6d49b": "分或以上为“好”，",
   "griggs.09ca55ca": "分享",
@@ -28,7 +29,6 @@
   "griggs.23a72ab2": "或者在出现“安装”按钮时点按它。",
   "griggs.243b5959": "Hybrid striped bass：季节、地点、限额、装备。",
   "griggs.2465d080": "是 USGS 水库水文站的数据（°F 为主）。不是气温，也不代表每个湾区。",
-  "griggs.27e90dfa": "于",
   "griggs.28f3d446": "White bass",
   "griggs.2a7afc2f": "Saugeye",
   "griggs.2d7eeba9": "打开",
@@ -47,6 +47,7 @@
   "griggs.4374aaee": "到",
   "griggs.44100b3c": "USGS 数值为",
   "griggs.44267471": "正在打开笔记本…",
+  "griggs.4472978d": "从大坝安全缆绳到 1 号浮标、1 号到 2 号浮标之间的东半部、2 号到 3 号浮标、5 号到 6 号浮标，以及从 7 号浮标向北到 Rt. 161 以南 200 ft，须以怠速行驶（市法规）。核查日期",
   "griggs.45f81cbc": "点按“添加到主屏幕”。如果看不到，请滚动菜单。",
   "griggs.4f05cd64": "添加到日历",
   "griggs.4fd92b42": "市立公园开放时间为早上 7 点到晚上 11 点（Columbus Rec and Parks）；夜钓前请查看现场告示。白天 40 mph，日落到日出 10 mph（市法规），离岸及桥梁 100 ft 内须怠速。湖岸线取自 OpenStreetMap，不可用于导航。",
@@ -71,10 +72,10 @@
   "griggs.7e750628": "，船长不超过 22 ft，禁止水上摩托、橡皮圈和游泳，离岸及桥梁 100 ft 内须怠速（City of Columbus）。",
   "griggs.7f9dad89": "无需账户，也没有推送服务器。日历文件在任何手机上都能用。手机提醒需要授权，而且大多数手机需要保持应用打开。",
   "griggs.812b4fb5": "或 3 分为“一般”，更低为“困难”。缺失的读数计 0 分；如果没有气压趋势也没有风，就不评分。",
-  "griggs.846b9026": "月相",
   "griggs.8550f8b5": "知道哪家店？告诉我们",
   "griggs.8640f7f7": "（757 − 水位）",
   "griggs.86df14bd": "，超过 18 mph",
+  "griggs.8925a1c4": "俄亥俄州 2025 年鱼类食用建议列出了这片水域的 common carp。",
   "griggs.8ae9ad38": "风况尚未加载",
   "griggs.90468774": "公共船坡道",
   "griggs.90471ca5": "临时数据",
@@ -96,9 +97,11 @@
   "griggs.a8d4cf97": "。平稳指变化在",
   "griggs.a9f3ee46": "带船坡道的地图",
   "griggs.afd68ce0": "船码头，岸钓入口",
+  "griggs.b01c5932": "俄亥俄州鱼类食用建议",
   "griggs.b2f53719": "inHg 或以上。",
   "griggs.b39d3468": "Hybrid striped bass",
   "griggs.b83bf8c4": "浏览鱼种",
+  "griggs.b866bec5": "查看实时水位计",
   "griggs.bcb46c37": "ODNR 钓鱼地图 @ 757、市政坡道、USGS 水文站、水位修正。",
   "griggs.bfa17ff0": "鱼种页面，附 ODNR 2026–27 规定中的限额提醒",
   "griggs.c0908888": "一条示例日志，标记为",
@@ -120,6 +123,7 @@
   "griggs.dab56284": "Griggs Reservoir 轮廓图，标有公共船坡道和鱼饵店。每个标记下方都有对应按钮。",
   "griggs.df406055": "inHg 以内；快速指",
   "griggs.e13f20bc": "）",
+  "griggs.e211ba05": "进货记录",
   "griggs.e3e9f874": "今晚",
   "griggs.e5f79aa1": "安装应用",
   "griggs.ed4ec706": "在 Chrome 中，点按菜单",
@@ -130,6 +134,7 @@
   "griggs.f82eb2f1": "上午或下午",
   "griggs.f8aa7552": "Bluegill / sunfish",
   "griggs.f9bb7357": "取消提醒",
+  "griggs.fcb04c68": "Columbus City Code 第 921 章，条例 0698-2024（PDF）",
   "griggs.fff94a00": "日落到日出期间限速 10 mph（市法规）。市立公园开放时间为早上 7 点到晚上 11 点；夜钓前请查看现场告示。来源："
  }
 }

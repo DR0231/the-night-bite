@@ -31,11 +31,11 @@
   <link rel="preload" href="assets/fonts/pixelify-sans-latin.woff2?v=9c367c6a9e26" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/night-bite-pixel-regular.woff2?v=1458fee0d42d" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/source-serif-4-latin.woff2?v=88c3215f1779" as="font" type="font/woff2" crossorigin>
-  <script src="js/clean-url.js?v=v61-2026-12-22"></script>
-  <script src="js/a11y-boot.js?v=v61-2026-12-22"></script>
-  <link rel="stylesheet" href="css/styles.css?v=v61-2026-12-22">
-  <script src="js/lakes-boot.js?v=v61-2026-12-22"></script>
-  <script src="js/lakes.js?v=v61-2026-12-22" defer></script>
+  <script src="js/clean-url.js?v=v62-2026-12-29"></script>
+  <script src="js/a11y-boot.js?v=v62-2026-12-29"></script>
+  <link rel="stylesheet" href="css/styles.css?v=v62-2026-12-29">
+  <script src="js/lakes-boot.js?v=v62-2026-12-29"></script>
+  <script src="js/lakes.js?v=v62-2026-12-29" defer></script>
 </head>
 <body>
   <a class="sr-only" href="#main">Skip to content</a>
@@ -56,14 +56,14 @@
           <li class="nav-extra nav-ww"><a href="whisperwood.html">Whisperwood Vale</a></li>
           <li class="nav-extra"><a href="log" aria-current="page">Log</a></li>
           <li class="nav-extra"><a href="about">About</a></li>
-          <li class="nav-extra"><a href="updates" data-updates="2026-12-22">What&rsquo;s new</a></li>
+          <li class="nav-extra"><a href="updates" data-updates="2026-12-29">What&rsquo;s new</a></li>
           <li class="nav-more-item nav-more-desk">
             <button type="button" class="nav-more-btn" aria-expanded="false" aria-controls="nav-more-panel">More</button>
             <div id="nav-more-panel" class="nav-more-panel" hidden>
               <a href="whisperwood.html">Whisperwood Vale</a>
               <a href="log">Log</a>
               <a href="about">About</a>
-              <a href="updates" data-updates="2026-12-22">What&rsquo;s new</a>
+              <a href="updates" data-updates="2026-12-29">What&rsquo;s new</a>
               <span class="nav-guides-label">Guides</span>
               <a class="nav-guide" href="drawdown">Winter drawdowns</a>
               <a class="nav-guide" href="night">Night access</a>
@@ -92,6 +92,167 @@
       </div>
     </div>
 
+    <section class="log-quick" id="log-quick" aria-label="Quick catch">
+      <button type="button" class="btn log-catch-btn" id="log-catch" aria-expanded="false" aria-controls="log-catch-panel">Catch</button>
+      <div class="log-catch-panel" id="log-catch-panel" hidden>
+        <div class="log-quick-where">
+          <div class="form-row">
+            <label for="log-quick-lake">Water</label>
+            <select id="log-quick-lake"></select>
+          </div>
+          <div class="form-row">
+            <label for="log-quick-spot">Ramp or bank</label>
+            <select id="log-quick-spot"></select>
+          </div>
+        </div>
+        <p class="meta" id="log-quick-help">Tap a fish to save it now. You can change the count and kept or released right after.</p>
+        <div class="log-quick-tackle" id="log-quick-tackle" hidden>
+          <p class="form-label" id="log-quick-tackle-h">Tackle, if you want it on the catch</p>
+          <div class="log-tackle-chips" id="log-quick-tackle-chips" role="group" aria-labelledby="log-quick-tackle-h"></div>
+        </div>
+        <div class="log-quick-chips" id="log-quick-chips" role="group" aria-label="Species"></div>
+        <details class="log-quick-more" id="log-quick-more">
+          <summary>More species</summary>
+          <div class="log-quick-chips" id="log-quick-chips-more" role="group" aria-label="More species"></div>
+        </details>
+        <button type="button" class="btn btn-ghost" id="log-quick-close">Close</button>
+      </div>
+      <div class="log-catch-after" id="log-catch-after" role="status" aria-live="polite" hidden>
+        <p class="log-catch-saved" id="log-catch-saved"></p>
+        <div class="log-catch-adjust">
+          <div class="log-stepper" role="group" aria-label="Count">
+            <span class="form-label">Count</span>
+            <button type="button" class="btn btn-ghost log-step" id="log-count-minus" aria-label="One fewer">&minus;</button>
+            <output id="log-count" for="log-count-minus log-count-plus">1</output>
+            <button type="button" class="btn btn-ghost log-step" id="log-count-plus" aria-label="One more">+</button>
+          </div>
+          <div class="log-fate" role="group" aria-label="Kept or released">
+            <button type="button" class="filter-chip" id="log-fate-released" aria-pressed="true">Released</button>
+            <button type="button" class="filter-chip" id="log-fate-kept" aria-pressed="false">Kept</button>
+          </div>
+        </div>
+        <div class="log-catch-actions">
+          <button type="button" class="btn btn-ghost" id="log-catch-undo">Undo</button>
+          <button type="button" class="btn btn-ghost" id="log-catch-details">Add details</button>
+          <button type="button" class="btn btn-ghost" id="log-catch-done">Done</button>
+        </div>
+      </div>
+      <div class="log-fishing" id="log-fishing" hidden>
+        <p class="log-fishing-text" id="log-fishing-text"></p>
+        <button type="button" class="btn btn-ghost" id="log-fishing-end">End trip</button>
+      </div>
+    </section>
+
+    <div class="log-chip-row">
+      <button type="button" class="log-chip" id="log-chip" data-state="none" aria-controls="log-backup">No trips saved yet</button>
+      <p class="meta log-chip-free">Your log is free, private, and yours to export anytime.</p>
+      <p class="meta" id="log-store-note" role="status" hidden></p>
+    </div>
+
+    <div class="log-tabs" id="log-tabs" role="tablist" aria-label="Your log">
+      <button type="button" class="log-tab" role="tab" id="log-tab-logbook" aria-controls="my-trips" aria-selected="true">Logbook</button>
+      <button type="button" class="log-tab" role="tab" id="log-tab-trips" aria-controls="log-trips" aria-selected="false" tabindex="-1">Trips</button>
+      <button type="button" class="log-tab" role="tab" id="log-tab-stats" aria-controls="log-stats" aria-selected="false" tabindex="-1">Stats</button>
+      <button type="button" class="log-tab" role="tab" id="log-tab-gear" aria-controls="log-gear" aria-selected="false" tabindex="-1">Gear</button>
+    </div>
+
+    <section class="log-trips" id="log-trips" role="tabpanel" aria-labelledby="log-tab-trips" hidden>
+      <h2 id="log-trips-h">Trips</h2>
+      <p class="meta">A trip starts with your first quick catch and gathers the catches that follow until you end it. Older entries are grouped by water and day.</p>
+      <div class="log-nofish">
+        <button type="button" class="btn btn-ghost" id="log-nofish-btn" aria-expanded="false" aria-controls="log-nofish-form">Log a trip with no fish</button>
+        <form class="form-block" id="log-nofish-form" action="#" method="post" hidden>
+          <div class="form-row">
+            <label for="log-nofish-date">Date</label>
+            <input type="date" id="log-nofish-date" required>
+          </div>
+          <div class="form-row">
+            <label for="log-nofish-lake">Water</label>
+            <select id="log-nofish-lake"></select>
+          </div>
+          <div class="form-row">
+            <label for="log-nofish-spot">Ramp or bank</label>
+            <select id="log-nofish-spot"></select>
+          </div>
+          <div class="form-row">
+            <label for="log-nofish-notes">Notes</label>
+            <textarea id="log-nofish-notes" maxlength="500" placeholder="Weather, moon, what you tried…"></textarea>
+          </div>
+          <div class="form-actions">
+            <button type="submit" class="btn">Save trip with no fish</button>
+            <button type="button" class="btn btn-ghost" id="log-nofish-cancel">Cancel</button>
+          </div>
+        </form>
+      </div>
+      <p class="meta" id="log-trips-empty" hidden>No trips yet. Tap Catch when you hook a fish, or log a trip with no fish.</p>
+      <div id="log-trips-list"></div>
+    </section>
+
+    <section class="log-stats" id="log-stats" role="tabpanel" aria-labelledby="log-tab-stats" hidden>
+      <h2 id="log-stats-h">Stats</h2>
+      <p class="meta">Counts from the trips saved on this phone. They show what you logged, not why fish bit. Nothing here is sent anywhere.</p>
+      <div class="log-stats-filters">
+        <div class="form-row">
+          <label for="log-stats-water">Water</label>
+          <select id="log-stats-water"><option value="">All waters</option></select>
+        </div>
+        <div class="form-row">
+          <label for="log-stats-month">Month</label>
+          <select id="log-stats-month"><option value="">Any month</option></select>
+        </div>
+      </div>
+      <p class="log-stats-scope" id="log-stats-scope"></p>
+      <p class="log-stats-sum" id="log-stats-sum" role="status"></p>
+      <p class="meta" id="log-stats-empty" hidden>No trips saved yet. Log a catch with the Catch button, and your stats show up here.</p>
+      <div id="log-stats-body"></div>
+      <p class="meta log-stats-gear">Personal bests and your life list are on the <button type="button" class="log-linkbtn" id="log-stats-gear">Gear tab</button>.</p>
+    </section>
+
+    <section class="log-gear" id="log-gear" role="tabpanel" aria-labelledby="log-tab-gear" hidden>
+      <h2 id="log-gear-h">Gear</h2>
+      <p class="meta">Your tackle box stays on this phone, like your trips. Save a lure once, then pick it in one tap when you log a catch.</p>
+      <p class="meta" id="log-gear-status" role="status" hidden></p>
+      <h3 id="log-tackle-h">Tackle box</h3>
+      <ul class="log-tackle-list" id="log-tackle-list"></ul>
+      <p class="meta" id="log-tackle-empty">No tackle saved yet. Add a lure below, and it shows up as a one tap pick on the Catch button and the trip form.</p>
+      <form class="form-block" id="log-tackle-form" action="#" method="post">
+        <h4 id="log-tackle-form-h">Add tackle</h4>
+        <div class="form-row">
+          <label for="log-tackle-name">Lure</label>
+          <input type="text" id="log-tackle-name" name="name" maxlength="60" required placeholder="e.g. Whopper Plopper">
+        </div>
+        <div class="form-row">
+          <label for="log-tackle-type">Type</label>
+          <input type="text" id="log-tackle-type" name="type" maxlength="40" placeholder="e.g. topwater, jig, crankbait">
+        </div>
+        <div class="form-row">
+          <label for="log-tackle-color">Color</label>
+          <input type="text" id="log-tackle-color" name="color" maxlength="40" placeholder="e.g. bone">
+        </div>
+        <div class="form-row">
+          <label for="log-tackle-size">Lure size</label>
+          <input type="text" id="log-tackle-size" name="size" maxlength="30" placeholder="e.g. 1/2 oz">
+        </div>
+        <div class="form-row">
+          <label for="log-tackle-rod">Rod setup</label>
+          <input type="text" id="log-tackle-rod" name="rod" maxlength="60" placeholder="e.g. 7 ft medium heavy, 15 lb braid">
+        </div>
+        <p class="meta log-tackle-err" id="log-tackle-err" role="alert" hidden></p>
+        <div class="log-tackle-form-actions">
+          <button type="submit" class="btn" id="log-tackle-save">Save tackle</button>
+          <button type="button" class="btn btn-ghost" id="log-tackle-cancel" hidden>Cancel edit</button>
+        </div>
+      </form>
+      <h3 id="log-bests-h">Personal bests</h3>
+      <p class="meta">The longest and heaviest of each species in your saved trips, in inches and pounds. When two trips tie, both are marked.</p>
+      <ul class="log-bests" id="log-bests"></ul>
+      <p class="meta" id="log-bests-empty">No lengths or weights saved yet. Add them when you edit a catch.</p>
+      <h3 id="log-life-h">Life list</h3>
+      <p class="meta">Every species in your saved trips, with the first date you logged it.</p>
+      <ul class="log-life" id="log-life"></ul>
+      <p class="meta" id="log-life-empty">No species logged yet.</p>
+    </section>
+
     <section class="log-mine" id="my-trips" aria-labelledby="my-trips-h">
       <h2 id="my-trips-h">Your trips</h2>
       <p class="meta" id="log-empty" hidden>No trips saved on this phone yet. Add your first one below.</p>
@@ -105,7 +266,7 @@
       <div class="log-find" id="log-find" hidden>
         <div class="log-find-top">
           <div class="form-row log-find-q">
-            <label for="log-find-q">Search notes, spots and bait</label>
+            <label for="log-find-q">Search notes, species, spots and bait</label>
             <input type="search" id="log-find-q" autocomplete="off" maxlength="80" placeholder="fog, full moon, cut shad…">
           </div>
           <div class="form-row log-find-sort">
@@ -136,8 +297,21 @@
               <label for="log-find-to">To date</label>
               <input type="date" id="log-find-to">
             </div>
+            <div class="form-row">
+              <label for="log-find-month">Month</label>
+              <input type="month" id="log-find-month">
+            </div>
+            <div class="form-row">
+              <label for="log-find-fate">Kept or released</label>
+              <select id="log-find-fate">
+                <option value="">Kept and released</option>
+                <option value="kept">Kept</option>
+                <option value="released">Released</option>
+              </select>
+            </div>
           </div>
           <label class="log-check"><input type="checkbox" id="log-find-photos"> Only trips with photos</label>
+          <label class="log-check"><input type="checkbox" id="log-find-cond"> Only trips with recorded conditions</label>
         </details>
         <div class="log-find-foot">
           <p class="meta" id="log-find-count" role="status" aria-live="polite"></p>
@@ -150,15 +324,24 @@
         </noscript>
       </div>
       <button type="button" class="btn btn-ghost log-more" id="log-more" hidden>Show 20 more</button>
+      <details class="how-to-read log-fold log-gallery" id="log-gallery" hidden>
+        <summary id="log-gallery-sum">Photo gallery</summary>
+        <div class="how-to-read-body">
+          <div class="log-gallery-grid" id="log-gallery-grid"></div>
+          <button type="button" class="btn btn-ghost log-more" id="log-gallery-more" hidden>Show more photos</button>
+        </div>
+      </details>
 
       <dialog class="tt-dialog log-viewer" id="log-photo-viewer" aria-labelledby="log-viewer-h">
         <h2 id="log-viewer-h">Photo</h2>
         <p class="meta" id="log-viewer-count"></p>
+        <p class="meta" id="log-viewer-orig" hidden></p>
         <img id="log-viewer-img" alt="">
         <div class="tt-actions">
           <button type="button" class="btn btn-ghost" id="log-viewer-prev">Previous</button>
           <button type="button" class="btn btn-ghost" id="log-viewer-next">Next</button>
           <button type="button" class="btn btn-danger" id="log-viewer-remove">Remove this photo</button>
+          <a class="btn btn-ghost" id="log-viewer-orig-save" download hidden>Save the original</a>
           <button type="button" class="btn" id="log-viewer-close">Close</button>
         </div>
         <div class="log-guard" id="log-ask-photo" role="alert" hidden></div>
@@ -194,6 +377,10 @@
               <div class="form-row">
                 <label for="bait">Bait</label>
                 <input type="text" id="bait" name="bait" placeholder="e.g. cut bait, nightcrawlers" required maxlength="80">
+                <div class="log-tackle-pick" id="log-tackle-pick" hidden>
+                  <p class="form-label" id="log-tackle-pick-h">From your tackle box</p>
+                  <div class="log-tackle-chips" id="log-tackle-pick-chips" role="group" aria-labelledby="log-tackle-pick-h"></div>
+                </div>
               </div>
               <div class="form-row">
                 <label for="species">Species</label>
@@ -272,6 +459,17 @@
                 <label class="btn btn-ghost log-photo-pick" id="log-photo-btn" for="log-photo-input" role="button" tabindex="0">Add photos</label>
                 <input type="file" id="log-photo-input" class="log-photo-file" accept="image/*" multiple tabindex="-1">
                 <p class="meta log-io-status" id="log-photo-status" role="status" aria-live="polite" hidden></p>
+                <div class="log-photo-hints" id="log-photo-hints" role="status" aria-live="polite" hidden></div>
+                <details class="log-photo-settings" id="log-photo-settings">
+                  <summary>Photo settings</summary>
+                  <label class="log-check"><input type="checkbox" id="log-photo-originals"> Keep the original photos too (uses more space)</label>
+                  <p class="meta">Off: each photo is saved as a smaller copy, at most 1600 pixels on the long side, without the camera&rsquo;s details. On: the file you picked is kept as well, and it goes in your backup.</p>
+                  <div id="log-photo-place-row" hidden>
+                    <label class="log-check"><input type="checkbox" id="log-photo-remove-place"> Remove location when I save</label>
+                    <p class="meta">Off: a kept original keeps its location on this phone. On: the location is taken out of the kept original when the photo is added. The smaller copy never has it. The date stays either way.</p>
+                  </div>
+                  <p class="meta log-photo-space" id="log-photo-space" role="status" hidden></p>
+                </details>
               </div>
               <div class="form-actions">
                 <button type="submit" class="btn">Save trip</button>
@@ -284,12 +482,14 @@
       <details class="how-to-read log-fold" id="log-backup">
         <summary>Back up or move your trips</summary>
         <div class="how-to-read-body">
-          <p>Save a backup file, then open it on a new phone or browser. Trips in the file are added to the ones here; nothing is replaced.</p>
+          <p>Save a Night Bite Log File (.zip), then open it on a new phone or browser. Trips in the file are added to the ones here; nothing is replaced.</p>
+          <p class="meta log-hs-nudge" id="log-hs-nudge" hidden>Using Night Bite in Safari on an iPhone or iPad? Trips saved in Safari don't move to the Home Screen app by themselves. The guide below shows how to move them.</p>
           <p class="meta">Your trips and photos stay only on this device. A backup file includes the trips in the trash, and the photos unless you leave them out. Asking the browser to keep your trips is a request, not a guarantee.</p>
           <div class="form-actions log-io">
-            <button type="button" class="btn" id="log-export">Save a backup</button>
+            <button type="button" class="btn" id="log-export">Save backup (.zip)</button>
+            <button type="button" class="btn btn-ghost" id="log-share" hidden>Share backup file</button>
             <button type="button" class="btn btn-ghost" id="log-import-btn">Open a backup</button>
-            <input type="file" id="log-import" accept=".json,application/json" hidden>
+            <input type="file" id="log-import" accept=".zip,application/zip,.json,application/json" hidden>
           </div>
           <label class="log-check" id="log-export-photos-row" hidden><input type="checkbox" id="log-export-photos" checked> Put the photos in the backup</label>
           <p class="meta log-io-status" id="log-io-status" role="status" aria-live="polite" hidden></p>
@@ -297,13 +497,38 @@
           <div class="log-backup-state" id="log-backup-status"></div>
           <div class="form-actions">
             <button type="button" class="btn btn-ghost" id="log-test-btn">Test my backup</button>
-            <input type="file" id="log-test-input" accept=".json,application/json" hidden>
+            <input type="file" id="log-test-input" accept=".zip,application/zip,.json,application/json" hidden>
           </div>
           <p class="meta log-io-status" id="log-test-status" role="status" aria-live="polite" hidden></p>
           <p class="meta" id="log-persist" role="status" aria-live="polite" hidden></p>
           <div class="form-actions">
             <button type="button" class="btn btn-ghost" id="log-persist-btn">Ask the browser to keep my trips</button>
           </div>
+          <div class="form-actions">
+            <button type="button" class="btn btn-ghost" id="log-export-json">Save a JSON backup</button>
+          </div>
+          <details class="how-to-read log-subfold" id="log-snapshots">
+            <summary>Automatic snapshots</summary>
+            <div class="how-to-read-body">
+              <p class="meta">The Log saves a snapshot on this device when your trips change: one a day for the last 7 days, plus one a week for the last 4 weeks. Snapshots stay on this device and are not a substitute for a backup file.</p>
+              <div id="log-snap-list"></div>
+              <div class="log-guard" id="log-snap-ask" role="alert" hidden></div>
+              <p class="meta log-io-status" id="log-snap-status" role="status" aria-live="polite" hidden></p>
+            </div>
+          </details>
+          <details class="how-to-read log-subfold" id="log-homescreen">
+            <summary>Move your trips from Safari to your Home Screen</summary>
+            <div class="how-to-read-body">
+              <p class="meta">On an iPhone or iPad, Night Bite opened from the Home Screen keeps its own storage, separate from Safari, so it starts empty. Three steps move your trips:</p>
+              <ol class="log-hs-steps">
+                <li>Save a Night Bite Log File (.zip) in Safari right now. <button type="button" class="btn btn-ghost" id="log-hs-save">Save backup (.zip)</button>
+                  <p class="meta log-io-status" id="log-hs-status" role="status" aria-live="polite" hidden></p></li>
+                <li>Tap Safari's Share button and choose Add to Home Screen.</li>
+                <li>Open Night Bite from your Home Screen and open that .zip file with Open a backup.</li>
+              </ol>
+              <p class="meta">Older JSON backups open the same way.</p>
+            </div>
+          </details>
           <div class="form-actions">
             <button type="button" class="btn btn-ghost btn-danger" id="clear-user-entries">Clear my trips</button>
           </div>
@@ -335,6 +560,11 @@
       <summary>Share a trip</summary>
       <div class="how-to-read-body">
         <p class="meta">Public ramp and area names only. No secret GPS, no private property. Text notes only, no photos. Sent trips wait for review and only go up once they&rsquo;re approved.</p>
+        <div class="log-share-preview" id="log-share-preview" hidden>
+          <h3 id="log-share-preview-h" tabindex="-1">What will be sent</h3>
+          <p class="meta">Filled in from your saved trip: date, species, ramp, time window, bait and kept or released. Your notes, photos, conditions and location are not copied. Check it, change anything, and send it yourself with Send for review.</p>
+          <dl class="trip-dl" id="log-share-preview-list"></dl>
+        </div>
         <form class="form-block" id="community-trip-form">
           <div class="form-row">
             <label for="c-date">Date</label>
@@ -493,7 +723,7 @@
         <a href="whisperwood.html">Whisperwood Vale</a>
         <a href="log">Log</a>
         <a href="about">About</a>
-        <a href="updates" data-updates="2026-12-22">What&rsquo;s new</a>
+        <a href="updates" data-updates="2026-12-29">What&rsquo;s new</a>
         <a href="privacy">Privacy</a>
         <a href="mailto:contact@nightbiteoh.com?subject=Correction">Contact / send a correction</a>
         <button type="button" class="a11y-open" data-a11y-open hidden>Display</button>
@@ -515,18 +745,23 @@
       <p class="disclaimer-short">The Night Bite is unofficial and personal. Not affiliated with ODNR, the City of Columbus, USGS, or the US&nbsp;Army Corps of Engineers.</p>
     </div>
   </footer>
-  <script src="js/refresh.js?v=v61-2026-12-22" defer></script>
-  <script src="js/sw-update.js?v=v61-2026-12-22" defer></script>
-  <script src="js/alerts.js?v=v61-2026-12-22" defer></script>
-  <script src="js/nav.js?v=v61-2026-12-22" defer></script>
-  <script src="js/visits.js?v=v61-2026-12-22" defer></script>
-  <script src="js/lake-picker.js?v=v61-2026-12-22" defer></script>
-  <script src="js/log-photos.js?v=v61-2026-12-22" defer></script>
-  <script src="js/log.js?v=v61-2026-12-22" defer></script>
-  <script src="js/community-log.js?v=v61-2026-12-22" defer></script>
-  <script src="js/tournaments.js?v=v61-2026-12-22" defer></script>
-  <script src="js/fold-anchors.js?v=v61-2026-12-22" defer></script>
-  <script src="js/a11y.js?v=v61-2026-12-22" defer></script>
+  <script src="js/refresh.js?v=v62-2026-12-29" defer></script>
+  <script src="js/sw-update.js?v=v62-2026-12-29" defer></script>
+  <script src="js/alerts.js?v=v62-2026-12-29" defer></script>
+  <script src="js/nav.js?v=v62-2026-12-29" defer></script>
+  <script src="js/visits.js?v=v62-2026-12-29" defer></script>
+  <script src="js/lake-picker.js?v=v62-2026-12-29" defer></script>
+  <script src="js/log-zip.js?v=v62-2026-12-29" defer></script>
+  <script src="js/log-photos.js?v=v62-2026-12-29" defer></script>
+  <script src="js/astro.js?v=v62-2026-12-29" defer></script>
+  <script src="js/log-conditions.js?v=v62-2026-12-29" defer></script>
+  <script src="js/log.js?v=v62-2026-12-29" defer></script>
+  <script src="js/log-csv.js?v=v62-2026-12-29" defer></script>
+  <script src="js/log-more.js?v=v62-2026-12-29" defer></script>
+  <script src="js/community-log.js?v=v62-2026-12-29" defer></script>
+  <script src="js/tournaments.js?v=v62-2026-12-29" defer></script>
+  <script src="js/fold-anchors.js?v=v62-2026-12-29" defer></script>
+  <script src="js/a11y.js?v=v62-2026-12-29" defer></script>
 <!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "145e7409a0914c4cb3ccff3fffe4f1f4"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>
