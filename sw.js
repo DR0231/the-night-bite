@@ -37,7 +37,7 @@
  * Kill switch: see SERVICE-WORKER.md.
  */
 var PREFIX = "nb-live-";
-var VERSION = "v63-2026-12-29";
+var VERSION = "v64-2026-12-29";
 var SCOPE = new URL("./", self.location).href;
 var NETWORK_TIMEOUT = 4000;
 var PRECACHE_CACHE = PREFIX + "precache";
@@ -747,7 +747,7 @@ var REVISIONS = {
   "favicon.svg": "a4203bb6ec2d",
   "favicon.ico": "ec8fafebba48",
   "apple-touch-icon.png": "ae1b52f0a95b",
-  "css/styles.css": "1bd771b95ae5",
+  "css/styles.css": "c497368c1973",
   "js/alerts.js": "713acdc6077f",
   "js/astro.js": "b4bc6eaae49d",
   "js/night-rules.js": "2da2ee317b64",
