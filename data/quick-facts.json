@@ -2661,6 +2661,319 @@
           "https://dam.assets.ohio.gov/image/upload/ohiodnr.gov/documents/wildlife/maps/fergusonmetzgerreservoirs2.pdf"
         ]
       ]
+    },
+    "walborn": {
+      "checked": "2026-12-29",
+      "title": "Dale Walborn Reservoir Fishing: Map, Ramp, Rules",
+      "description": "Dale Walborn Reservoir fishing near Alliance: 10 hp limit, boat ramp off Price St. NE, hybrid striped bass stocked, no live gauge. Unofficial.",
+      "motors": "10 hp limit (ODNR).",
+      "ramps": "Boat ramp and marina at 11324 Price St. NE (Stark Parks).",
+      "pool": "Normal summer pool is 1,093.50 ft, the level the ODNR fishing map is drawn at.",
+      "night": "Open 24 hours (Stark Parks).",
+      "hours": {
+        "none": true,
+        "note": "Stark Parks lists Open 24 Hours. That page is not on the hours-chip source list, so no hours chip is shown. The Night rules row says open 24 hours (Stark Parks).",
+        "checked": "2026-12-29"
+      },
+      "sources": [
+        [
+          "ODNR, Dale Walborn Reservoir Fishing Area",
+          "https://ohiodnr.gov/go-and-do/plan-a-visit/find-a-property/dale-walborn-reservoir-fishing-area"
+        ],
+        [
+          "ODNR Walborn Reservoir fishing map",
+          "https://dam.assets.ohio.gov/image/upload/ohiodnr.gov/documents/wildlife/maps/walbornreservoir.pdf"
+        ],
+        [
+          "Stark Parks, Walborn Reservoir",
+          "https://starkparks.com/parks/walborn-reservoir"
+        ]
+      ]
+    },
+    "deercreekalliance": {
+      "checked": "2026-12-29",
+      "title": "Deer Creek Reservoir near Alliance Fishing: Map, Ramp, Rules",
+      "description": "Deer Creek Reservoir near Alliance fishing: electric motors only, boat launch off Price St. NE, no live gauge. Not Deer Creek Lake. Unofficial.",
+      "motors": "Electric motors only (ODNR).",
+      "ramps": "Boat launch at 14514 Price St. NE (Stark Parks).",
+      "pool": "Normal summer pool is 1,037 ft, the level the ODNR fishing map is drawn at.",
+      "night": "Open 24 hours (Stark Parks).",
+      "hours": {
+        "none": true,
+        "note": "Stark Parks lists Open 24 Hours. That page is not on the hours-chip source list, so no hours chip is shown. The Night rules row says open 24 hours (Stark Parks).",
+        "checked": "2026-12-29"
+      },
+      "sources": [
+        [
+          "ODNR, Deer Creek Reservoir Fishing Area",
+          "https://ohiodnr.gov/go-and-do/plan-a-visit/find-a-property/deer-creek-reservoir-fishing-area"
+        ],
+        [
+          "ODNR Deer Creek Reservoir fishing map",
+          "https://dam.assets.ohio.gov/image/upload/ohiodnr.gov/documents/wildlife/maps/deercreekreservoir1.pdf"
+        ],
+        [
+          "Stark Parks, Deer Creek Reservoir",
+          "https://starkparks.com/parks_and_trails/deer_creek_reservoir.php"
+        ]
+      ]
+    },
+    "belmontlake": {
+      "checked": "2026-12-29",
+      "title": "Belmont Lake Fishing: Map, Ramp, Rules",
+      "description": "Belmont Lake fishing at Barkcamp State Park: electric motors only, boat ramp at the west end, saugeye stocked, no live gauge. Unofficial.",
+      "motors": "Electric motors only (ODNR).",
+      "ramps": "One-lane concrete ramp with a wooden dock at the west end (ODNR).",
+      "pool": "Normal summer pool is 1,085 ft, the level the ODNR fishing map is drawn at.",
+      "night": "Fishing is allowed at any time under the state park rule (ODNR).",
+      "hours": {
+        "none": true,
+        "note": "State park hours close overnight, but people actually engaged in fishing may be there at any time (ODNR). No hours chip is shown.",
+        "checked": "2026-12-29"
+      },
+      "sources": [
+        [
+          "ODNR, Barkcamp State Park",
+          "https://ohiodnr.gov/go-and-do/plan-a-visit/find-a-property/barkcamp-state-park"
+        ],
+        [
+          "ODNR Belmont Lake fishing map",
+          "https://dam.assets.ohio.gov/image/upload/ohiodnr.gov/documents/wildlife/maps/belmontlake2.pdf"
+        ],
+        [
+          "Ohio Administrative Code 1501:46-7-01",
+          "https://codes.ohio.gov/ohio-administrative-code/rule-1501:46-7-01"
+        ]
+      ]
+    },
+    "chippewalake": {
+      "checked": "2026-12-29",
+      "title": "Chippewa Lake Fishing: Map, Ramp, Rules",
+      "description": "Chippewa Lake fishing: 399 hp limit, boat launch at 7830 Westfield Landing, saugeye stocked, no live gauge. Unofficial.",
+      "motors": "399 hp limit (ODNR). Idle speed from sunset to sunrise (the park district).",
+      "ramps": "Boat launch at 7830 Westfield Landing, southwest shore (the park district).",
+      "pool": "Normal summer pool is 987 ft, the level the ODNR fishing map is drawn at.",
+      "night": "The boat ramp area and the water are open 24 hours (the park district).",
+      "hours": {
+        "none": true,
+        "note": "The boat ramp area and the water are open 24 hours. No hours chip is shown.",
+        "checked": "2026-12-29"
+      },
+      "sources": [
+        [
+          "ODNR, Chippewa Lake Fishing Area",
+          "https://ohiodnr.gov/go-and-do/plan-a-visit/find-a-property/chippewa-lake-fishing-area"
+        ],
+        [
+          "ODNR Chippewa Lake fishing map",
+          "https://dam.assets.ohio.gov/image/upload/ohiodnr.gov/documents/wildlife/maps/chippewalake.pdf"
+        ],
+        [
+          "Chippewa Lake Park",
+          "https://medinacountyparks.com/park/chippewa-lake-park/"
+        ],
+        [
+          "Chippewa Lake Park rules",
+          "https://medinacountyparks.com/rules-regulations/"
+        ]
+      ]
+    },
+    "willscreek": {
+      "checked": "2026-12-29",
+      "title": "Wills Creek Lake Fishing: Level, Ramp, Rules",
+      "description": "Wills Creek Lake fishing: live Corps level, 10 hp limit, ramp off State Route 83, saugeye stocked. Unofficial.",
+      "motors": "10 hp limit (ODNR). Idle or no wake speed in the shore zone (within 300 ft of shore, or between shore and the buoys) and in buoyed no wake zones, at any time.",
+      "ramps": "Boat ramp off State Route 83 and CR 410 (ODNR).",
+      "pool": "Normal summer pool is 742 ft, the level the ODNR fishing map is drawn at.",
+      "night": "6 mph and no towing from sunset to sunrise (MWCD rule). MWCD areas close from 11 p.m. to 6 a.m. except to people fishing, hunting or boating.",
+      "hours": {
+        "authority": "mwcd",
+        "open": "06:00",
+        "close": "23:00",
+        "fishing_after_hours": true,
+        "chip": "Closed 11 p.m. to 6 a.m. except fishing (MWCD)",
+        "source": [
+          "MWCD Rules and Regulations, rule 1.13",
+          "https://www.mwcd.org/wp-content/uploads/2023/11/rules_and_regulations_for_web2.pdf"
+        ],
+        "checked": "2026-12-29"
+      },
+      "sources": [
+        [
+          "ODNR, Wills Creek Fishing Area",
+          "https://ohiodnr.gov/go-and-do/plan-a-visit/find-a-property/wills-creek-fishing-area"
+        ],
+        [
+          "ODNR Wills Creek fishing map",
+          "https://dam.assets.ohio.gov/image/upload/ohiodnr.gov/documents/wildlife/maps/willscreeklake2.pdf"
+        ],
+        [
+          "MWCD, Wills Creek Lake",
+          "https://www.mwcd.org/places/wills-creek-lake/"
+        ],
+        [
+          "MWCD Rules and Regulations",
+          "https://www.mwcd.org/wp-content/uploads/2023/11/rules_and_regulations_for_web2.pdf"
+        ]
+      ]
+    },
+    "findleylake": {
+      "checked": "2026-12-29",
+      "title": "Findley Lake Fishing: Map, Ramps, Rules",
+      "description": "Findley Lake fishing at Findley State Park: electric motors only, two boat ramps, no live gauge. Not Findlay Reservoirs. Unofficial.",
+      "motors": "Electric motors only (ODNR).",
+      "ramps": "Main boat ramp on the west side, Park Road 4, and campground boat ramp on the east side, Park Road 10 (ODNR).",
+      "pool": "Normal summer pool is 880 ft, the level the ODNR fishing map is drawn at.",
+      "night": "Fishing is allowed at any time under the state park rule (ODNR).",
+      "hours": {
+        "none": true,
+        "note": "State park hours close overnight, but people actually engaged in fishing may be there at any time (ODNR). No hours chip is shown.",
+        "checked": "2026-12-29"
+      },
+      "sources": [
+        [
+          "ODNR, Findley State Park",
+          "https://ohiodnr.gov/go-and-do/plan-a-visit/find-a-property/findley-state-park"
+        ],
+        [
+          "ODNR Findley Lake fishing map",
+          "https://dam.assets.ohio.gov/image/upload/ohiodnr.gov/documents/wildlife/maps/findleylake2.pdf"
+        ],
+        [
+          "Ohio Administrative Code 1501:46-7-01",
+          "https://codes.ohio.gov/ohio-administrative-code/rule-1501:46-7-01"
+        ]
+      ]
+    },
+    "lakesnowden": {
+      "checked": "2026-12-29",
+      "title": "Lake Snowden Fishing: Map, Ramp, Rules",
+      "description": "Lake Snowden fishing near Albany: no horsepower limit, idle speed only, one boat ramp, no live gauge. Unofficial.",
+      "motors": "No horsepower limit (ODNR). Idle speed, no wake, at all times (Hocking College; state rule).",
+      "ramps": "One boat ramp on the south shore off Lake Snowden Drive, beside the swim area (ODNR fishing map).",
+      "pool": "Normal summer pool is 739 ft, the level the ODNR fishing map is drawn at.",
+      "night": "Hocking College's Lake Snowden pages list no lake hours, so there's no official night rule to show; follow posted signs.",
+      "hours": {
+        "none": true,
+        "note": "No official page we found states hours for this water, so there's no night rule to show; follow posted signs.",
+        "checked": "2026-12-29"
+      },
+      "sources": [
+        [
+          "ODNR, Lake Snowden Fishing Area",
+          "https://ohiodnr.gov/go-and-do/plan-a-visit/find-a-property/lake-snowden-fishing-area"
+        ],
+        [
+          "ODNR Lake Snowden fishing map",
+          "https://dam.assets.ohio.gov/image/upload/ohiodnr.gov/documents/wildlife/maps/lakesnowden2.pdf"
+        ],
+        [
+          "Hocking College, Lake Snowden fishing and boating",
+          "https://lakesnowden.hocking.edu/fishing-and-boating"
+        ],
+        [
+          "Ohio Administrative Code 1501:47-7-14",
+          "https://codes.ohio.gov/ohio-administrative-code/rule-1501:47-7-14"
+        ]
+      ]
+    },
+    "forkedrun": {
+      "checked": "2026-12-29",
+      "title": "Forked Run Lake Fishing: Map, Ramps, Rules",
+      "description": "Forked Run Lake fishing at Forked Run State Park: no wake over 10 hp, two boat ramps, night fishing allowed, no live gauge. Unofficial.",
+      "motors": "No horsepower limit, but boats over 10 hp must run at no-wake speed (ODNR).",
+      "ramps": "Boat ramp at the dam, with tie-ups, and the Curtis Hollow Road ramp, with no amenities (ODNR).",
+      "night": "Park hours are 6 a.m. to 11 p.m.; ODNR allows legitimate recreation, like fishing, outside those hours.",
+      "hours": {
+        "authority": "odnr",
+        "open": "06:00",
+        "close": "23:00",
+        "fishing_after_hours": true,
+        "chip": "Park hours end 11 p.m., fishing allowed after (ODNR)",
+        "source": [
+          "ODNR, Forked Run State Park",
+          "https://ohiodnr.gov/go-and-do/plan-a-visit/find-a-property/forked-run-state-park"
+        ],
+        "checked": "2026-12-29"
+      },
+      "sources": [
+        [
+          "ODNR, Forked Run State Park",
+          "https://ohiodnr.gov/go-and-do/plan-a-visit/find-a-property/forked-run-state-park"
+        ],
+        [
+          "ODNR Forked Run Lake fishing map",
+          "https://dam.assets.ohio.gov/image/upload/ohiodnr.gov/documents/wildlife/maps/forkedrunlake1.pdf"
+        ],
+        [
+          "Ohio Administrative Code 1501:46-7-01",
+          "https://codes.ohio.gov/ohio-administrative-code/rule-1501:46-7-01"
+        ]
+      ]
+    },
+    "springfieldlake": {
+      "checked": "2026-12-29",
+      "title": "Springfield Lake near Akron Fishing: Map, Ramps, Rules",
+      "description": "Springfield Lake fishing near Akron: 250 hp from 10 a.m. to 7 p.m., two fee ramps, village park night rule, no live gauge. Unofficial.",
+      "motors": "250 hp from 10 a.m. to 7 p.m.; 10 hp at all other times (ODNR). Idle or no wake from 7 p.m. to 10 a.m. (state rule).",
+      "ramps": "Fee ramp on the south shore at Dodds Lakefront Park, and a fee ramp on the northwest shore at Danfield Road (ODNR facilities layer; ODNR fishing map).",
+      "pool": "Normal summer pool is 1,075.37 ft, the level the ODNR fishing map is drawn at.",
+      "night": "Fishing from the Lakemore village park premises is not permitted between 10 p.m. and 6 a.m. without permission from the Lakemore Police Department (Village of Lakemore). Springfield Township park rules except quiet use of the lakefront for night fishing (Springfield Township).",
+      "hours": {
+        "none": true,
+        "note": "No official page we found states hours for this water, so there's no night rule to show; follow posted signs.",
+        "checked": "2026-12-29"
+      },
+      "sources": [
+        [
+          "ODNR, Springfield Lake Fishing Area",
+          "https://ohiodnr.gov/go-and-do/plan-a-visit/find-a-property/springfield-lake-fishing-area"
+        ],
+        [
+          "ODNR Springfield Lake fishing map",
+          "https://dam.assets.ohio.gov/image/upload/ohiodnr.gov/documents/wildlife/maps/springfieldlake2.pdf"
+        ],
+        [
+          "Village of Lakemore, park rentals and rules",
+          "https://lakemoreohio.org/village-park-rentals.html"
+        ],
+        [
+          "Springfield Township parks rules",
+          "https://www.springfieldtownship.us/DocumentCenter/View/109/Parks-Rules-PDF"
+        ],
+        [
+          "Ohio Administrative Code 1501:47-7-10",
+          "https://codes.ohio.gov/ohio-administrative-code/rule-1501:47-7-10"
+        ]
+      ]
+    },
+    "rushcreek": {
+      "checked": "2026-12-29",
+      "title": "Rush Creek Lake Fishing: Map, Ramp, Rules",
+      "description": "Rush Creek Lake fishing near Somerset: 10 hp limit, one boat ramp, 15 inch bass minimum, no live gauge. Unofficial.",
+      "motors": "10 hp limit (ODNR).",
+      "ramps": "Boat ramp and parking on the southwest side off Thornville Road (ODNR).",
+      "pool": "Normal summer pool is 930 ft, the level the ODNR fishing map is drawn at.",
+      "night": "ODNR's Rush Creek Lake Fishing Area page lists no hours, so there's no official night rule to show; follow posted signs.",
+      "hours": {
+        "none": true,
+        "note": "No official page we found states hours for this water, so there's no night rule to show; follow posted signs.",
+        "checked": "2026-12-29"
+      },
+      "sources": [
+        [
+          "ODNR, Rush Creek Lake Fishing Area",
+          "https://ohiodnr.gov/go-and-do/plan-a-visit/find-a-property/rush-creek-lake-fishing-area"
+        ],
+        [
+          "ODNR Rush Creek Lake fishing map",
+          "https://dam.assets.ohio.gov/image/upload/ohiodnr.gov/documents/wildlife/maps/rushcreeklake2.pdf"
+        ],
+        [
+          "Ohio Administrative Code 1501:31-13-09",
+          "https://codes.ohio.gov/ohio-administrative-code/rule-1501:31-13-09"
+        ]
+      ]
     }
   }
 }

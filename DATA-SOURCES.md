@@ -785,3 +785,179 @@ Added to `data/bait-shops.json`, with a short seasonal note on the bait card. No
 - Leesville North Fork Marina & Campground, 2126 Azalea Rd SW, Carrollton, OH 44615. The official camping page says the North Fork marina / camp store is stocked with bait and tackle. The contact page says North Fork is closed for the winter, with no dates. Note: Seasonal. Drive time about 35 minutes, OSRM from the South Fork Marina ramp, the origin that gives Leesville Lake South Fork Marina its listed 5 minutes. https://www.leesvillelake.com/camping and https://www.leesvillelake.com/contact
 
 Left unchanged: Caesar Creek State Park Marina. The official marina page gives docks from Apr 1 to Oct 15 and lists live bait, but it does not say the bait shop itself is seasonal. Long Lake Bait & Tackle stays as it was; its listing says temporarily closed, not seasonal.
+
+## Dale Walborn Reservoir (local preview build, Dec. 29, 2026)
+
+Slug `walborn`. Not pushed.
+
+- Shoreline: ODNR Division of Wildlife Lake Fishing map service, Lake Background layer, DALE WALBORN RESERVOIR. Pixel map and refined pool-card chart are drawn from that polygon, including the three outer parts and the islands. Not OpenStreetMap.
+- Size: nearly 700 acres (ODNR page; 657 on the fishing map). Shoreline 19 miles on the fishing map.
+- Normal summer pool: 1,093.50 ft on the ODNR fishing map, surveyed 2013, revised 2021. No live gauge. USGS site 405823081104000 returned no readings.
+- Ramp: 11324 Price Street NE, from Stark Parks and the ODNR boating facilities list (Walborn Marina, 40.97694, -81.18127). The ODNR fishing area page says the launch is off Price St NW. The page uses NE and names Stark Parks and the ODNR boating list.
+- Motors: 10 hp (ODNR). Boats up to 25 ft (Stark Parks).
+- Night: Open 24 Hours (Stark Parks). No hours chip, because starkparks.com is not on the hours-chip source list.
+- Species: ODNR Where to Fish export, ZIP 44601, read Dec. 29, 2026, lists Dale Walborn Reservoir: black crappie (2021), channel catfish (2017), hybrid striped bass (2025), largemouth bass (2021), white crappie (2021), yellow perch (2025). ODNR stocking records also list channel catfish yearlings in 2019 and hybrid striped bass fingerlings, 11,171 in 2025 and 33,976 in 2026. The ODNR fishing area page and the fishing map text do not name species. The Stark Parks species list is park-wide and is not used. The 2026 fish consumption advisory names channel catfish, white crappie and largemouth bass, already on the ODNR list, so no extra non-ODNR species note was added.
+- Bait: verified shops already on the site near Walborn: Tall Tales Bait & Tackle, Les's Bait & Marina, Mogadore Bait, Tackle & Marine Repair, Dan's West Branch Bait & Tackle. Drive minutes are the site estimate, rounded to 5.
+- Hours: Stark Parks lists Open 24 Hours. No hours chip. The chip needs authority city, odnr or mwcd, and starkparks.com is not on the hours source list. The Night rules row stays.
+- Bass: 5 per day, 15 inch minimum, 2026-27 regulations.
+
+## Deer Creek Reservoir near Alliance (local build, Dec. 29, 2026)
+
+Slug `deercreekalliance`. Not pushed. Not Deer Creek Lake (`/deercreek/`).
+
+- Shoreline: ODNR Division of Wildlife Lake Fishing map service, Lake Background layer, DEER CREEK RESERVOIR. Pixel map and refined pool-card chart are drawn from that polygon.
+- Size: 314 acres (ODNR page); 334 acres of fishing water on the fishing map. Stark Parks also says 334 acres.
+- Shoreline length: 8 miles (ODNR page); 10.7 miles on the fishing map.
+- Depth: maximum depth 20 ft (ODNR page). Map contours run to 18 ft.
+- Normal summer pool: 1,037 ft on the ODNR fishing map, surveyed 2006. No live gauge.
+- Ramp: Deer Creek Reservoir-Stark Co. Parks, Price Street NE, 40.97449, -81.12375, electric only, from the ODNR Watercraft boating facilities layer. Address 14514 Price Street NE (Stark Parks).
+- Motors: electric motors only (ODNR). Stark Parks also says electric motors only. The Stark Parks phrase "10 hp limit" is not used as a gas allowance.
+- Night: Open 24 Hours (Stark Parks). No hours chip.
+- Shore rule: left off. The Alliance ordinance was not reopened.
+- Species: ODNR Where to Fish export lists DEER CREEK RESERVOIR: black crappie (2021), channel catfish (2016), largemouth bass (2021), white crappie (2021).
+- Stocking: DEER CREEK RESERVOIR, 2019, 1,686 channel catfish yearlings. No 2025 or 2026 record. Deer Creek Lake rows are not used.
+- Bass: statewide 5 per day, 12 in minimum. Not on the special bass lists.
+- Bait: Tall Tales Bait & Tackle and Les's Bait & Marina, already verified shops on the site.
+
+## Belmont Lake (local build, Dec. 29, 2026)
+
+Slug `belmontlake`. Not pushed.
+
+- Shoreline: ODNR Division of Wildlife Lake Fishing map service, Lake Background layer, BELMONT LAKE. Pixel map and refined pool-card chart are drawn from that polygon.
+- Size: 117 acres (ODNR Barkcamp State Park page); 109 acres of water on the fishing map.
+- Shoreline length: 5.8 miles on the fishing map.
+- Depth: maximum depth not published. Deepest contour label on the fishing map is 39 ft. Not called a published maximum.
+- Normal summer pool: 1,085 ft on the ODNR fishing map, surveyed 1999, revised 2008. No live gauge.
+- Ramp: Barkcamp State Park, 40.0488, -81.02396, electric only, from the ODNR Watercraft boating facilities layer. Park page: one-lane concrete ramp with a wooden dock, west end. Street address left off.
+- Motors: electric motors only (ODNR park page and OAC 1501:47-3-17).
+- Night: fishing allowed at any time under the state park rule (OAC 1501:46-7-01). Night speed 10 mph sunset to sunrise (OAC 1501:47-3-09).
+- Species: the earlier Where to Fish export was the ZIP 44601 list and does not include Belmont Lake. The unfiltered ODNR Where to Fish export, saved as /workspace/nb-newwaters/wtf/Where to Fish-Export-all-locations.csv on Dec. 29, 2026, lists BELMONT LAKE: black crappie (2024), bluegill (2024), channel catfish (2016), largemouth bass (2022), redear sunfish (2024), saugeye (2024), white bass (2007), white crappie (2024), yellow perch (2024). Site species: largemouth bass, bluegill, channel catfish, white crappie, black crappie, saugeye, yellow perch, white bass. Redear sunfish is left off because the site has no redear page.
+- Stocking: 2025, 12,981 saugeye and 27,427 yellow perch; 2026, 13,637 saugeye and 20,491 yellow perch.
+- Bass: 3 per day, no more than 2 under 14 in, no more than 1 at 20 in or longer.
+- Drawdown: ODNR lists a 3 ft winter drawdown. Shown on the dock season notes, linked to ODNR winter drawdowns. The refill date is left off because the saved table prints it as 02/01/26 - 02/28/27.
+- Bait: Old Barn Bait, already a verified shop on the site.
+
+## Chippewa Lake (local build, Dec. 29, 2026)
+
+Slug `chippewalake`. Not pushed.
+
+- Shoreline: ODNR Division of Wildlife Lake Fishing map service, Lake Background layer, CHIPPEWA LAKE. Pixel map and refined pool-card chart are drawn from that polygon.
+- Size: 325 acres (ODNR page; 335 on the fishing map; 330 from the park district).
+- Shoreline length: 3.1 miles on the fishing map.
+- Depth: maximum depth not published. Deepest contour label on the fishing map is 24 ft.
+- Normal summer pool: 987 ft on the ODNR fishing map, surveyed 2012. No live gauge.
+- Ramp: boat launch at 7830 Westfield Landing, southwest shore, 41.0610, -81.9099. The public ramp is not in the ODNR facilities layer.
+- Motors: 399 hp limit (ODNR). Idle speed from sunset to sunrise. No wake at any time in the south bay, western shore and eastern shore zones.
+- Night: the boat ramp area and the water are open 24 hours (the park district). No hours chip.
+- Species: ODNR Where to Fish lists largemouth bass, bluegill, black crappie and white crappie. Saugeye is from ODNR stocking: 34,000 fingerlings in 2025 and 33,566 in 2026.
+- Bass: statewide, 5 a day, 12 in minimum (2026-27 rules).
+- Bait: verified shops already on the site near Chippewa Lake: Chatham General Store, The Pipe Rack, Long Lake Bait & Tackle, Chet & Fran's Country Store. Drive minutes are the site estimate, rounded to 5.
+- Share card: `assets/og/og-chippewalake.png`, the site art with the lake name.
+
+## Wills Creek Lake (local build, Dec. 29, 2026)
+
+Slug `willscreek`. Not pushed.
+
+- Shoreline: ODNR Division of Wildlife Lake Fishing map service, Lake Background layer, WILLS CREEK. Pixel map and refined pool-card chart are drawn from that polygon.
+- Size: 375 acres (ODNR page and fishing map; MWCD lists 900 acres).
+- Shoreline length: 20.3 miles on the fishing map.
+- Depth: maximum depth 12 ft (ODNR).
+- Normal summer pool: 742 ft, the ODNR map summer pool and the MWCD conservation pool. Live level is the Army Corps CWMS series WillsCr-Lake.Elev.Inst.15Minutes.0.OBS. Outflow is not shown: the outflow series did not return recent values.
+- Ramp: boat ramp off State Route 83 and CR 410, 40.15349, -81.79667, from the ODNR boating facilities layer.
+- Motors: 10 hp limit (ODNR). Idle or no wake speed in the shore zone, within 300 ft of shore or between shore and the buoys, and in buoyed no wake zones, at any time (MWCD).
+- Night: 6 mph and no towing from sunset to sunrise (MWCD rule). MWCD areas close from 11 p.m. to 6 a.m. except to people fishing, hunting or boating.
+- Species: largemouth bass, channel catfish, black crappie, white crappie, saugeye and white bass. Spotted bass is left off because there is no species page.
+- Stocking: saugeye fingerlings, 37,613 in 2025 and 37,500 in 2026.
+- Bass: statewide, 5 a day, 12 in minimum (2026-27 rules).
+- Bait: Salt Fork Outdoors (Bait Shop), already a verified shop on the site, about 40 minutes by the site drive estimate.
+- Share card: `assets/og/og-willscreek.png`, the site art with the lake name.
+
+## Findley Lake (local build, Dec. 29, 2026)
+
+Slug `findleylake`. Not pushed. Not Findlay Reservoirs (`/findlayreservoirs/`).
+
+- Shoreline: ODNR Division of Wildlife Lake Fishing map service, Lake Background layer, FINDLEY LAKE. Pixel map and refined pool-card chart are drawn from that polygon.
+- Size: 93 acres (ODNR park page; 83 on the fishing map).
+- Shoreline length: 4.2 miles on the fishing map.
+- Depth: maximum depth not published. Deepest contour label on the fishing map is 21 ft.
+- Normal summer pool: 880 ft on the ODNR fishing map, revised 2012. No live gauge.
+- Ramps: main boat ramp on the west side, Park Road 4, 41.12867, -82.21473, and campground boat ramp on the east side, Park Road 10, 41.12512, -82.21479, from the ODNR facilities layer.
+- Motors: electric motors only (ODNR).
+- Night: fishing is allowed at any time under the state park rule (ODNR).
+- Species: ODNR Where to Fish lists channel catfish (2023), largemouth bass (2017), smallmouth bass (2006) and white crappie (2012). Bluegill is named on the ODNR park page.
+- Stocking: 1,423 channel catfish in 2025. No 2026 row.
+- Bass: 4 a day, 2 less than 15 inches and 2 at 15 inches or longer (2026-27 rules).
+- Bait: verified shops already on the site near Findley Lake: Chet & Fran's Country Store and Chatham General Store. Drive minutes are the site estimate, rounded to 5.
+- Share card: `assets/og/og-findleylake.png`, the site art with the lake name.
+
+## Lake Snowden (local build, Dec. 29, 2026)
+
+Slug `lakesnowden`. Not pushed.
+
+- Shoreline: ODNR Division of Wildlife Lake Fishing map service, Lake Background layer, LAKE SNOWDEN. Pixel map and refined pool-card chart are drawn from that polygon.
+- Size: 143 acres on the fishing map; about 136 acres (Hocking College).
+- Shoreline length: 7.2 miles on the fishing map.
+- Depth: maximum depth 42 ft (ODNR).
+- Normal summer pool: 739 ft on the ODNR fishing map, revised 2010. No live gauge.
+- Ramp: Lake Snowden boat ramp on the south shore off Lake Snowden Drive, beside the swim area, 39.24423, -82.19272, from the ODNR facilities layer.
+- Motors: no horsepower limit (ODNR). Idle speed, no wake, at all times (Hocking College; state rule).
+- Night: Hocking College's Lake Snowden pages list no lake hours, so there's no official night rule to show; follow posted signs. No night access is claimed.
+- Species: ODNR Where to Fish lists channel catfish, largemouth bass, saugeye and white crappie.
+- Stocking: 3,650 channel catfish in 2025. No 2026 row.
+- Bass: 4 a day, split at 15 inches, plus the park request to return bass from 12 to 15 inches.
+- Bait: The Cabin at Athens Ace Hardware, already a verified shop on the site. Drive minutes are the site estimate, rounded to 5.
+- Share card: `assets/og/og-lakesnowden.png`, the site art with the lake name.
+
+## Forked Run Lake (local build, Dec. 29, 2026)
+
+Slug `forkedrun`. Not pushed.
+
+- Shoreline: Forked Run is not in the ODNR lake background layer, so the outline is OpenStreetMap way 261541770. Pixel map and refined pool-card chart are drawn from that polygon.
+- Size: 120 acres on the ODNR boating text; 102 acres in the park history; 107 surface acres on the fishing map.
+- Shoreline length: 8.5 miles on the fishing map.
+- Depth: maximum depth not published.
+- Normal summer pool: not published. No live gauge.
+- Ramps: boat ramp at the dam, 39.092, -81.76921, and Curtis Hollow Road ramp, 39.1027, -81.78631, from the ODNR facilities layer. The Ohio River access ramp is not a lake ramp.
+- Motors: no horsepower limit, but boats over 10 hp must run at no-wake speed (ODNR).
+- Night: park hours are 6 a.m. to 11 p.m.; ODNR allows legitimate recreation, like fishing, outside those hours.
+- Species: ODNR Where to Fish lists black crappie, channel catfish, largemouth bass and white crappie. Rainbow trout is from the ODNR stocking export.
+- Stocking: 502 rainbow trout in 2024. No 2025 or 2026 row.
+- Bass: statewide, 5 a day, 12 in minimum (2026-27 rules).
+- Bait: The Cabin at Athens Ace Hardware and Outdoorsmen's Cave, already verified shops on the site. Drive minutes are the site estimate, rounded to 5.
+- Share card: `assets/og/og-forkedrun.png`, the site art with the lake name.
+
+## Springfield Lake near Akron (local build, Dec. 29, 2026)
+
+Slug `springfieldlake`. Not pushed. Name keeps "near Akron".
+
+- Shoreline: ODNR Division of Wildlife Lake Fishing map service, Lake Background layer. Pixel map and refined pool-card chart are drawn from that polygon.
+- Size: 290 acres on the fishing map.
+- Shoreline length: 3.2 miles on the fishing map.
+- Depth: deepest contour label on the fishing map is 27 ft.
+- Normal summer pool: 1,075.37 ft on the ODNR fishing map. No live gauge.
+- Ramps: Dodds Lakefront Park ramp, 41.02305, -81.43909, and the northwest ramp, 41.03461, -81.4469, from the ODNR facilities layer.
+- Motors: 250 hp from 10 a.m. to 7 p.m.; 10 hp at all other times (ODNR). Idle or no wake from 7 p.m. to 10 a.m. (state rule).
+- Night: fishing from the Lakemore village park premises is not permitted between 10 p.m. and 6 a.m. without permission from the Lakemore Police Department (Village of Lakemore, https://lakemoreohio.org/village-park-rentals.html). Springfield Township park rules except quiet use of the lakefront for night fishing (Springfield Township, https://www.springfieldtownship.us/DocumentCenter/View/109/Parks-Rules-PDF). The ban is the village park, not the whole lake.
+- Species: ODNR Where to Fish lists black crappie, bluegill, channel catfish, largemouth bass, smallmouth bass, white crappie and walleye. The walleye row is from 2005.
+- Stocking: 1,469 channel catfish in 2020. No 2025 or 2026 row.
+- Bass: statewide, 5 a day, 12 in minimum (2026-27 rules).
+- Bait: Chappy's Cruise Thru, Mogadore Bait, Tackle & Marine Repair, Long Lake Bait & Tackle and The Pipe Rack, already verified shops on the site. Drive minutes are the site estimate, rounded to 5.
+- Share card: `assets/og/og-springfieldlake.png`, the site art with the lake name.
+
+## Rush Creek Lake (local build, Dec. 29, 2026)
+
+Slug `rushcreek`. Not pushed.
+
+- Shoreline: ODNR Division of Wildlife Lake Fishing map service, Lake Background layer. Pixel map and refined pool-card chart are drawn from that polygon.
+- Size: 289 acres on the fishing map; 300 acres on the ODNR fishing area page.
+- Shoreline length: 10.3 miles on the fishing map.
+- Depth: deepest contour label on the fishing map is 30 ft.
+- Normal summer pool: 930 ft on the ODNR fishing map. No live gauge.
+- Ramp: boat ramp and parking on the southwest side off Thornville Road, 39.79011, -82.4109, from the ODNR facilities layer.
+- Motors: 10 hp limit (ODNR).
+- Night: ODNR's Rush Creek Lake Fishing Area page lists no hours, so there's no official night rule to show; follow posted signs. No night access is claimed.
+- Species: ODNR Where to Fish lists black crappie, bluegill, channel catfish, largemouth bass and white crappie.
+- Stocking: no stocking row.
+- Bass: largemouth bass under 15 inches may not be kept.
+- Bait: Millersport Bait & Tackle, North Shore Bait & Tackle and R & R Bait and Tackle, already verified shops on the site. Drive minutes are the site estimate, rounded to 5.
+- Share card: `assets/og/og-rushcreek.png`, the site art with the lake name.

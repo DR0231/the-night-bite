@@ -71,7 +71,17 @@
     "lakehope": "Lake Hope",
     "findlayreservoirs": "Findlay",
     "bresler": "Bresler",
-    "fergusonmetzger": "Ferguson & Metzger"
+    "fergusonmetzger": "Ferguson & Metzger",
+    "walborn": "Walborn",
+    "deercreekalliance": "Deer Creek near Alliance",
+    "belmontlake": "Belmont Lake",
+    "chippewalake": "Chippewa Lake",
+    "willscreek": "Wills Creek",
+    "findleylake": "Findley Lake",
+    "lakesnowden": "Lake Snowden",
+    "forkedrun": "Forked Run",
+    "springfieldlake": "Springfield Lake",
+    "rushcreek": "Rush Creek"
   };
   /* /nb:lakes-boot-data */
 

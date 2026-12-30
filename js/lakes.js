@@ -1382,7 +1382,7 @@
         point: "https://api.weather.gov/points/41.016,-81.36",
         grid: "https://api.weather.gov/gridpoints/CLE/97,44",
         station: "KAKR",
-        stationName: "Akron, Akron Fulton International Airport (KAKR)",
+        stationName: "Akron Fulton airport (KAKR)",
         page: "https://forecast.weather.gov/MapClick.php?lat=41.016&lon=-81.36"
       },
       alerts: { zones: "OHC133,OHZ022", counties: "the Wingfoot area" },
@@ -1938,9 +1938,312 @@
       map: { data: "NightBiteMapDataFergusonmetzger", chart: "assets/fergusonmetzger-chart.png?v=816292c0879a" },
       spots: ["Reservoir Rd ramps", "North Mumaugh Rd lot", "Bank (other)"],
       species: ["walleye", "saugeye", "yellow-perch", "white-bass", "black-crappie", "largemouth-bass", "smallmouth-bass", "channel-catfish"]
+    },
+    walborn: {
+      id: "walborn",
+      name: "Dale Walborn Reservoir",
+      short: "Walborn",
+      area: "Northeast Ohio",
+      lat: 40.9808, lng: -81.1841,
+      region: "northeast", owner: "City of Alliance; Stark Parks manages the reservoir; fishery managed by ODNR Division of Wildlife",
+      aliases: ["Walborn Reservoir", "Walborn"],
+      pool: {
+        // no public gauge: the site says so and fetches nothing (tools/new-lake.py)
+        src: null,
+        srcName: null,
+        temp: null,
+        fullPool: 1093.5,
+        gaugeUrl: null
+      },
+      nws: {
+        hourly: "https://api.weather.gov/gridpoints/CLE/103,43/forecast/hourly",
+        point: "https://api.weather.gov/points/40.9808,-81.1841",
+        grid: "https://api.weather.gov/gridpoints/CLE/103,43",
+        station: "KCAK",
+        stationName: "Akron Canton Regional Airport (KCAK)",
+        page: "https://forecast.weather.gov/MapClick.php?lat=40.9808&lon=-81.1841"
+      },
+      alerts: { zones: "OHC151,OHZ032", counties: "the Walborn area" },
+      push: null,
+      map: { data: "NightBiteMapDataWalborn", chart: "assets/walborn-chart.png?v=68a6cdd98471" },
+      spots: ["Walborn Marina ramp"],
+      species: ["hybrid-striped-bass", "channel-catfish", "white-crappie", "black-crappie", "largemouth-bass", "yellow-perch"]
+    },
+    deercreekalliance: {
+      id: "deercreekalliance",
+      name: "Deer Creek Reservoir near Alliance",
+      short: "Deer Creek near Alliance",
+      area: "Northeast Ohio",
+      lat: 40.97635, lng: -81.13087,
+      region: "northeast", owner: null,
+      aliases: ["Deer Creek Reservoir near Alliance", "Deer Creek Reservoir Alliance"],
+      pool: {
+        // no public gauge: the site says so and fetches nothing (tools/new-lake.py)
+        src: null,
+        srcName: null,
+        temp: null,
+        fullPool: 1037,
+        gaugeUrl: null
+      },
+      nws: {
+        hourly: "https://api.weather.gov/gridpoints/CLE/105,43/forecast/hourly",
+        point: "https://api.weather.gov/points/40.97635,-81.13087",
+        grid: "https://api.weather.gov/gridpoints/CLE/105,43",
+        station: "KCAK",
+        stationName: "Akron Canton Regional Airport (KCAK)",
+        page: "https://forecast.weather.gov/MapClick.php?lat=40.97635&lon=-81.13087"
+      },
+      alerts: { zones: "OHC151,OHZ032", counties: "the Deer Creek near Alliance area" },
+      push: null,
+      map: { data: "NightBiteMapDataDeercreekalliance", chart: "assets/deercreekalliance-chart.png?v=8798f0bd2f1b" },
+      spots: ["Deer Creek Reservoir boat launch"],
+      species: ["largemouth-bass", "black-crappie", "white-crappie", "channel-catfish"]
+    },
+    belmontlake: {
+      id: "belmontlake",
+      name: "Belmont Lake",
+      short: "Belmont Lake",
+      area: "East and Southeast Ohio",
+      lat: 40.04257, lng: -81.0193,
+      region: "southeast", owner: null,
+      aliases: ["Belmont Lake", "Barkcamp State Park"],
+      pool: {
+        // no public gauge: the site says so and fetches nothing (tools/new-lake.py)
+        src: null,
+        srcName: null,
+        temp: null,
+        fullPool: 1085,
+        gaugeUrl: null
+      },
+      nws: {
+        hourly: "https://api.weather.gov/gridpoints/PBZ/44,44/forecast/hourly",
+        point: "https://api.weather.gov/points/40.04257,-81.0193",
+        grid: "https://api.weather.gov/gridpoints/PBZ/44,44",
+        station: "KHLG",
+        stationName: "Wheeling airport (KHLG)",
+        page: "https://forecast.weather.gov/MapClick.php?lat=40.04257&lon=-81.0193"
+      },
+      alerts: { zones: "OHC013,OHZ059", counties: "the Belmont Lake area" },
+      push: null,
+      map: { data: "NightBiteMapDataBelmontlake", chart: "assets/belmontlake-chart.png?v=0674f840f385" },
+      spots: ["Belmont Lake boat ramp"],
+      species: ["largemouth-bass", "bluegill", "channel-catfish", "white-crappie", "black-crappie", "saugeye", "yellow-perch", "white-bass"]
+    },
+    chippewalake: {
+      id: "chippewalake",
+      name: "Chippewa Lake",
+      short: "Chippewa Lake",
+      area: "Northeast Ohio",
+      lat: 41.0665, lng: -81.91048,
+      region: "northeast", owner: null,
+      aliases: ["Chippewa Lake", "Chippewa Lake Park"],
+      pool: {
+        // no public gauge: the site says so and fetches nothing (tools/new-lake.py)
+        src: null,
+        srcName: null,
+        temp: null,
+        fullPool: 987,
+        gaugeUrl: null
+      },
+      nws: {
+        hourly: "https://api.weather.gov/gridpoints/CLE/78,45/forecast/hourly",
+        point: "https://api.weather.gov/points/41.0665,-81.91048",
+        grid: "https://api.weather.gov/gridpoints/CLE/78,45",
+        station: "KBJJ",
+        stationName: "Wooster airport (KBJJ)",
+        page: "https://forecast.weather.gov/MapClick.php?lat=41.0665&lon=-81.91048"
+      },
+      alerts: { zones: "OHC103,OHZ020", counties: "the Chippewa Lake area" },
+      push: null,
+      map: { data: "NightBiteMapDataChippewalake", chart: "assets/chippewalake-chart.png?v=40116bf07ae4" },
+      spots: ["Chippewa Lake boat launch"],
+      species: ["largemouth-bass", "bluegill", "black-crappie", "white-crappie", "saugeye"]      // Where to Fish: largemouth bass, bluegill, black crappie, white crappie; saugeye from ODNR stocking 2025 and 2026
+    },
+    willscreek: {
+      id: "willscreek",
+      name: "Wills Creek Lake",
+      short: "Wills Creek",
+      area: "East and Southeast Ohio",
+      lat: 40.15626, lng: -81.81438,
+      region: "southeast", owner: "Muskingum Watershed Conservancy District",
+      aliases: ["Wills Creek", "Wills Creek Lake", "Wills Creek Reservoir"],
+      pool: {
+        // Army Corps CWMS LRH WillsCr-Lake.Elev.Inst.15Minutes.0.OBS (tools/new-lake.py)
+        src: "cwms",
+        srcName: "USACE",
+        office: "LRH",
+        ts: "WillsCr-Lake.Elev.Inst.15Minutes.0.OBS",
+        temp: null,
+        fullPool: 742,
+        gaugeUrl: "https://water.usace.army.mil/overview/lrh/locations/willscr",
+        snapshot: { line: "744.67 ft · no temp · ~2.7 ft above full pool", at: "2026-12-29T16:45:00-05:00", when: "2026-12-29 16:45 ET" }
+      },
+      nws: {
+        hourly: "https://api.weather.gov/gridpoints/PBZ/16,47/forecast/hourly",
+        point: "https://api.weather.gov/points/40.15626,-81.81438",
+        grid: "https://api.weather.gov/gridpoints/PBZ/16,47",
+        station: "KZZV",
+        stationName: "Zanesville Municipal Airport (KZZV)",
+        page: "https://forecast.weather.gov/MapClick.php?lat=40.15626&lon=-81.81438"
+      },
+      alerts: { zones: "OHC031,OHZ048", counties: "the Wills Creek area" },
+      push: null,
+      map: { data: "NightBiteMapDataWillscreek", chart: "assets/willscreek-chart.png?v=82f56ee97b5b" },
+      spots: ["Wills Creek boat ramp"],
+      species: ["largemouth-bass", "channel-catfish", "black-crappie", "white-crappie", "saugeye", "white-bass"]      // Where to Fish; spotted bass left off, no species page
+    },
+    findleylake: {
+      id: "findleylake",
+      name: "Findley Lake",
+      short: "Findley Lake",
+      area: "Northeast Ohio",
+      lat: 41.13144, lng: -82.2114,
+      region: "northeast", owner: "ODNR Ohio State Parks",
+      aliases: ["Findley Lake", "Findley State Park"],
+      pool: {
+        // no public gauge: the site says so and fetches nothing (tools/new-lake.py)
+        src: null,
+        srcName: null,
+        temp: null,
+        fullPool: 880,
+        gaugeUrl: null
+      },
+      nws: {
+        hourly: "https://api.weather.gov/gridpoints/CLE/67,47/forecast/hourly",
+        point: "https://api.weather.gov/points/41.13144,-82.2114",
+        grid: "https://api.weather.gov/gridpoints/CLE/67,47",
+        station: "KLPR",
+        stationName: "Lorain / Elyria airport (KLPR)",
+        page: "https://forecast.weather.gov/MapClick.php?lat=41.13144&lon=-82.2114"
+      },
+      alerts: { zones: "OHC093,OHZ010", counties: "the Findley Lake area" },
+      push: null,
+      map: { data: "NightBiteMapDataFindleylake", chart: "assets/findleylake-chart.png?v=0c70f7fbc80f" },
+      spots: ["Main boat ramp", "Campground boat ramp"],
+      species: ["channel-catfish", "largemouth-bass", "smallmouth-bass", "white-crappie", "bluegill"]      // Where to Fish: channel catfish, largemouth bass, smallmouth bass, white crappie; bluegill named on the ODNR park page
+    },
+    lakesnowden: {
+      id: "lakesnowden",
+      name: "Lake Snowden",
+      short: "Lake Snowden",
+      area: "Southeast Ohio",
+      lat: 39.24423, lng: -82.19272,
+      region: "southeast", owner: "Hocking College",
+      aliases: ["Lake Snowden"],
+      pool: {
+        // no public gauge: the site says so and fetches nothing (tools/new-lake.py)
+        src: null,
+        srcName: null,
+        temp: null,
+        fullPool: 739,
+        gaugeUrl: null
+      },
+      nws: {
+        hourly: "https://api.weather.gov/gridpoints/RLX/39,105/forecast/hourly",
+        point: "https://api.weather.gov/points/39.24423,-82.19272",
+        grid: "https://api.weather.gov/gridpoints/RLX/39,105",
+        station: "KUNI",
+        stationName: "Ohio University airport (KUNI)",
+        page: "https://forecast.weather.gov/MapClick.php?lat=39.24423&lon=-82.19272"
+      },
+      alerts: { zones: "OHC009,OHZ075", counties: "the Lake Snowden area" },
+      push: null,
+      map: { data: "NightBiteMapDataLakesnowden", chart: "assets/lakesnowden-chart.png?v=843d6e9f7cf8" },
+      spots: ["Lake Snowden boat ramp"],
+      species: ["channel-catfish", "largemouth-bass", "saugeye", "white-crappie"]
+    },
+    forkedrun: {
+      id: "forkedrun",
+      name: "Forked Run Lake",
+      short: "Forked Run",
+      area: "Southeast Ohio",
+      lat: 39.092, lng: -81.76921,
+      region: "southeast", owner: "ODNR Ohio State Parks",
+      aliases: ["Forked Run Lake", "Forked Run State Park"],
+      pool: {
+        // no public gauge: the site says so and fetches nothing (tools/new-lake.py)
+        src: null,
+        srcName: null,
+        temp: null,
+        fullPool: null,
+        gaugeUrl: null
+      },
+      nws: {
+        hourly: "https://api.weather.gov/gridpoints/RLX/54,100/forecast/hourly",
+        point: "https://api.weather.gov/points/39.092,-81.76921",
+        grid: "https://api.weather.gov/gridpoints/RLX/54,100",
+        station: "KPKB",
+        stationName: "Parkersburg airport (KPKB)",
+        page: "https://forecast.weather.gov/MapClick.php?lat=39.092&lon=-81.76921"
+      },
+      alerts: { zones: "OHC105,OHZ085", counties: "the Forked Run area" },
+      push: null,
+      map: { data: "NightBiteMapDataForkedrun", chart: "assets/forkedrun-chart.png?v=9260bfd54bfc" },
+      spots: ["Boat ramp at the dam", "Curtis Hollow Road ramp"],
+      species: ["black-crappie", "channel-catfish", "largemouth-bass", "white-crappie"]
+    },
+    springfieldlake: {
+      id: "springfieldlake",
+      name: "Springfield Lake near Akron",
+      short: "Springfield Lake",
+      area: "Northeast Ohio",
+      lat: 41.02305, lng: -81.43909,
+      region: "northeast", owner: null,
+      aliases: ["Springfield Lake", "Springfield Lake near Akron"],
+      pool: {
+        // no public gauge: the site says so and fetches nothing (tools/new-lake.py)
+        src: null,
+        srcName: null,
+        temp: null,
+        fullPool: 1075.37,
+        gaugeUrl: null
+      },
+      nws: {
+        hourly: "https://api.weather.gov/gridpoints/CLE/94,44/forecast/hourly",
+        point: "https://api.weather.gov/points/41.02305,-81.43909",
+        grid: "https://api.weather.gov/gridpoints/CLE/94,44",
+        station: "KAKR",
+        stationName: "Akron Fulton airport (KAKR)",
+        page: "https://forecast.weather.gov/MapClick.php?lat=41.02305&lon=-81.43909"
+      },
+      alerts: { zones: "OHC153,OHZ021", counties: "the Springfield Lake area" },
+      push: null,
+      map: { data: "NightBiteMapDataSpringfieldlake", chart: "assets/springfieldlake-chart.png?v=ce17aee3e38e" },
+      spots: ["Dodds Lakefront Park ramp", "Northwest ramp, Danfield Road"],
+      species: ["black-crappie", "bluegill", "channel-catfish", "largemouth-bass", "smallmouth-bass", "white-crappie", "walleye"]
+    },
+    rushcreek: {
+      id: "rushcreek",
+      name: "Rush Creek Lake",
+      short: "Rush Creek",
+      area: "Southeast Ohio",
+      lat: 39.79011, lng: -82.4109,
+      region: "southeast", owner: "Rush Creek Conservancy District",
+      aliases: ["Rush Creek Lake", "Rush Creek Reservoir"],
+      pool: {
+        // no public gauge: the site says so and fetches nothing (tools/new-lake.py)
+        src: null,
+        srcName: null,
+        temp: null,
+        fullPool: 930,
+        gaugeUrl: null
+      },
+      nws: {
+        hourly: "https://api.weather.gov/gridpoints/ILN/106,75/forecast/hourly",
+        point: "https://api.weather.gov/points/39.79011,-82.4109",
+        grid: "https://api.weather.gov/gridpoints/ILN/106,75",
+        station: "KLHQ",
+        stationName: "Lancaster airport (KLHQ)",
+        page: "https://forecast.weather.gov/MapClick.php?lat=39.79011&lon=-82.4109"
+      },
+      alerts: { zones: "OHC045,OHZ065", counties: "the Rush Creek area" },
+      push: null,
+      map: { data: "NightBiteMapDataRushcreek", chart: "assets/rushcreek-chart.png?v=688f6e5bd1a0" },
+      spots: ["Rush Creek Lake boat ramp"],
+      species: ["black-crappie", "bluegill", "channel-catfish", "largemouth-bass", "white-crappie"]
     }
   };
-  var ORDER = ["hoover", "alum", "buckeye", "oshaughnessy", "griggs", "indian", "delaware", "deercreek", "madison", "knox", "clearfork", "seneca", "dillon", "logan", "saltfork", "burroak", "dow", "mosquito", "berlin", "westbranch", "pymatuning", "milton", "leesville", "grandlakestmarys", "caesarcreek", "eastfork", "cjbrown", "rockyfork", "ladue", "paintcreek", "portagelakes", "mogadore", "loramie", "nimisila", "cowan", "acton", "tappan", "piedmont", "clendening", "atwood", "charlesmill", "pleasanthill", "beachcity", "wingfoot", "eastbranch", "guilford", "highlandtown", "punderson", "wellington", "kiser", "hargus", "stonelick", "grant", "lakewhite", "lakerupert", "jackson", "wolfrun", "tycoon", "lakehope", "findlayreservoirs", "bresler", "fergusonmetzger"];
+  var ORDER = ["hoover", "alum", "buckeye", "oshaughnessy", "griggs", "indian", "delaware", "deercreek", "madison", "knox", "clearfork", "seneca", "dillon", "logan", "saltfork", "burroak", "dow", "mosquito", "berlin", "westbranch", "pymatuning", "milton", "leesville", "grandlakestmarys", "caesarcreek", "eastfork", "cjbrown", "rockyfork", "ladue", "paintcreek", "portagelakes", "mogadore", "loramie", "nimisila", "cowan", "acton", "tappan", "piedmont", "clendening", "atwood", "charlesmill", "pleasanthill", "beachcity", "wingfoot", "eastbranch", "guilford", "highlandtown", "punderson", "wellington", "kiser", "hargus", "stonelick", "grant", "lakewhite", "lakerupert", "jackson", "wolfrun", "tycoon", "lakehope", "findlayreservoirs", "bresler", "fergusonmetzger", "walborn", "deercreekalliance", "belmontlake", "chippewalake", "willscreek", "findleylake", "lakesnowden", "forkedrun", "springfieldlake", "rushcreek"];
   // picker regions, in this order (js/lake-picker.js). A region with no lakes yet is hidden. Every lake above sets
   // region to one of these ids; lat and lng above (the lake's NWS forecast point, on the water) give Near me distances.
   var REGIONS = [

@@ -2,6 +2,30 @@
   "about": "What's new on The Night Bite, newest first. Edit this file, then run: python3 tools/build-updates.py (see README, 'What's new'). Entries come from what actually shipped to nightbiteoh.com. An entry with \"draft\": true and \"date\": null is on the preview only: it shows on the preview, and is hidden on nightbiteoh.com until you set the date and remove the draft flag at promotion.",
   "entries": [
     {
+      "id": "2026-12-29-ten-waters",
+      "date": "2026-12-29",
+      "tag": "New",
+      "title": "Ten more waters, 72 in all",
+      "bullets": [
+        "Dale Walborn Reservoir, Deer Creek Reservoir near Alliance, Belmont Lake, Chippewa Lake and Wills Creek Lake are on the site, with their maps, ramps and rules.",
+        "Findley Lake, Lake Snowden, Forked Run Lake, Springfield Lake near Akron and Rush Creek Lake are on the site too. That brings the site to 72 waters."
+      ],
+      "links": [
+        {
+          "label": "Dale Walborn Reservoir",
+          "href": "walborn/"
+        },
+        {
+          "label": "Lake Snowden",
+          "href": "lakesnowden/"
+        },
+        {
+          "label": "Rush Creek Lake",
+          "href": "rushcreek/"
+        }
+      ]
+    },
+    {
       "id": "2026-12-29-log-winter-dam",
       "date": "2026-12-29",
       "tag": "New",
