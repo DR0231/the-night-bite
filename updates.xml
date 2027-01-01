@@ -1,0 +1,295 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <title>What's new on The Night Bite</title>
+  <link href="https://nightbiteoh.com/updates.xml" rel="self" type="application/atom+xml"/>
+  <link href="https://nightbiteoh.com/updates"/>
+  <updated>2027-01-01T12:00:00-05:00</updated>
+  <id>https://nightbiteoh.com/updates</id>
+  <entry>
+    <title>Faster pages, and an updates feed</title>
+    <id>https://nightbiteoh.com/updates#2027-01-01-faster-pages-and-feed</id>
+    <link href="https://nightbiteoh.com/updates#2027-01-01-faster-pages-and-feed"/>
+    <updated>2027-01-01T12:00:00-05:00</updated>
+    <content type="text">Pages load faster, and What's new now has an updates feed. The home page says "Free, and no account. Lake pages work offline."</content>
+  </entry>
+  <entry>
+    <title>Ten more waters, 72 in all</title>
+    <id>https://nightbiteoh.com/updates#2026-12-29-ten-waters</id>
+    <link href="https://nightbiteoh.com/updates#2026-12-29-ten-waters"/>
+    <updated>2026-12-29T12:00:00-05:00</updated>
+    <content type="text">Dale Walborn Reservoir, Deer Creek Reservoir near Alliance, Belmont Lake, Chippewa Lake and Wills Creek Lake are on the site, with their maps, ramps and rules. Findley Lake, Lake Snowden, Forked Run Lake, Springfield Lake near Akron and Rush Creek Lake are on the site too. That brings the site to 72 waters.</content>
+  </entry>
+  <entry>
+    <title>The rebuilt Log, winter notes, and dam readings</title>
+    <id>https://nightbiteoh.com/updates#2026-12-29-log-winter-dam</id>
+    <link href="https://nightbiteoh.com/updates#2026-12-29-log-winter-dam"/>
+    <updated>2026-12-29T12:00:00-05:00</updated>
+    <content type="text">The Log is rebuilt. Trips stay on this device, and you can edit a trip and keep its last 10 versions. Quick Catch, trip photos, the Gear tab, stats, backups and import are in the Log now. Winter safety notes are up for Cowan Lake, where the docks and marina are out, Guilford Lake after the Dec. 18 refill and its ice warning, the East Branch 11 p.m. fishing stop, and Wellington's village hours. No wake rules from the official pages are on 22 waters. The 2026 ODNR stocking rows are on the stocking page, with stocking lines for species and tables for Buckeye Lake, O'Shaughnessy and Griggs. Some waters now show dam outflow or a temperature at the dam or below it. Deer Creek, Dillon, Burr Oak, Paint Creek, Charles Mill, Pleasant Hill and Beach City show the Corps release. Bait shop rows were checked and fixed, and seasonal marina bait shops are listed at Pleasant Hill, Lake Logan and Leesville North Fork. New fish records are noted where ODNR's list for that water does not name the fish, and fish consumption advisory notes are added where that fish was not already listed.</content>
+  </entry>
+  <entry>
+    <title>The new Pool and Temp card on every water</title>
+    <id>https://nightbiteoh.com/updates#2026-12-22-pool-card-all</id>
+    <link href="https://nightbiteoh.com/updates#2026-12-22-pool-card-all"/>
+    <updated>2026-12-22T12:00:00-05:00</updated>
+    <content type="text">The cleaner Pool and Temp card, with its small map, is now on every water, not just East Branch, Salt Fork and Mogadore. Pool details starts closed on every water, so the card stays short until you open it.</content>
+  </entry>
+  <entry>
+    <title>Clearer pool card maps on every water, and a cleaner card on three</title>
+    <id>https://nightbiteoh.com/updates#2026-12-22-pool-card-maps</id>
+    <link href="https://nightbiteoh.com/updates#2026-12-22-pool-card-maps"/>
+    <updated>2026-12-22T12:00:00-05:00</updated>
+    <content type="text">The small map on each water's Pool and Temp card is redrawn on all 62 waters, and the north mark now sits clear of the shoreline. Returning phones pick up the new map sizes on the first load. East Branch, Salt Fork and Mogadore are trying a cleaner card. The dotted chart panel runs edge to edge with no box around the map, on a wide screen the name and key sit beside the map, and Pool details starts closed so the no gauge note isn't repeated. Salt Fork's Quick facts now name the 8 launches on ODNR's park page, and the Morning Glory line names the two marinas. Pymatuning's ramp line says the campground ramp sits inside the state park campground. Hoover has a short note under its species list: bowfin aren't on ODNR's Hoover page, but a 2005 museum specimen from the Galena backwaters is in the USGS Nonindigenous Aquatic Species database.</content>
+  </entry>
+  <entry>
+    <title>Typo notes on three ODNR drawdown lines</title>
+    <id>https://nightbiteoh.com/updates#2026-12-16-drawdown-typo-notes</id>
+    <link href="https://nightbiteoh.com/updates#2026-12-16-drawdown-typo-notes"/>
+    <updated>2026-12-16T12:00:00-05:00</updated>
+    <content type="text">The winter drawdown notes for Pymatuning, Lake Loramie and Mosquito Creek Lake on the Dock season list now say that ODNR's list shows it this way, and it looks like a typo. ODNR's wording stays exactly as printed. Pymatuning's end date still reads 01/01/26, Lake Loramie's drawdown dates still read Mar. 1 to Apr. 15, 2026, and Mosquito still says 1.5 ft where its pool numbers differ by 1.7.</content>
+  </entry>
+  <entry>
+    <title>A safer Log with photos, pike and rock bass pages, night speed limits and wind gusts</title>
+    <id>https://nightbiteoh.com/updates#2026-12-15-log-overhaul-pike-rock-bass-night-speed</id>
+    <link href="https://nightbiteoh.com/updates#2026-12-15-log-overhaul-pike-rock-bass-night-speed"/>
+    <updated>2026-12-15T12:00:00-05:00</updated>
+    <content type="text">The Log guards your saved trips: nothing writes when the page loads, unreadable saved text is kept, removed trips go to a trash with Undo, and Test my backup checks your backup file. Trips can hold up to 6 photos, and the photos stay on this phone. You can sort, filter and search your trips, the lake name reads bigger, the species picker shows this water's fish first, and length, weight and girth are optional. New species pages for northern pike and rock bass. Night rules now open with the night speed limit, the wind cell shows tonight's highest gust from the National Weather Service, and when a lake's weather station stops reporting, the card tries the next nearest one. ODNR's 2026-27 winter drawdown notes are on the Dock season list for 12 waters, and Pymatuning's Water page notes the road closure by Birches Landing. Fixes from the site audit: East Fork's Corps temperature profile date now reads Nov. 20, 2026, Hoover's Share a trip list includes Yellow perch, the Log works on older phones, and text is easier to read in red light and high contrast modes.</content>
+  </entry>
+  <entry>
+    <title>East Fork, Cowan and Guilford drawdown rows, a steadier weather card, and more in your language</title>
+    <id>https://nightbiteoh.com/updates#2026-12-08-drawdown-rows-weather-retry-translations</id>
+    <link href="https://nightbiteoh.com/updates#2026-12-08-drawdown-rows-weather-retry-translations"/>
+    <updated>2026-12-08T12:00:00-05:00</updated>
+    <content type="text">East Fork, Cowan and Guilford now have a Winter drawdown row under Dock season, taken from ODNR's 2026-27 drawdown list. Cowan and Guilford both carry a note where ODNR's own sources don't agree, so you can see which number to trust. If the weather card can't reach the National Weather Service, it now tries again a couple of times before giving up. When it does give up, it says "No forecast right now" and links straight to that lake's forecast on weather.gov. More of each page now translates when you pick another language, including the Above and Below full pool label, the weekday on the pool trend, the outflow label and the footer links. Better on a phone: the narrow-phone lake tabs stay inside the sticky header, the night-hours square sits beside its first line, and the moving wave on the Gear and Water pages is gone.</content>
+  </entry>
+  <entry>
+    <title>ODNR winter drawdown dates for 2026–27</title>
+    <id>https://nightbiteoh.com/updates#2026-12-03-odnr-winter-drawdown-dates</id>
+    <link href="https://nightbiteoh.com/updates#2026-12-03-odnr-winter-drawdown-dates"/>
+    <updated>2026-12-03T12:00:00-05:00</updated>
+    <content type="text">ODNR posted the 2026–27 winter drawdown list. The Dock season notes now quote those dates for Alum Creek, Buckeye Lake, Delaware, Deer Creek, Dillon, Lake Logan, Salt Fork and Dow Lake (Strouds Run). Amounts are mostly the same as last winter. Strouds Run's listed reason is now to prevent damage to the walkway. The Corps of Engineers still sets the timing on the flood-control lakes.</content>
+  </entry>
+  <entry>
+    <title>Lake numbers stay current, and Berlin's Mill Creek ramp is closed</title>
+    <id>https://nightbiteoh.com/updates#2026-11-24-lake-numbers-and-berlin-ramp</id>
+    <link href="https://nightbiteoh.com/updates#2026-11-24-lake-numbers-and-berlin-ramp"/>
+    <updated>2026-11-24T12:00:00-05:00</updated>
+    <content type="text">If a lake page can't load its usual data, it no longer shows Hoover's level or weather as if they belonged to that lake. The bite rating leaves out a pressure reading older than six hours or a water temp older than three hours. A lake level older than six hours is no longer tagged live, and a trend or weather cell that hasn't refreshed no longer says Now. The Corps said Berlin Lake's Mill Creek Campground boat ramp would remain open until Nov. 23, 2026. It is now closed for the season. ODNR still lists it open to Nov. 25, and open again from Feb. 27 to May 21, 2027. On a slow or dropped connection, lake data isn't shown as current just because an older copy loaded first, and a page doesn't mix an old copy of a file with a new one.</content>
+  </entry>
+  <entry>
+    <title>The site is easier to use on a phone</title>
+    <id>https://nightbiteoh.com/updates#2026-11-18-easier-on-a-phone</id>
+    <link href="https://nightbiteoh.com/updates#2026-11-18-easier-on-a-phone"/>
+    <updated>2026-11-18T12:00:00-05:00</updated>
+    <content type="text">On a phone, Winter drawdowns, Rule changes and Trout now show one card per water, so every column is visible. Labels, the USGS line and the nav are larger, and buttons and links are easier to tap. If you've saved a water on your device, those three guides show a Your water line that jumps to its row. Lake pages fold Pool details and Tonight details behind a tap, and waters with no public gauge now share one box. Pages show up sooner. The footer on every page, and About, now have a Contact / send a correction link to contact@nightbiteoh.com.</content>
+  </entry>
+  <entry>
+    <title>Five more waters on Rule changes</title>
+    <id>https://nightbiteoh.com/updates#2026-11-18-five-more-rule-changes</id>
+    <link href="https://nightbiteoh.com/updates#2026-11-18-five-more-rule-changes"/>
+    <updated>2026-11-18T12:00:00-05:00</updated>
+    <content type="text">Rule changes now lists Kiser Lake, Hargus Creek Lake, Lake Rupert, Wolf Run Lake and Tycoon Lake. Their own bass rules end on March 1, 2027, and they go to the statewide 5 a day, 12″ minimum. Each of those five home pages links to its row on Rule changes, and the page now cites ODNR's filed rule text next to the 2026–27 booklet.</content>
+  </entry>
+  <entry>
+    <title>The four guides are easier to find, and Night access is sorted by region</title>
+    <id>https://nightbiteoh.com/updates#2026-11-17-guides-and-night-access-regions</id>
+    <link href="https://nightbiteoh.com/updates#2026-11-17-guides-and-night-access-regions"/>
+    <updated>2026-11-17T12:00:00-05:00</updated>
+    <content type="text">Winter drawdowns, Night access, Rule changes and Trout now sit together under Guides in the More menu and in the footer of every page. The Water page links to Winter drawdowns and Night access. Species has a Trout card and a link to Rule changes, and Stocking &amp; surveys links to Trout. Every water's home page links to its own row on Night access. The eight MWCD lakes on the drawdown schedule link to their row on Winter drawdowns, and the 13 waters named on Rule changes link to their entry there. Night access folds into dropdowns by region, in the same order as the lake picker, with a Find a water search on top. Coming from a lake page opens that region and lights up the water's row.</content>
+  </entry>
+  <entry>
+    <title>Thirteen more waters, plus drawdowns, night access, 2027 rules and trout</title>
+    <id>https://nightbiteoh.com/updates#2026-11-17-thirteen-waters-and-new-pages</id>
+    <link href="https://nightbiteoh.com/updates#2026-11-17-thirteen-waters-and-new-pages"/>
+    <updated>2026-11-17T12:00:00-05:00</updated>
+    <content type="text">Thirteen more waters to pick: Kiser Lake and Hargus Creek Lake under Central Ohio; Stonelick Lake and Grant Lake under Southwest Ohio; Lake White, Lake Rupert, Jackson Lake, Wolf Run Lake, Tycoon Lake and Lake Hope under East and Southeast Ohio; Findlay Reservoirs, Bresler Reservoir and Ferguson and Metzger Reservoirs under Northwest Ohio. Each one has its own home page with a map and ramps, lake rules, species notes, stocking, dock season and Bait nearby. None of the thirteen has a public level or water temp gauge, and each page says so. Four new pages: Winter drawdowns (MWCD's 2026–27 schedule for its lakes on this site), Night access (who lets you fish after dark, water by water, with the source), Rule changes (every bass and crappie rule here that changes on March 1, 2027) and Trout (where ODNR stocked trout in the last ten years). Updates land more cleanly: a page never mixes one version's look with another's, a saved page only opens offline when everything it needs was saved with it, and reading times from an earlier day show the weekday and date (Mon Nov. 9, 8:45 AM ET). Pages fade into each other as you move around the site (Less motion turns that off), pictures further down a page load when you get to them, and the Species page only loads the map for the water you pick.</content>
+  </entry>
+  <entry>
+    <title>Bass rules get simpler on March 1, 2027</title>
+    <id>https://nightbiteoh.com/updates#2026-11-10-bass-rules-march-2027</id>
+    <link href="https://nightbiteoh.com/updates#2026-11-10-bass-rules-march-2027"/>
+    <updated>2026-11-10T12:00:00-05:00</updated>
+    <content type="text">The Ohio Wildlife Council voted on Oct. 28, 2026 to drop most lake-by-lake bass rules. From March 1, 2027, Knox Lake, Seneca Lake, Salt Fork, Burr Oak, Dow Lake, Paint Creek Lake, Cowan Lake, Acton Lake and Long Lake in the Portage Lakes go to the statewide 5 a day, 12 in minimum. Other Ohio waters are on ODNR's list too. Hoover's crappie rule comes off the same day: no daily limit and no 9 in minimum from March 1, 2027. Every other 30 a day, 9 in crappie water keeps its rule, Paint Creek, Salt Fork, Seneca and the Portage Lakes included. Until then the 2026–27 rules stand, and each lake page shows today's rule with the change dated next to it, linked to ODNR's news release. Fixed: the crappie and bass species pages now show the right 2026–27 rule for every lake.</content>
+  </entry>
+  <entry>
+    <title>Six more Northeast Ohio waters: Wingfoot to Wellington</title>
+    <id>https://nightbiteoh.com/updates#2026-11-10-tierc-northeast-six</id>
+    <link href="https://nightbiteoh.com/updates#2026-11-10-tierc-northeast-six"/>
+    <updated>2026-11-10T12:00:00-05:00</updated>
+    <content type="text">Pick Wingfoot Lake, East Branch Reservoir, Guilford Lake, Highlandtown Lake, Punderson Lake or Wellington Upground Reservoir under Northeast Ohio. Each has its own home page. Each lake has its own map and ramps, lake rules, species notes, dock season and Bait nearby. None of the six has a public level or water temp gauge, and each page says so. Guilford Lake is drawn down about 20 ft for ODNR dam rehabilitation, with refill expected by spring 2027; the page links ODNR's project updates. Wingfoot, Guilford and Highlandtown show today's site bass rule with the March 1, 2027 statewide change dated next to it, linked to ODNR's news release. Stocking &amp; surveys adds ten years of ODNR stocking where ODNR stocks these waters, from ODNR's Fish Stocking dashboard.</content>
+  </entry>
+  <entry>
+    <title>Seven MWCD lakes: Tappan to Beach City</title>
+    <id>https://nightbiteoh.com/updates#2026-11-10-mwcd-seven</id>
+    <link href="https://nightbiteoh.com/updates#2026-11-10-mwcd-seven"/>
+    <updated>2026-11-10T12:00:00-05:00</updated>
+    <content type="text">Pick Tappan Lake, Piedmont Lake or Clendening Lake under East and Southeast Ohio, Atwood Lake or Beach City Lake under Northeast Ohio, or Charles Mill Lake or Pleasant Hill Lake under Central Ohio. Each has its own home page. Each lake has its own map and ramps, lake rules, species notes, dock season and Bait nearby. MWCD areas close 11 p.m. to 6 a.m. except to people fishing, and each page says so. Tappan, Piedmont, Clendening and Atwood read their USGS lake gauges; Charles Mill, Pleasant Hill and Beach City read the Army Corps lake level. None of the seven has a public water temp gauge, and the pages say so. Each page shows MWCD’s winter drawdown with the official dates and levels. Beach City is not on the schedule and has no public ramp, and its page says so. Stocking &amp; surveys adds ten years of ODNR stocking for all seven, from ODNR’s Fish Stocking dashboard.</content>
+  </entry>
+  <entry>
+    <title>Ten more lakes: C.J. Brown to Acton</title>
+    <id>https://nightbiteoh.com/updates#2026-11-10-tier-b-ten</id>
+    <link href="https://nightbiteoh.com/updates#2026-11-10-tier-b-ten"/>
+    <updated>2026-11-10T12:00:00-05:00</updated>
+    <content type="text">Pick C.J. Brown Reservoir, Rocky Fork Lake, Paint Creek Lake, Cowan Lake or Acton Lake under Southwest, LaDue Reservoir, the Portage Lakes, Mogadore Reservoir or Nimisila Reservoir under Northeast, or Lake Loramie under Northwest. Each has its own home page. Each lake has its own map and ramps, lake rules, species notes, dock season and Bait nearby. C.J. Brown and Lake Loramie read their USGS lake gauges, and Paint Creek reads the Army Corps lake level. Paint Creek shows the Corps outflow temperature, marked outflow and never counted in the bite rating; C.J. Brown names the Corps temperature profile with its date. The other seven have no public level or temperature gauge and say so. Cowan Lake is being drawn down 13.5 ft for dam work through 2028, and Nimisila Reservoir is being lowered for a dam study (ODNR), and both pages say so. Stocking &amp; surveys adds ten years of ODNR stocking for all ten, from ODNR’s Fish Stocking dashboard.</content>
+  </entry>
+  <entry>
+    <title>Grand Lake St. Marys, Caesar Creek Lake and East Fork Lake</title>
+    <id>https://nightbiteoh.com/updates#2026-11-10-tier-b-three</id>
+    <link href="https://nightbiteoh.com/updates#2026-11-10-tier-b-three"/>
+    <updated>2026-11-10T12:00:00-05:00</updated>
+    <content type="text">Pick Grand Lake St. Marys, Caesar Creek Lake or East Fork Lake with the lake picker, under the new Northwest and Southwest headings. Each has its own home page. Each lake has its own map and ramps, lake rules, species notes, dock season and Bait nearby, and reads its USGS lake gauge. Water temp is labelled for what it is: East Fork, Alum Creek and Deer Creek Lake show the Army Corps outflow temperature, marked outflow and never counted in the bite rating. Caesar Creek names the Corps temperature profile with its date. Grand Lake St. Marys has no public temperature gauge and says so. Stocking &amp; surveys adds ten years of ODNR stocking for all three, from ODNR’s Fish Stocking dashboard.</content>
+  </entry>
+  <entry>
+    <title>Follow along on Facebook, Instagram and X</title>
+    <id>https://nightbiteoh.com/updates#2026-11-04-follow-along</id>
+    <link href="https://nightbiteoh.com/updates#2026-11-04-follow-along"/>
+    <updated>2026-11-04T12:00:00-05:00</updated>
+    <content type="text">The About page now has links to The Night Bite on Facebook, Instagram and X, right near the top. Follow along between trips for new waters, updates and what's biting.</content>
+  </entry>
+  <entry>
+    <title>Easier to read, day or night</title>
+    <id>https://nightbiteoh.com/updates#2026-11-04-easier-to-read</id>
+    <link href="https://nightbiteoh.com/updates#2026-11-04-easier-to-read"/>
+    <updated>2026-11-04T12:00:00-05:00</updated>
+    <content type="text">Display panel (More menu and footer): text size, readable text in your phone's own font, less motion, high contrast and red light. Saved on this phone only. The Display panel got a cleaner look: small cards for Text size, Screen and Language, amber switches, and Reset and Done at the bottom. Bigger tap targets and clear focus outlines on phones. Languages: pick one in Display or from Language in the footer. Every piece of text now switches to the language you pick, rules included as draft translations that point to the official source. Choose from Español, 简体中文, Tagalog, Tiếng Việt, Français, 한국어, Português, हिन्दी, Русский, Kreyòl ayisyen, Deutsch, Polski, Italiano, 日本語, العربية, اردو and فارسی; Arabic, Urdu and Persian read right to left. Only lake, ramp, species and agency names and numbers stay as written, and every language other than English uses your phone's readable font.</content>
+  </entry>
+  <entry>
+    <title>Lake pages, ramps and the Log</title>
+    <id>https://nightbiteoh.com/updates#2026-11-04-lake-pages-ramps-log</id>
+    <link href="https://nightbiteoh.com/updates#2026-11-04-lake-pages-ramps-log"/>
+    <updated>2026-11-04T12:00:00-05:00</updated>
+    <content type="text">"How the bite is rated" now sits under the bite line, with tonight's points. A night rules chip shows the official closing time with a countdown, and storm statements show in the weather alert bar. Hoover ramps fixed: Oxbow Road, Sunbury Road, Twin Bridges, Red Bank and Walnut Street. Log: your trips come first, you can back up or move your trips to another phone, and Share a trip now sends for review before anything is published. Tonight at a glance works without JavaScript and says when it was last updated, and each water's page loads only its own water.</content>
+  </entry>
+  <entry>
+    <title>Pick your water</title>
+    <id>https://nightbiteoh.com/updates#2026-11-03-pick-your-water</id>
+    <link href="https://nightbiteoh.com/updates#2026-11-03-pick-your-water"/>
+    <updated>2026-11-03T12:00:00-05:00</updated>
+    <content type="text">The homepage is now a picker for all 23 waters. Each tile shows the water's chart (north up) and its gauge line. Search by water or by town, or narrow it to Central, East and Southeast, or Northeast Ohio with the region chips. Once you pick a water, this phone or computer remembers it and opens that water's page next time. It never leaves your device. To choose another, use the lake picker on any water's page or add ?pick to the homepage address. Just browsing opens Hoover's page without saving anything. Hoover now lives at nightbiteoh.com/hoover/.</content>
+  </entry>
+  <entry>
+    <title>Six northeast waters</title>
+    <id>https://nightbiteoh.com/updates#2026-11-03-northeast-waters</id>
+    <link href="https://nightbiteoh.com/updates#2026-11-03-northeast-waters"/>
+    <updated>2026-11-03T12:00:00-05:00</updated>
+    <content type="text">Pick Mosquito Creek Lake, Berlin Lake, West Branch Reservoir, Pymatuning Lake, Lake Milton or Leesville Lake with the lake picker. Each water has its own home page, map, ramps, rules, species notes, dock season and Bait nearby. Five read their USGS lake gauge. Pymatuning's gauge hasn't reported since June 4, 2026, so it says so and shows no level as current. None of the six has a public water temp. Rules worth knowing: a 15″ walleye minimum at Mosquito Creek, Berlin, West Branch and Lake Milton, and Pymatuning's own Ohio and Pennsylvania limits. Berlin's Bonner Road ramp is closed until May 28, 2027. Stocking &amp; surveys, Gear and Ice season cover all six, and the trip report form now lists all 23 waters. Dock season adds dated notes for Hoover, Griggs, O’Shaughnessy, Delaware and Indian Lake, and Water notes Seneca’s 5 ft winter drawdown starting Nov. 15.</content>
+  </entry>
+  <entry>
+    <title>Small upkeep and checks</title>
+    <id>https://nightbiteoh.com/updates#2026-11-03-upkeep-checks</id>
+    <link href="https://nightbiteoh.com/updates#2026-11-03-upkeep-checks"/>
+    <updated>2026-11-03T12:00:00-05:00</updated>
+    <content type="text">Nothing new to see on the water pages this time. I set up a full check that opens every page on a phone, tablet and desktop size and flags broken links, missing titles or images without descriptions before anything goes live. Each lake's page title and description now live in one file next to its Quick facts, so adding the next water is quicker and less likely to miss a step.</content>
+  </entry>
+  <entry>
+    <title>Clearer page titles</title>
+    <id>https://nightbiteoh.com/updates#2026-10-31-clearer-titles</id>
+    <link href="https://nightbiteoh.com/updates#2026-10-31-clearer-titles"/>
+    <updated>2026-10-31T12:00:00-05:00</updated>
+    <content type="text">Every lake page now leads with the water's name in its title and main heading, like Hoover Reservoir fishing, so search results show which water you are looking at. Species pages get clearer titles and descriptions: yellow perch no longer says 3 lakes, and blue catfish now lists Alum Creek, where ODNR stocked them from 2023 to 2025.</content>
+  </entry>
+  <entry>
+    <title>Six more waters east and southeast</title>
+    <id>https://nightbiteoh.com/updates#2026-10-31-east-southeast-waters</id>
+    <link href="https://nightbiteoh.com/updates#2026-10-31-east-southeast-waters"/>
+    <updated>2026-10-31T12:00:00-05:00</updated>
+    <content type="text">Seneca Lake, Dillon Lake, Lake Logan, Salt Fork Lake, Burr Oak Lake and Dow Lake each get a home page with Tonight at a glance, the map, ramps and docks, rules, stocking and Bait nearby, all from MWCD, ODNR, USGS, Army Corps and NWS pages. Every lake page now has a Quick facts block: motors and speed, ramps, normal pool and night rules, with the sources and the date they were checked.</content>
+  </entry>
+  <entry>
+    <title>Tonight at a glance and fuller lake facts</title>
+    <id>https://nightbiteoh.com/updates#2026-10-31-glance-lake-facts</id>
+    <link href="https://nightbiteoh.com/updates#2026-10-31-glance-lake-facts"/>
+    <updated>2026-10-31T12:00:00-05:00</updated>
+    <content type="text">Every lake now opens with Tonight at a glance: lake level, water temp, sunset and tonight’s wind, each linked to its USGS, Army Corps or National Weather Service source. Lakes with no public gauge say so. O’Shaughnessy and Griggs show the City of Columbus 10 mph limit from sunset to sunrise, and Clear Fork Reservoir shows the City of Mansfield’s idle speed, no wake rule and its night parking rule. Hoover and Alum Creek get lake facts cards, Deer Creek Lake, Madison Lake and Buckeye Lake list each agency’s acreage, and O’Shaughnessy’s Twin Lakes launch has a corrected pin.</content>
+  </entry>
+  <entry>
+    <title>Cleaner, matching corners across the site</title>
+    <id>https://nightbiteoh.com/updates#2026-10-30-matching-corners</id>
+    <link href="https://nightbiteoh.com/updates#2026-10-30-matching-corners"/>
+    <updated>2026-10-30T12:00:00-05:00</updated>
+    <content type="text">Cards, buttons, the lake picker and Bait nearby now share one crisp corner. Chips, toggles and lake tags keep their round pill shape, so the whole site uses just two.</content>
+  </entry>
+  <entry>
+    <title>Privacy page update and a few small fixes</title>
+    <id>https://nightbiteoh.com/updates#2026-10-30-privacy-small-fixes</id>
+    <link href="https://nightbiteoh.com/updates#2026-10-30-privacy-small-fixes"/>
+    <updated>2026-10-30T12:00:00-05:00</updated>
+    <content type="text">The privacy page now explains the new and returning visit tally: once a day the site notes only whether a phone has been here before, with no ID and nothing personal, and skips it when Do Not Track or Global Privacy Control is on. It also covers Sort by my location on Bait nearby, which works out the order on your phone and never sends your location. Lake tags on Log trip cards are easier to read. The section rails on Water and Gear have bigger tap targets.</content>
+  </entry>
+  <entry>
+    <title>New lake picker, four more lakes and Bait nearby</title>
+    <id>https://nightbiteoh.com/updates#2026-10-30-lake-picker-bait</id>
+    <link href="https://nightbiteoh.com/updates#2026-10-30-lake-picker-bait"/>
+    <updated>2026-10-30T12:00:00-05:00</updated>
+    <content type="text">The new lake picker lets you search by name, star the lakes you fish so they stay up top in Your lakes, and use Near me to see the closest water. Near me works out the distance on your phone and never sends your location. Deer Creek Lake, Madison Lake, Knox Lake and Clear Fork Reservoir each get their own home page, map and ramps, lake rules, species notes, stocking and ice notes. Deer Creek shows a live lake level from the US Army Corps of Engineers. Every lake home now has a Bait nearby card with the closest bait and tackle shops, about how many minutes away they are, and a Directions button. Tap Sort by my location on the card to sort shops from where you are standing. Your location stays on your device, and without it the list stays sorted from the lake.</content>
+  </entry>
+  <entry>
+    <title>O’Shaughnessy, Griggs, Indian Lake and Delaware Lake</title>
+    <id>https://nightbiteoh.com/updates#2026-10-29-four-lakes</id>
+    <link href="https://nightbiteoh.com/updates#2026-10-29-four-lakes"/>
+    <updated>2026-10-29T12:00:00-05:00</updated>
+    <content type="text">Pick O’Shaughnessy Reservoir, Griggs Reservoir, Indian Lake or Delaware Lake with the lake picker. Each has its own home page. Each lake has its own map and ramps, lake level gauge (USGS, or the US Army Corps of Engineers at Delaware Lake), lake rules, species notes and dock season. Stocking &amp; surveys adds ODNR stocking and survey data where ODNR posts it, and says so where it doesn’t. The trip report form now lists all seven lakes. Species now puts Biting now first, lists every other fish ODNR records at the lake below it, and folds the rest into a closed Not recorded at dropdown.</content>
+  </entry>
+  <entry>
+    <title>Dock season tracker</title>
+    <id>https://nightbiteoh.com/updates#2026-10-29-dock-season</id>
+    <link href="https://nightbiteoh.com/updates#2026-10-29-dock-season"/>
+    <updated>2026-10-29T12:00:00-05:00</updated>
+    <content type="text">Water has a new Dock season section showing whether the docks are in, ending or out at Hoover, Alum Creek and Buckeye Lake. Every status links to its official City of Columbus, ODNR or marina source and shows the date it was last checked. Hoover lists the dock office at 614-645-3337 and Columbus Watershed Management at 614-645-1721, one tap to call. Share nightbiteoh.com/docks to send anyone straight to the latest dock status.</content>
+  </entry>
+  <entry>
+    <title>Stocking history, a new Gear page and more</title>
+    <id>https://nightbiteoh.com/updates#2026-10-28-stocking-gear</id>
+    <link href="https://nightbiteoh.com/updates#2026-10-28-stocking-gear"/>
+    <updated>2026-10-28T12:00:00-05:00</updated>
+    <content type="text">The new Stocking &amp; surveys page shows ODNR stocking history, growth and angler survey data for Hoover and Alum Creek. Species pages now show what ODNR has stocked for each fish. Water adds a lake rules card, a water quality link to BeachGuard and Ohio EPA algae updates, and Buckeye Lake facts. Gear has a fresh look with tidy section buttons and species kits that fold open, and a scroll guide on the side of Water and Gear shows where you are on the page. Tournaments now lives at the bottom of the Log page.</content>
+  </entry>
+  <entry>
+    <title>Share tonight, Remind me, and season pages</title>
+    <id>https://nightbiteoh.com/updates#2026-10-27-share-remind-seasons</id>
+    <link href="https://nightbiteoh.com/updates#2026-10-27-share-remind-seasons"/>
+    <updated>2026-10-27T12:00:00-05:00</updated>
+    <content type="text">Share tonight makes a picture card with the wind, weather, sunset, water temp and what's biting, ready to send to your fishing buddies. Remind me sets a reminder for any time of day, from a time wheel or the Sunset button, in your calendar or on your phone. Species knows your lake: it shows the fish in that lake first, marks what's biting there this month, and lists ramps and access. Water adds dock season notes for each lake, and the new Ice season page covers ice safety and what still bites in winter.</content>
+  </entry>
+  <entry>
+    <title>Lake home pages and a faster Home</title>
+    <id>https://nightbiteoh.com/updates#2026-10-27-lake-pages</id>
+    <link href="https://nightbiteoh.com/updates#2026-10-27-lake-pages"/>
+    <updated>2026-10-27T12:00:00-05:00</updated>
+    <content type="text">Alum Creek Lake and Buckeye Lake have their own home pages. The live lake level and tonight's bite now sit at the top of Home. Home and Species no longer jump around while they load. After an update, a page reloads only when it is out of date.</content>
+  </entry>
+  <entry>
+    <title>Trip reports for every lake</title>
+    <id>https://nightbiteoh.com/updates#2026-10-24-trip-reports</id>
+    <link href="https://nightbiteoh.com/updates#2026-10-24-trip-reports"/>
+    <updated>2026-10-24T12:00:00-05:00</updated>
+    <content type="text">The trip report form asks which lake you fished: Hoover Reservoir, Alum Creek Lake or Buckeye Lake. Its species list covers all three lakes, including muskellunge, yellow perch and bullhead. The Log page's report link fills in the lake you picked.</content>
+  </entry>
+  <entry>
+    <title>Alum Creek Lake and Buckeye Lake</title>
+    <id>https://nightbiteoh.com/updates#2026-10-24-three-lakes</id>
+    <link href="https://nightbiteoh.com/updates#2026-10-24-three-lakes"/>
+    <updated>2026-10-24T12:00:00-05:00</updated>
+    <content type="text">Pick Hoover Reservoir, Alum Creek Lake or Buckeye Lake with the new lake picker. Each lake has its own map, lake level gauge (USGS, or the US Army Corps of Engineers at Alum Creek), species and tournaments. New species pages for muskellunge, yellow perch and bullhead. Pages pick up each new release on their own, even if your phone saved an older copy.</content>
+  </entry>
+  <entry>
+    <title>More weather for tonight</title>
+    <id>https://nightbiteoh.com/updates#2026-10-24-weather</id>
+    <link href="https://nightbiteoh.com/updates#2026-10-24-weather"/>
+    <updated>2026-10-24T12:00:00-05:00</updated>
+    <content type="text">An hourly forecast strip through 2 AM. Tonight's bite: a rule of thumb rating from the forecast. Last light and moonset, the 3 hour pressure change, feels like, dew point and wind on the water. A storm heads up when thunderstorms are in the forecast.</content>
+  </entry>
+  <entry>
+    <title>Tonight at Hoover, weather alerts and the lake map</title>
+    <id>https://nightbiteoh.com/updates#2026-10-22-tonight</id>
+    <link href="https://nightbiteoh.com/updates#2026-10-22-tonight"/>
+    <updated>2026-10-22T12:00:00-05:00</updated>
+    <content type="text">Tonight at Hoover on Home: barometer with its 12 hour trend, wind with gusts, and tonight's moon phase. National Weather Service watches and warnings show in a banner at the top of every page. Home adds the 7 day lake level trend and a map of Hoover, and readings refresh on their own. Species shows what's biting this month. Works offline, and you can add it to your home screen like an app.</content>
+  </entry>
+  <entry>
+    <title>A cleaner look</title>
+    <id>https://nightbiteoh.com/updates#2026-10-20-new-look</id>
+    <link href="https://nightbiteoh.com/updates#2026-10-20-new-look"/>
+    <updated>2026-10-20T12:00:00-05:00</updated>
+    <content type="text">A new Home with a moonlit horizon and a chart of Hoover on the lake level card. One set of pixel icons, with a fish for each species. Gear has pixel rig diagrams with numbered parts and step by step how to cards. About lists Hoover's fishing limits from the 2026 to 2027 ODNR regulations.</content>
+  </entry>
+</feed>

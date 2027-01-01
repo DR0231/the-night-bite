@@ -2,6 +2,22 @@
   "about": "What's new on The Night Bite, newest first. Edit this file, then run: python3 tools/build-updates.py (see README, 'What's new'). Entries come from what actually shipped to nightbiteoh.com. An entry with \"draft\": true and \"date\": null is on the preview only: it shows on the preview, and is hidden on nightbiteoh.com until you set the date and remove the draft flag at promotion.",
   "entries": [
     {
+      "id": "2027-01-01-faster-pages-and-feed",
+      "date": "2027-01-01",
+      "tag": "Improved",
+      "title": "Faster pages, and an updates feed",
+      "bullets": [
+        "Pages load faster, and What's new now has an updates feed.",
+        "The home page says \"Free, and no account. Lake pages work offline.\""
+      ],
+      "links": [
+        {
+          "label": "What's new",
+          "href": "updates"
+        }
+      ]
+    },
+    {
       "id": "2026-12-29-ten-waters",
       "date": "2026-12-29",
       "tag": "New",

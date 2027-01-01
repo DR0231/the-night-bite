@@ -38,7 +38,7 @@ TEMPLATE = root / "tools" / "lake-home.html"
 src = TEMPLATE.read_text()
 SITE = "https://nightbiteoh.com/"
 FACTS = json.loads((root / "data" / "quick-facts.json").read_text())["lakes"]
-LAKES_JS = (root / "js" / "lakes.js").read_text()
+LAKES_JS = (root / ".github" / "build-inputs" / "src" / "js" / "lakes.js").read_text() if (root / ".github" / "build-inputs" / "src" / "js" / "lakes.js").is_file() else (root / "js" / "lakes.js").read_text()
 WEBSITE_ID = SITE + "#website"
 ORG_ID = SITE + "#organization"
 
@@ -236,13 +236,69 @@ def night_chip(lake):
     )
 
 
+
+def sitemap_lastmods():
+    """Sitemap lastmod by page path, so JSON-LD dateModified can use the same content date."""
+    sm = root / "sitemap.xml"
+    if not sm.exists():
+        return {}
+    out = {}
+    for url, lm in re.findall(r"<loc>([^<]+)</loc>\s*<lastmod>([^<]*)</lastmod>", sm.read_text()):
+        path = url.replace(SITE, "").strip("/")
+        if path == "":
+            key = "index.html"
+        elif path.endswith(".html"):
+            key = path
+        else:
+            key = path + "/index.html"
+        if lm:
+            out[key] = lm
+    return out
+
+LASTMODS = sitemap_lastmods()
+
+
+def lake_coords(lake):
+    m = re.search(r"\b" + re.escape(lake) + r":\s*\{[\s\S]*?lat:\s*([-0-9.]+),\s*lng:\s*([-0-9.]+)", (root / ".github" / "build-inputs" / "src" / "js" / "lakes.js").read_text() if (root / ".github" / "build-inputs" / "src" / "js" / "lakes.js").is_file() else (root / "js" / "lakes.js").read_text())
+    if not m:
+        return None
+    return float(m.group(1)), float(m.group(2))
+
+def official_same_as(lake):
+    urls = []
+    for src in (FACTS.get(lake) or {}).get("sources") or []:
+        if not isinstance(src, list) or len(src) < 2 or not src[1]:
+            continue
+        u = src[1]
+        if any(h in u for h in ("ohiodnr.gov", "usace.army.mil")) and u not in urls:
+            urls.append(u)
+    return urls
+
+def lake_entity(lake, name, url):
+    ent = {
+        "@type": "Reservoir" if name.endswith("Reservoir") else "LakeBodyOfWater",
+        "name": name,
+        "url": url,
+    }
+    desc = (FACTS.get(lake) or {}).get("description")
+    if desc:
+        ent["description"] = desc
+    coords = lake_coords(lake)
+    if coords:
+        ent["geo"] = {"@type": "GeoCoordinates", "latitude": coords[0], "longitude": coords[1]}
+    ent["containedInPlace"] = {"@type": "State", "name": "Ohio"}
+    same = official_same_as(lake)
+    if same:
+        ent["sameAs"] = same if len(same) > 1 else same[0]
+    return ent
+
 def jsonld(lake, name, url, title):
     F = FACTS[lake]
     page = {
         "@context": "https://schema.org", "@type": "WebPage", "@id": url + "#webpage", "url": url, "name": title,
         "isPartOf": {"@id": WEBSITE_ID},
-        "about": {"@type": "Reservoir" if name.endswith("Reservoir") else "LakeBodyOfWater", "name": name},
-        "dateModified": F["checked"], "inLanguage": "en-US", "breadcrumb": {"@id": url + "#breadcrumb"},
+        "about": lake_entity(lake, name, url),
+        "dateModified": LASTMODS.get(lake + "/index.html") or F["checked"], "inLanguage": "en-US", "breadcrumb": {"@id": url + "#breadcrumb"},
     }
     # Home (the water picker) > this water: the same trail the header's Pick your water link gives
     crumbs = {"@context": "https://schema.org", "@type": "BreadcrumbList", "@id": url + "#breadcrumb", "itemListElement": [
@@ -740,7 +796,7 @@ def picker_chips():
 
 
 def root_jsonld(title):
-    checked = max((FACTS.get(i) or {}).get("checked", "") for i in REG["order"])
+    checked = LASTMODS.get("index.html") or max((FACTS.get(i) or {}).get("checked", "") for i in REG["order"])
     data = [
         {"@context": "https://schema.org", "@type": "WebSite", "@id": WEBSITE_ID, "name": "The Night Bite",
          "alternateName": ["Night Bite OH", "The Night Bite Ohio", "nightbiteoh.com"], "url": SITE,
