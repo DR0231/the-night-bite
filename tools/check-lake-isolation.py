@@ -41,7 +41,8 @@ for lake in reg["order"]:
     if P.get("outflow") and "°F" in S["line"] and "outflow" not in S["line"]:
         print(f"FAIL js/lakes.js {lake}: outflow lake snapshot shows a temp without the outflow label"); bad += 1
 # water.html must not carry a Hoover temp that lake-snapshot.js leaves in place for a lake with its own temp gauge
-js_snap = (ROOT / "js" / "lake-snapshot.js").read_text()
+_snap_src = ROOT / ".github" / "build-inputs" / "src" / "js" / "lake-snapshot.js"
+js_snap = (_snap_src if _snap_src.is_file() else ROOT / "js" / "lake-snapshot.js").read_text()
 if "if (temp && P.temp)" not in js_snap:
     print("FAIL js/lake-snapshot.js: no water temp swap for lakes with their own temp gauge (water.html would show Hoover's temp)"); bad += 1
 for lake in lakes:

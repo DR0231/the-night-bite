@@ -63,8 +63,14 @@ function build(src, tag) {
     const f = path.join(dir, p);
     fs.writeFileSync(f, fs.readFileSync(f, 'utf8').replace('<head>', '<head>\n  <meta name="nb-deploy" content="' + tag + '">'));
   }
-  fs.appendFileSync(path.join(dir, 'css/styles.css'), '\n:root { --nb-deploy: "' + tag + '"; }\n');
-  fs.appendFileSync(path.join(dir, 'js/nav.js'), '\nwindow.NB_DEPLOY_JS = "' + tag + '";\n');
+  // stamp-version.py rewrites served css/js from .github/build-inputs/src/, so tag the readable source too.
+  const tagAsset = (rel, text) => {
+    fs.appendFileSync(path.join(dir, rel), text);
+    const src = path.join(dir, '.github/build-inputs/src', rel);
+    if (fs.existsSync(src)) fs.appendFileSync(src, text);
+  };
+  tagAsset('css/styles.css', '\n:root { --nb-deploy: "' + tag + '"; }\n');
+  tagAsset('js/nav.js', '\nwindow.NB_DEPLOY_JS = "' + tag + '";\n');
   cp.execFileSync('python3', ['tools/stamp-version.py'], { cwd: dir, stdio: 'pipe' });
   return { dir, ver, tag, over: {} };
 }

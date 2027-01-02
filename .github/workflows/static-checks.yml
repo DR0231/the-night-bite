@@ -13,6 +13,7 @@ on:
 permissions:
   contents: read
 
+
 jobs:
   check:
     runs-on: ubuntu-latest
@@ -35,6 +36,11 @@ jobs:
 
       - name: Install Python tools
         run: python3 -m pip install --user -r tools/requirements-ci.txt
+
+      - name: Install esbuild
+        run: |
+          npm install --prefix "$RUNNER_TEMP/esbuild" esbuild-wasm@0.25.9 --no-audit --no-fund
+          echo "ESBUILD=$RUNNER_TEMP/esbuild/node_modules/esbuild-wasm/bin/esbuild" >> "$GITHUB_ENV"
 
       - name: Run static checks
         run: |

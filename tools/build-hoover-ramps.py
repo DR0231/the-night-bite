@@ -12,7 +12,8 @@ from pathlib import Path
 
 import os
 ROOT = Path(os.environ.get("NB_ROOT") or Path(__file__).resolve().parent.parent)
-MAP = ROOT / "js/hoover-map-data.js"
+_MAP_SRC = ROOT / ".github/build-inputs/src/js/hoover-map-data.js"
+MAP = _MAP_SRC if _MAP_SRC.is_file() else ROOT / "js/hoover-map-data.js"
 
 # Short notes for the water.html table, keyed by pin id. Facts come from the pin's sources (DATA-SOURCES.md).
 NOTES = {

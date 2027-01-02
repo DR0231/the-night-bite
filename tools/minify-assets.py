@@ -13,6 +13,7 @@ Edit the sources, not the served files. A later build overwrites the served copi
 Whisperwood is not included.
 """
 import argparse
+import os
 import pathlib
 import shutil
 import subprocess
@@ -21,7 +22,24 @@ import tempfile
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SRC = ROOT / ".github" / "build-inputs" / "src"
-ESBUILD = shutil.which("esbuild") or "/exec-daemon/node_modules/esbuild-wasm/bin/esbuild"
+def _esbuild():
+    # CI runners do not have the box copy at /exec-daemon. Prefer ESBUILD, then PATH, then the box, then a local npm install.
+    env = os.environ.get("ESBUILD")
+    if env and pathlib.Path(env).exists():
+        return env
+    found = shutil.which("esbuild")
+    if found:
+        return found
+    for cand in (
+        "/exec-daemon/node_modules/esbuild-wasm/bin/esbuild",
+        str(ROOT / "tools" / "node_modules" / "esbuild-wasm" / "bin" / "esbuild"),
+        str(ROOT / "tools" / "node_modules" / "esbuild" / "bin" / "esbuild"),
+    ):
+        if pathlib.Path(cand).exists():
+            return cand
+    return env or "/exec-daemon/node_modules/esbuild-wasm/bin/esbuild"
+
+ESBUILD = _esbuild()
 CHUNK = 25
 
 

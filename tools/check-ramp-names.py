@@ -27,12 +27,18 @@ for dp, dn, fn in os.walk(ROOT):
         if not f.endswith((".html", ".js", ".json")) or f.startswith("whisperwood"):
             continue
         p = Path(dp) / f
+        rel = p.relative_to(ROOT)
+        src = ROOT / ".github" / "build-inputs" / "src" / rel
+        # Served js/css are minified: comments such as the alias-table marker are gone, and the file is one line.
+        # Read the readable source when one exists, so the saved-trip alias map is still skipped.
+        if rel.suffix in {".js", ".css"} and src.is_file():
+            p = src
         files += 1
         for i, line in enumerate(p.read_text(errors="ignore").splitlines(), 1):
             if "nb:hoover-ramps" in line:      # the alias table in js/lakes.js
                 continue
             for m in pat.finditer(line):
-                print("ERROR %s:%d old ramp name %r" % (p.relative_to(ROOT), i, m.group(0)))
+                print("ERROR %s:%d old ramp name %r" % (rel, i, m.group(0)))
                 errors += 1
 
 r = subprocess.run([sys.executable, str(TOOLS / "build-hoover-ramps.py"), "--check"], capture_output=True, text=True, cwd=ROOT)
